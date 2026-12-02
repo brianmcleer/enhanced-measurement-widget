@@ -139,7 +139,7 @@ System.register([], function (e) {
         uiSortOptionsInMeasurementList: "Vytriediť možnosti v meracom zozname",
         uiHighlightASegmentOnTheMap: "Zvýraznite úsečku na mape, keď je vyznačená alebo kliknutá v zozname",
         uiDeleteSegmentsFromDrawnLinesAnd: "Odstrániť segmenty z načrtnutých čiar a tvarov",
-        uiSetAsNearMeLocation: "Use a measurement as the Near Me location (shown only when the app has a Near Me widget)",
+        uiSetAsNearMeLocation: "Použiť meranie ako umiestnenie v blízkosti Me (zobraziť iba keď aplikácia má Widget v blízkosti Me)",
         uiDefaultPanelExpansion: "Štandardné rozšírenie panelu",
         uiChooseWhichCollapsiblePanelsStart: "Vyberte, ktoré sklopiteľné panely spustiť",
         uiExpanded: "Rozšírené",

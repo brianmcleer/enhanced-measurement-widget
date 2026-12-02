@@ -3,7 +3,7 @@
 /** @jsx jsx */
 /** @jsxFrag React.Fragment */
 import { React, jsx, WidgetState as JimuWidgetState, DataSourceManager, DataActionManager, DataLevel, DataSourceTypes, Immutable, getAppStore } from 'jimu-core';
-import type { AllWidgetProps } from 'jimu-core';
+import type { AllWidgetProps, DataRecordSet } from 'jimu-core';
 import { JimuMapViewComponent, loadArcGISJSAPIModules } from 'jimu-arcgis';
 import type { JimuMapView } from 'jimu-arcgis';
 import * as turf from '@turf/turf';
@@ -768,8 +768,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             const record = dataSource.buildRecord(feature);
             dataSource.setSourceRecords([record]);
 
-            const dataSets = [{ dataSource, records: [record], name: measurement.label, label: measurement.label, type: 'selected' }];
-            const level = (DataLevel && DataLevel.Records) || 'RECORDS';
+            // Typed as DataRecordSet so 'selected' stays the literal jimu expects, not a plain string
+            const dataSets: DataRecordSet[] = [{ dataSource, records: [record], name: measurement.label, label: measurement.label, type: 'selected' }];
+            const level = DataLevel.Records;
             const actionManager = DataActionManager.getInstance();
             const nearMeIds = this.getNearMeWidgetIds();
             const findActions = async (): Promise<any[]> => {

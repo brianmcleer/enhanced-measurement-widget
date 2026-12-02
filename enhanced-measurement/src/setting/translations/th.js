@@ -139,7 +139,7 @@ System.register([], function (e) {
         uiSortOptionsInMeasurementList: "เรียงลําดับตัวเลือกในรายการการวัด",
         uiHighlightASegmentOnTheMap: "เน้นส่วนของแผนที่เมื่อชี้หรือคลิกในรายการ",
         uiDeleteSegmentsFromDrawnLinesAnd: "ลบส่วนของเส้นตรงจากเส้นและรูปทรง",
-        uiSetAsNearMeLocation: "Use a measurement as the Near Me location (shown only when the app has a Near Me widget)",
+        uiSetAsNearMeLocation: "ใช้การวัดเป็นตําแหน่งใกล้ฉัน (แสดงเฉพาะเมื่อโปรแกรมมีวิดเจ็ตใกล้ตัว)",
         uiDefaultPanelExpansion: "การขยายพาเนลปริยาย",
         uiChooseWhichCollapsiblePanelsStart: "เลือกส่วนเริ่มต้นของพาเนล",
         uiExpanded: "ขยายแล้ว",

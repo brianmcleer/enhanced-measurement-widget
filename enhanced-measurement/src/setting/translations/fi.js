@@ -139,7 +139,7 @@ System.register([], function (e) {
         uiSortOptionsInMeasurementList: "Lajittele vaihtoehdot mittausluettelossa",
         uiHighlightASegmentOnTheMap: "Korosta segmentti kartalla, kun se on osoitettu tai klikkaa listalla",
         uiDeleteSegmentsFromDrawnLinesAnd: "Poista segmentit piirretyistä viivoista ja muodoista",
-        uiSetAsNearMeLocation: "Use a measurement as the Near Me location (shown only when the app has a Near Me widget)",
+        uiSetAsNearMeLocation: "Käytä mittausta Near Me sijainti (näkyy vain, kun sovellus on Near Me widget)",
         uiDefaultPanelExpansion: "Oletuspaneelin laajentaminen",
         uiChooseWhichCollapsiblePanelsStart: "Valitse mitkä koottavat paneelit alkavat",
         uiExpanded: "Laajennettu",

@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.2 (2026-12-02)
+
+- Fixed three type-check errors in `src/runtime/widget.tsx` when building against Esri's full jimu-core types. The record list sent to Near Me was inferred with `type: string` instead of the `'selected'` literal that `DataRecordSet` requires. It is now typed as `DataRecordSet[]`. No change in behavior. Reported by Nicholas Cramer (brianmcleer/draw-advanced-widget#12).
+
 ## 1.5.1 (2026-11-24)
 
 ### Fixed
