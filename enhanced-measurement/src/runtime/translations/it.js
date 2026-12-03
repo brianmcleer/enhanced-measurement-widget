@@ -219,7 +219,7 @@ System.register([], function (e) {
         areaCount: "Conte",
         circleCount: "Conte del cerchio",
         avgDistance: "Distanza di Avg",
-        totalArea: "Superficie totale",
+        totalArea: "Area totale",
         avgArea: "Area di Avg",
         totalPerimeter: "Perimetro totale",
         avgSegmentLength: "Lunghezza del segmento di Avg",

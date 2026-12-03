@@ -258,7 +258,7 @@ System.register([], function (e) {
         noneManualSelection: "Καμία (χειροκίνητη επιλογή)",
         pointMeasurement: "Μέτρηση σημείου",
         distanceMeasurement: "Μέτρηση απόστασης",
-        areaMeasurement: "Μέτρηση εμβαδού",
+        areaMeasurement: "Μέτρηση περιοχής",
         circleMeasurement: "Μέτρηση κύκλου",
         rectangleMeasurement: "Μέτρηση ορθογωνίου",
         triangleMeasurement: "Μέτρηση τριγώνου",

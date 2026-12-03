@@ -162,7 +162,7 @@ System.register([], function (e) {
         uiHaloColor: "Barva aureoly",
         uiHaloSize: "Velikost aureoly",
         uiMainLabelStyling: "Styling hlavního štítku",
-        uiLabelPosition: "Poloha štítku",
+        uiLabelPosition: "Pozice popisku",
         uiShowLiveLabels: "Zobrazit živé etikety",
         uiLiveLabelFontSize: "Velikost písma živého štítku",
         uiEnableImportExport: "Povolit import / export",

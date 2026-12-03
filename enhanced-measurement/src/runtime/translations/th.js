@@ -137,7 +137,7 @@ System.register([], function (e) {
         idArea: "{id}-อาระ",
         area: "พื้นที่",
         idPerim: "{id}- เปริม",
-        perimeter: "เส้นรอบรูป",
+        perimeter: "บริเวณ",
         idRadius: "{id}- ราดิอุส",
         radius: "รัศมี",
         idCirc: "{id}- Circ",

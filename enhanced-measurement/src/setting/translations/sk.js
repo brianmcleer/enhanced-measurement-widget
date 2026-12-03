@@ -162,7 +162,7 @@ System.register([], function (e) {
         uiHaloColor: "Farba obrysu",
         uiHaloSize: "Veľkosť obrysu",
         uiMainLabelStyling: "Hlavná značka Styling",
-        uiLabelPosition: "Umiestnenie označenia",
+        uiLabelPosition: "Pozícia označenia",
         uiShowLiveLabels: "Zobraziť živé značky",
         uiLiveLabelFontSize: "Veľkosť písma",
         uiEnableImportExport: "Povoliť import/export",

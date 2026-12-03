@@ -162,7 +162,7 @@ System.register([], function (e) {
         uiHaloColor: "Колір гало",
         uiHaloSize: "Розмір гало",
         uiMainLabelStyling: "Основні етикетки Styling",
-        uiLabelPosition: "Позиція етикетки",
+        uiLabelPosition: "Положення напису",
         uiShowLiveLabels: "Показати живі етикетки",
         uiLiveLabelFontSize: "Live Label Розмір шрифту",
         uiEnableImportExport: "Увімкнути імпорт/експорт",

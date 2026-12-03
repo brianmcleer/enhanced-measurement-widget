@@ -162,7 +162,7 @@ System.register([], function (e) {
         uiHaloColor: "Ringfarve",
         uiHaloSize: "Ringstørrelse",
         uiMainLabelStyling: "Hovedmærkatstyling",
-        uiLabelPosition: "Mærkets placering",
+        uiLabelPosition: "Etiket-position",
         uiShowLiveLabels: "Vis levende etiketter",
         uiLiveLabelFontSize: "Live etiketskriftstørrelse",
         uiEnableImportExport: "Aktivér import / eksport",

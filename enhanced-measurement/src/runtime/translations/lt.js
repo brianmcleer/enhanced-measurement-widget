@@ -107,7 +107,7 @@ System.register([], function (e) {
         doubleClickToRename: "Dvigubas spragtelėjimas pervadinti",
         chooseColor: "Pasirinkite spalvą",
         colorC: "Spalva {c}",
-        zoomTo: "Parodyti visą",
+        zoomTo: "Pritraukti iki",
         zoomToMeasurementOnMap: "Mastelis iki matavimo žemėlapyje",
         export: "Eksportuoti",
         csv: "CSV",

@@ -312,14 +312,14 @@
       },
       "locales": {
         "ar": {
-          "file": "776cfdeb4ec8",
+          "file": "e7338a168324",
           "counts": {
-            "esri": 57,
+            "esri": 56,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -874,6 +874,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-راديو",
               "src": "machine",
@@ -1164,11 +1169,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "مجموع المنطقة",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -1439,6 +1439,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "غير معروف",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "لات: {lat}ليون: {lon}",
               "src": "machine",
@@ -1537,14 +1542,14 @@
           }
         },
         "bg": {
-          "file": "150ad7201834",
+          "file": "21df5afbf3bd",
           "counts": {
-            "esri": 57,
+            "esri": 56,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -2099,6 +2104,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Периметър",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- Радиус.",
               "src": "machine",
@@ -2389,11 +2399,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Обща площ",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Зона Avg",
               "src": "machine",
@@ -2664,6 +2669,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Неизвестно",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Лат: {lat}Лон: {lon}",
               "src": "machine",
@@ -2762,14 +2772,14 @@
           }
         },
         "bs": {
-          "file": "6409c41f0862",
+          "file": "29f05067d6a9",
           "counts": {
-            "esri": 60,
-            "esri-check": 1,
+            "esri": 58,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 228,
+            "machine": 229,
             "stale": 0,
             "missing": 14
           },
@@ -3319,6 +3329,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetar",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radijus",
               "src": "machine",
@@ -3599,11 +3614,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Ukupna površina",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Područje Avg",
               "src": "machine",
@@ -3839,6 +3849,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nepoznato",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat} Lon: {lon}",
               "src": "machine",
@@ -3919,12 +3934,12 @@
         "ca": {
           "file": "de7cddf7262e",
           "counts": {
-            "esri": 58,
+            "esri": 57,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 245,
             "stale": 0,
             "missing": 0
           },
@@ -4474,6 +4489,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perímetre",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- Urdius",
               "src": "machine",
@@ -4779,11 +4799,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Àrea total",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Àrea d' avg",
               "src": "machine",
@@ -5054,6 +5069,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Desconegut",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -5152,14 +5172,14 @@
           }
         },
         "cs": {
-          "file": "ce5cd7b61818",
+          "file": "d051cd3aca16",
           "counts": {
-            "esri": 59,
-            "esri-check": 1,
+            "esri": 57,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 244,
             "stale": 0,
             "missing": 0
           },
@@ -5719,6 +5739,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetr",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-poloměr",
               "src": "machine",
@@ -6009,11 +6034,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Celková plocha",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Oblast Avg",
               "src": "machine",
@@ -6284,6 +6304,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Neznámé",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -6382,14 +6407,14 @@
           }
         },
         "da": {
-          "file": "98f7ac86c017",
+          "file": "98c14303b3db",
           "counts": {
-            "esri": 55,
-            "esri-check": 2,
+            "esri": 53,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 247,
             "stale": 0,
             "missing": 0
           },
@@ -6944,6 +6969,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Område",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -7244,11 +7274,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Samlet areal",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -7524,6 +7549,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Ukendt",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -7629,12 +7659,12 @@
         "de": {
           "file": "d9b3555e6ba3",
           "counts": {
-            "esri": 58,
+            "esri": 57,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 246,
             "stale": 0,
             "missing": 0
           },
@@ -8189,6 +8219,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Umfang",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}Radius",
               "src": "machine",
@@ -8489,11 +8524,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Gesamtfläche",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -8769,6 +8799,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Unbekannt",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -8867,14 +8902,14 @@
           }
         },
         "el": {
-          "file": "e2088755837a",
+          "file": "5dd3f671ac17",
           "counts": {
-            "esri": 58,
-            "esri-check": 3,
+            "esri": 56,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -9429,6 +9464,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Περίμετρος",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radiάντιους.",
               "src": "machine",
@@ -9719,11 +9759,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Συνολική έκταση",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Περιοχή Avg",
               "src": "machine",
@@ -9994,6 +10029,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Άγνωστο",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Λατ: {lat}Λον: {lon}",
               "src": "machine",
@@ -10092,14 +10132,14 @@
           }
         },
         "es": {
-          "file": "c7a392499a0c",
+          "file": "3f07cde84baf",
           "counts": {
-            "esri": 59,
+            "esri": 58,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 244,
             "stale": 0,
             "missing": 0
           },
@@ -10654,6 +10694,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perímetro",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -10949,11 +10994,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Total Area",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -11224,6 +11264,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Desconocido",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -11322,14 +11367,14 @@
           }
         },
         "et": {
-          "file": "01a6fb224990",
+          "file": "101249dfb993",
           "counts": {
             "esri": 55,
-            "esri-check": 6,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -11884,6 +11929,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeetri",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}radius",
               "src": "machine",
@@ -12174,11 +12224,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Kogupindala",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg",
               "src": "machine",
@@ -12449,6 +12494,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Tundmatu",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -12547,14 +12597,14 @@
           }
         },
         "fi": {
-          "file": "5dfa31459c9f",
+          "file": "faed6c6e3965",
           "counts": {
-            "esri": 60,
+            "esri": 59,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -13109,6 +13159,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Alue",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- säteily",
               "src": "machine",
@@ -13399,11 +13454,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Alue yhteensä",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Alue",
               "src": "machine",
@@ -13674,6 +13724,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Tuntematon",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Pit: {lat}Lon: {lon}",
               "src": "machine",
@@ -13772,14 +13827,14 @@
           }
         },
         "fr": {
-          "file": "b341fcfc7876",
+          "file": "013b8d58ddb2",
           "counts": {
-            "esri": 51,
-            "esri-check": 1,
+            "esri": 49,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 252,
             "stale": 0,
             "missing": 0
           },
@@ -14344,6 +14399,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Périmètre",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-rayons",
               "src": "machine",
@@ -14664,11 +14724,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Secteur",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Secteur Avg",
               "src": "machine",
@@ -14944,6 +14999,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Inconnu",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -15042,14 +15102,14 @@
           }
         },
         "he": {
-          "file": "05c75408b055",
+          "file": "9494abab0465",
           "counts": {
-            "esri": 54,
-            "esri-check": 7,
+            "esri": 55,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -15604,6 +15664,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "המונחים",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}רדיקלים",
               "src": "machine",
@@ -15894,11 +15959,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "שטח כולל",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "שטח Ag",
               "src": "machine",
@@ -16169,6 +16229,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "לא ידוע",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}לון: {lon}",
               "src": "machine",
@@ -16267,14 +16332,14 @@
           }
         },
         "hr": {
-          "file": "cca5c9a57b04",
+          "file": "6b0790b05afa",
           "counts": {
-            "esri": 60,
-            "esri-check": 1,
+            "esri": 58,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 237,
+            "machine": 238,
             "stale": 0,
             "missing": 5
           },
@@ -16824,6 +16889,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Područje",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radijus",
               "src": "machine",
@@ -17104,11 +17174,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Ukupna površina",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Područje Avg-a",
               "src": "machine",
@@ -17369,6 +17434,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nepoznato",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "lat: {lat} Lon: {lon}",
               "src": "machine",
@@ -17467,14 +17537,14 @@
           }
         },
         "hu": {
-          "file": "cb69e4d859d9",
+          "file": "761e508a92d1",
           "counts": {
-            "esri": 59,
+            "esri": 58,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -18029,6 +18099,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Periméter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-sugár",
               "src": "machine",
@@ -18319,11 +18394,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Terület összesen",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg terület",
               "src": "machine",
@@ -18594,6 +18664,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Ismeretlen",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -18692,14 +18767,14 @@
           }
         },
         "id": {
-          "file": "70fd65d0f137",
+          "file": "8f00c4b8effa",
           "counts": {
-            "esri": 57,
+            "esri": 56,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 246,
             "stale": 0,
             "missing": 0
           },
@@ -19259,6 +19334,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -19554,11 +19634,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Total Area",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Area Avg",
               "src": "machine",
@@ -19829,6 +19904,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Tak dikenal",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -19932,14 +20012,14 @@
           }
         },
         "it": {
-          "file": "909f3e72335b",
+          "file": "6d49b1b6a261",
           "counts": {
-            "esri": 57,
-            "esri-check": 2,
+            "esri": 54,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 245,
             "stale": 0,
             "missing": 0
           },
@@ -20499,6 +20579,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetro",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -20789,11 +20874,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Superficie totale",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Area di Avg",
               "src": "machine",
@@ -21064,6 +21144,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Sconosciuto",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -21167,14 +21252,14 @@
           }
         },
         "ja": {
-          "file": "7031320cae7b",
+          "file": "e1b912fe8244",
           "counts": {
             "esri": 59,
-            "esri-check": 2,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -21729,6 +21814,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "パーメーター",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-ラディウス",
               "src": "machine",
@@ -22019,11 +22109,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "総面積",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "平均区域",
               "src": "machine",
@@ -22294,6 +22379,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "未知の",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "ラット: {lat}ロン: {lon}",
               "src": "machine",
@@ -22392,14 +22482,14 @@
           }
         },
         "ko": {
-          "file": "a0b587fbbcbc",
+          "file": "3ffbbf50486c",
           "counts": {
             "esri": 60,
-            "esri-check": 1,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -22954,6 +23044,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "퍼미터",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- 반경",
               "src": "machine",
@@ -23244,11 +23339,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "전체 영역",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg 지역",
               "src": "machine",
@@ -23519,6 +23609,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "이름 *",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "선반: {lat}론: {lon}",
               "src": "machine",
@@ -23617,14 +23712,14 @@
           }
         },
         "lt": {
-          "file": "378d9df4ca11",
+          "file": "89979ca941df",
           "counts": {
-            "esri": 59,
+            "esri": 58,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -24179,6 +24274,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetras",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-spindulys",
               "src": "machine",
@@ -24469,11 +24569,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Bendras plotas",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg sritis",
               "src": "machine",
@@ -24744,6 +24839,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nežinoma",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Platina: {lat}Lon: {lon}",
               "src": "machine",
@@ -24842,14 +24942,14 @@
           }
         },
         "lv": {
-          "file": "0c1769f83ad7",
+          "file": "1e2faef2ef75",
           "counts": {
             "esri": 59,
-            "esri-check": 2,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -25404,6 +25504,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetrs",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- radiuss",
               "src": "machine",
@@ -25694,11 +25799,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Kopējā platība",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg apgabals",
               "src": "machine",
@@ -25969,6 +26069,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nezināms",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Platums: {lat}Lon: {lon}",
               "src": "machine",
@@ -26067,14 +26172,14 @@
           }
         },
         "no": {
-          "file": "3c9073b9e6f9",
+          "file": "0fb3bc49d3ff",
           "counts": {
-            "esri": 56,
-            "esri-check": 2,
+            "esri": 54,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 246,
             "stale": 0,
             "missing": 0
           },
@@ -26629,6 +26734,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -26929,11 +27039,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Totalt område",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -27209,6 +27314,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Ukjend",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -27307,10 +27417,10 @@
           }
         },
         "nl": {
-          "file": "0c7c358e4e31",
+          "file": "f114a627fd0e",
           "counts": {
-            "esri": 59,
-            "esri-check": 0,
+            "esri": 57,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -28164,11 +28274,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Totale oppervlakte",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Gem. gebied",
               "src": "machine",
@@ -28444,6 +28549,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Onbekend",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -28542,14 +28652,14 @@
           }
         },
         "pl": {
-          "file": "a7b0640b0aa0",
+          "file": "ffbf20995445",
           "counts": {
-            "esri": 58,
+            "esri": 57,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -29104,6 +29214,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Obwód",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- promień",
               "src": "machine",
@@ -29394,11 +29509,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Obszar ogółem",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Obszar Avg",
               "src": "machine",
@@ -29669,6 +29779,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nieznany",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -29767,14 +29882,14 @@
           }
         },
         "pt-br": {
-          "file": "e704a444ba4c",
+          "file": "0b458e32a5f7",
           "counts": {
-            "esri": 54,
+            "esri": 53,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 247,
             "stale": 0,
             "missing": 0
           },
@@ -30339,6 +30454,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perímetro",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- Raio",
               "src": "machine",
@@ -30639,11 +30759,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Área Total",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -30914,6 +31029,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Desconhecido",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -31012,14 +31132,14 @@
           }
         },
         "pt-pt": {
-          "file": "3b22f52b6884",
+          "file": "5dc9cc429822",
           "counts": {
-            "esri": 55,
+            "esri": 54,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 247,
             "stale": 0,
             "missing": 0
           },
@@ -31584,6 +31704,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perímetro",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- Raio",
               "src": "machine",
@@ -31884,11 +32009,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Área Total",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Área de Avg",
               "src": "machine",
@@ -32159,6 +32279,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Desconhecido",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -32257,14 +32382,14 @@
           }
         },
         "ro": {
-          "file": "9086db8b7052",
+          "file": "f0ac0b9964b0",
           "counts": {
-            "esri": 57,
-            "esri-check": 1,
+            "esri": 55,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 246,
             "stale": 0,
             "missing": 0
           },
@@ -32829,6 +32954,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetru",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-Radius",
               "src": "machine",
@@ -33119,11 +33249,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Zonă totală",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Zona Avg",
               "src": "machine",
@@ -33399,6 +33524,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Necunoscut",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -33497,14 +33627,14 @@
           }
         },
         "ru": {
-          "file": "ae669bf6e3f8",
+          "file": "5309311d1ff5",
           "counts": {
-            "esri": 60,
-            "esri-check": 1,
+            "esri": 58,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -34059,6 +34189,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "периметр",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-радиус",
               "src": "machine",
@@ -34349,11 +34484,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Общая площадь",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Авгская область",
               "src": "machine",
@@ -34624,6 +34754,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "неизвестный",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Лат: {lat}Лон: {lon}",
               "src": "machine",
@@ -34722,14 +34857,14 @@
           }
         },
         "sk": {
-          "file": "9d277daaa70e",
+          "file": "f39b5639fd05",
           "counts": {
-            "esri": 59,
-            "esri-check": 1,
+            "esri": 55,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 244,
             "stale": 0,
             "missing": 0
           },
@@ -35289,6 +35424,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-Radius",
               "src": "machine",
@@ -35579,11 +35719,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Celková plocha",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg oblasť",
               "src": "machine",
@@ -35854,6 +35989,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Neznáme",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -35952,14 +36092,14 @@
           }
         },
         "sl": {
-          "file": "8df606b2e865",
+          "file": "18e09126308c",
           "counts": {
             "esri": 59,
-            "esri-check": 2,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -36514,6 +36654,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Območje",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -36804,11 +36949,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Skupna površina",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Območje Avg",
               "src": "machine",
@@ -37079,6 +37219,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Neznano",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -37177,14 +37322,14 @@
           }
         },
         "sr": {
-          "file": "31b9a122452d",
+          "file": "a9337d6ca26c",
           "counts": {
-            "esri": 58,
+            "esri": 57,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 241,
             "stale": 0,
             "missing": 2
           },
@@ -37739,6 +37884,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimetar",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radijus",
               "src": "machine",
@@ -38029,11 +38179,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Ukupna oblast",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Авг областGenericName",
               "src": "machine",
@@ -38299,6 +38444,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Nepoznato",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat} Lon: {lon}",
               "src": "machine",
@@ -38392,14 +38542,14 @@
           }
         },
         "sv": {
-          "file": "2850fd631032",
+          "file": "d347db594b46",
           "counts": {
-            "esri": 58,
-            "esri-check": 2,
+            "esri": 56,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 244,
             "stale": 0,
             "missing": 0
           },
@@ -38954,6 +39104,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-Radius",
               "src": "machine",
@@ -39244,11 +39399,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Totalt område",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -39524,6 +39674,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Okänd",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -39622,14 +39777,14 @@
           }
         },
         "th": {
-          "file": "37d654430f93",
+          "file": "2e3702ded7a1",
           "counts": {
-            "esri": 60,
+            "esri": 59,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -40184,6 +40339,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "บริเวณ",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- ราดิอุส",
               "src": "machine",
@@ -40474,11 +40634,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "พื้นที่รวม",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "พื้นที่ Avg",
               "src": "machine",
@@ -40749,6 +40904,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "ไม่ทราบ",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "ลาต: {lat}ลอน: {lon}",
               "src": "machine",
@@ -40847,14 +41007,14 @@
           }
         },
         "tr": {
-          "file": "0e6fcb54aefe",
+          "file": "73aab21a3e30",
           "counts": {
-            "esri": 60,
-            "esri-check": 1,
+            "esri": 57,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -41409,6 +41569,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Perimeter",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-radius",
               "src": "machine",
@@ -41699,11 +41864,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Toplam Alan",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg Area",
               "src": "machine",
@@ -41974,6 +42134,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Bilinmeyen Bilinmeyen Bilinmeyen Bilinmeyen Bilinmeyen",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Lat: {lat}Lon: {lon}",
               "src": "machine",
@@ -42072,14 +42237,14 @@
           }
         },
         "zh-cn": {
-          "file": "61f8dca5a23b",
+          "file": "6170c6f54b40",
           "counts": {
-            "esri": 60,
+            "esri": 59,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -42634,6 +42799,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "周边",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}- 无线电",
               "src": "machine",
@@ -42924,11 +43094,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "面积共计",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg 区域",
               "src": "machine",
@@ -43199,6 +43364,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "未知",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "发音 : {lat}龙: {lon}",
               "src": "machine",
@@ -43297,14 +43467,14 @@
           }
         },
         "uk": {
-          "file": "1033bed36175",
+          "file": "9209d81a2043",
           "counts": {
-            "esri": 59,
+            "esri": 58,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -43859,6 +44029,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Периметр",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-радіус",
               "src": "machine",
@@ -44149,11 +44324,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "Загальна площа",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Авг Площа",
               "src": "machine",
@@ -44424,6 +44594,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Невідомо",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Лат: {lat}Лонг: {lon}",
               "src": "machine",
@@ -44522,14 +44697,14 @@
           }
         },
         "vi": {
-          "file": "8162d60c006e",
+          "file": "4db3e0370939",
           "counts": {
-            "esri": 59,
+            "esri": 57,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 244,
             "stale": 0,
             "missing": 0
           },
@@ -45084,6 +45259,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "Vòng tròn",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-dilus",
               "src": "machine",
@@ -45329,6 +45509,11 @@
               "src": "machine",
               "h": "9deab3ba1525"
             },
+            "feet": {
+              "t": "Chân",
+              "src": "machine",
+              "h": "7037c84e3199"
+            },
             "areaUnit": {
               "t": "Đơn vị vùng",
               "src": "machine",
@@ -45373,11 +45558,6 @@
               "t": "Khoảng cách Avu",
               "src": "machine",
               "h": "deddfbf02384"
-            },
-            "totalArea": {
-              "t": "Tổng diện tích",
-              "src": "machine",
-              "h": "43bcd38ca651"
             },
             "avgArea": {
               "t": "Vùng Avg",
@@ -45649,6 +45829,11 @@
               "src": "machine",
               "h": "9bae384da148"
             },
+            "unknown": {
+              "t": "Không rõ",
+              "src": "machine",
+              "h": "bc7819b34ff8"
+            },
             "latLatLonLon": {
               "t": "Cỡ: {lat}Lon: {lon}",
               "src": "machine",
@@ -45747,14 +45932,14 @@
           }
         },
         "zh-hk": {
-          "file": "1a89f3570c18",
+          "file": "e719d1a637e1",
           "counts": {
-            "esri": 60,
+            "esri": 59,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -46309,6 +46494,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "周圍",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-拉迪烏斯",
               "src": "machine",
@@ -46599,11 +46789,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "總區域",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg 區域",
               "src": "machine",
@@ -46873,6 +47058,11 @@
               "t": "在下拉選單中導覽",
               "src": "machine",
               "h": "9bae384da148"
+            },
+            "unknown": {
+              "t": "未知",
+              "src": "machine",
+              "h": "bc7819b34ff8"
             },
             "latLatLonLon": {
               "t": "拉特: {lat}隆: {lon}",
@@ -46972,14 +47162,14 @@
           }
         },
         "zh-tw": {
-          "file": "1a89f3570c18",
+          "file": "e719d1a637e1",
           "counts": {
-            "esri": 60,
+            "esri": 59,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 243,
             "stale": 0,
             "missing": 0
           },
@@ -47534,6 +47724,11 @@
               "src": "machine",
               "h": "17ef4b190f1c"
             },
+            "perimeter": {
+              "t": "周圍",
+              "src": "machine",
+              "h": "329d3a41479d"
+            },
             "idRadius": {
               "t": "{id}-拉迪烏斯",
               "src": "machine",
@@ -47824,11 +48019,6 @@
               "src": "machine",
               "h": "deddfbf02384"
             },
-            "totalArea": {
-              "t": "總區域",
-              "src": "machine",
-              "h": "43bcd38ca651"
-            },
             "avgArea": {
               "t": "Avg 區域",
               "src": "machine",
@@ -48098,6 +48288,11 @@
               "t": "在下拉選單中導覽",
               "src": "machine",
               "h": "9bae384da148"
+            },
+            "unknown": {
+              "t": "未知",
+              "src": "machine",
+              "h": "bc7819b34ff8"
             },
             "latLatLonLon": {
               "t": "拉特: {lat}隆: {lon}",
@@ -48492,10 +48687,10 @@
       },
       "locales": {
         "ar": {
-          "file": "557f3b3b4b2f",
+          "file": "0f27c788192a",
           "counts": {
-            "esri": 58,
-            "esri-check": 4,
+            "esri": 59,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -48889,11 +49084,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "تنسيق العرض",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Coordinate Format",
               "src": "machine",
@@ -49138,11 +49328,6 @@
               "t": "لوحة لابل الرئيسية",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "موقف لابل",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "اعرض لابلايف",
@@ -49509,6 +49694,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "قياس المسافة",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "قياس المنطقة",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "قياس الدائرة",
               "src": "machine",
@@ -49632,7 +49827,7 @@
           }
         },
         "bg": {
-          "file": "5c8618187058",
+          "file": "bfb39cd7e697",
           "counts": {
             "esri": 58,
             "esri-check": 5,
@@ -50024,11 +50219,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Показване на координатите",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Координатен формат",
               "src": "machine",
@@ -50273,11 +50463,6 @@
               "t": "Маркиране на основния етикет",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Позиция на етикета",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Показване на етикети на живо",
@@ -50644,6 +50829,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Измерване на разстоянието",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Измерване на площта",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Измерване на кръга",
               "src": "machine",
@@ -50767,7 +50962,7 @@
           }
         },
         "bs": {
-          "file": "412ae740f00c",
+          "file": "58f5464be887",
           "counts": {
             "esri": 63,
             "esri-check": 0,
@@ -51159,11 +51354,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Pokaži &natuknice za alate",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format koordinata",
               "src": "machine",
@@ -51408,11 +51598,6 @@
               "t": "Glavni Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Pozicija oznake",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Pokaži žive oznake",
@@ -51774,6 +51959,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Mjerenje daljine",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Mjerenje područja",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Mjerenje kruga",
               "src": "machine",
@@ -51897,7 +52092,7 @@
           }
         },
         "ca": {
-          "file": "13dde4946a05",
+          "file": "3e582fddc9c9",
           "counts": {
             "esri": 57,
             "esri-check": 2,
@@ -52299,11 +52494,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Mostra coordenades",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format de coordenades",
               "src": "machine",
@@ -52548,11 +52738,6 @@
               "t": "Etiqueta principal Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posició de l' etiqueta",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Mostra les etiquetes de la vida",
@@ -52924,6 +53109,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Mesura de distància",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Mesura d' àrea",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Mesura de cercle",
               "src": "machine",
@@ -53052,7 +53247,7 @@
           }
         },
         "cs": {
-          "file": "3fc081bc71b4",
+          "file": "da913ff3678f",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -53444,11 +53639,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Zobrazit souřadnice",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Name",
               "src": "machine",
@@ -53693,11 +53883,6 @@
               "t": "Styling hlavního štítku",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Poloha štítku",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Zobrazit živé etikety",
@@ -54064,6 +54249,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Měření vzdálenosti",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Měření plochy",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Měření kružnice",
               "src": "machine",
@@ -54187,10 +54382,10 @@
           }
         },
         "da": {
-          "file": "0fb6152b603b",
+          "file": "99a5cba80809",
           "counts": {
-            "esri": 59,
-            "esri-check": 0,
+            "esri": 58,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -54584,11 +54779,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Vis koordinater",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinatformat",
               "src": "machine",
@@ -54833,11 +55023,6 @@
               "t": "Hovedmærkatstyling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Mærkets placering",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Vis levende etiketter",
@@ -55209,6 +55394,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Afstandsmåling",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Områdemåling",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Cirkelmåling",
               "src": "machine",
@@ -55342,14 +55537,14 @@
           }
         },
         "de": {
-          "file": "9c18a5373baf",
+          "file": "c5bf97c2986f",
           "counts": {
-            "esri": 57,
+            "esri": 58,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 228,
+            "machine": 227,
             "stale": 0,
             "missing": 0
           },
@@ -55739,11 +55934,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Show-Koordinaten",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinatenformat",
               "src": "machine",
@@ -55988,11 +56178,6 @@
               "t": "Main Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Position des Etiketts",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Show Live Labels",
@@ -56349,11 +56534,6 @@
               "src": "machine",
               "h": "ad2150291541"
             },
-            "uiShowHelpGuide": {
-              "t": "Show Help Guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
-            },
             "acres": {
               "t": "Acres",
               "src": "machine",
@@ -56368,6 +56548,16 @@
               "t": "Punktmessung",
               "src": "machine",
               "h": "287cf0a71516"
+            },
+            "distanceMeasurement": {
+              "t": "Abstandsmessung",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Flächenmessung",
+              "src": "machine",
+              "h": "476a2420ee82"
             },
             "circleMeasurement": {
               "t": "Kreismessung",
@@ -56497,10 +56687,10 @@
           }
         },
         "el": {
-          "file": "45aff9420022",
+          "file": "51934163680a",
           "counts": {
-            "esri": 61,
-            "esri-check": 2,
+            "esri": 59,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -56889,11 +57079,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Εμφάνιση συντεταγμένων",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Μορφή συντεταγμένων",
               "src": "machine",
@@ -57138,11 +57323,6 @@
               "t": "Κύριο στυλ ετικέτας",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Θέση ετικέτας",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Εμφάνιση ζωντανών ετικετών",
@@ -57509,6 +57689,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Μέτρηση απόστασης",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Μέτρηση περιοχής",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Μέτρηση κύκλου",
               "src": "machine",
@@ -57632,7 +57822,7 @@
           }
         },
         "es": {
-          "file": "29e44840ebd2",
+          "file": "0390907d289e",
           "counts": {
             "esri": 59,
             "esri-check": 2,
@@ -58024,11 +58214,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Mostrar coordenadas",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Coordinate Format",
               "src": "machine",
@@ -58273,11 +58458,6 @@
               "t": "Principal Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posición de etiqueta",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Mostrar etiquetas en vivo",
@@ -58649,6 +58829,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Medición de distancia",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Medición de la zona",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Medición del círculo",
               "src": "machine",
@@ -58777,10 +58967,10 @@
           }
         },
         "et": {
-          "file": "d970b71dd806",
+          "file": "060486096a55",
           "counts": {
-            "esri": 54,
-            "esri-check": 9,
+            "esri": 55,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -59169,11 +59359,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Koordinaatide näitamine",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinaadi vorming",
               "src": "machine",
@@ -59418,11 +59603,6 @@
               "t": "Pealdise stiil",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Sildi asukoht",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Näita live pealdisi",
@@ -59789,6 +59969,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Kauguse mõõtmine",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Piirkonna mõõtmine",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Ringi mõõtmine",
               "src": "machine",
@@ -59912,7 +60102,7 @@
           }
         },
         "fi": {
-          "file": "f79d92760a12",
+          "file": "76d7e23f57fd",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -60304,11 +60494,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Näytä koordinaatit",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinaattimuoto",
               "src": "machine",
@@ -60553,11 +60738,6 @@
               "t": "Pääetikettien muotoilu",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Merkin sijainti",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Näytä live- merkit",
@@ -60924,6 +61104,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Etäisyysmittaus",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Aluemittaus",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Ympyrän mittaus",
               "src": "machine",
@@ -61047,10 +61237,10 @@
           }
         },
         "fr": {
-          "file": "a3e6111c4a88",
+          "file": "6c7de1801deb",
           "counts": {
-            "esri": 55,
-            "esri-check": 1,
+            "esri": 53,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -61454,11 +61644,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Afficher les coordonnées",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format des coordonnées",
               "src": "machine",
@@ -61703,11 +61888,6 @@
               "t": "Étiquette principale",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Position de l'étiquette",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Afficher les étiquettes en direct",
@@ -62089,6 +62269,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Mesure de distance",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Mesure de zone",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Mesure du cercle",
               "src": "machine",
@@ -62217,10 +62407,10 @@
           }
         },
         "he": {
-          "file": "ba063bb2d348",
+          "file": "09c0001d2b95",
           "counts": {
-            "esri": 57,
-            "esri-check": 6,
+            "esri": 58,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -62609,11 +62799,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "הצג לתאם",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "פורמט",
               "src": "machine",
@@ -62858,11 +63043,6 @@
               "t": "המונחים: Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "המונחים",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "תגית Live Labels",
@@ -63229,6 +63409,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "מרחק",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "אזורי מדידה",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "מדד מעגל",
               "src": "machine",
@@ -63352,7 +63542,7 @@
           }
         },
         "hr": {
-          "file": "86c43d84dae5",
+          "file": "a0d4ce89570f",
           "counts": {
             "esri": 63,
             "esri-check": 0,
@@ -63744,11 +63934,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Pokaži &natuknice za alate",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format koordinata",
               "src": "machine",
@@ -63993,11 +64178,6 @@
               "t": "Glavna oznaka styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Položaj oznake",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Prikaži oznake uživo",
@@ -64359,6 +64539,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Mjerenje udaljenosti",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Mjerenje područja",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Mjerenje kruga",
               "src": "machine",
@@ -64482,10 +64672,10 @@
           }
         },
         "hu": {
-          "file": "18c74927ab5a",
+          "file": "622357b06f53",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 63,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -64874,11 +65064,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Koordináták megjelenítése",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinációs formátum",
               "src": "machine",
@@ -65123,11 +65308,6 @@
               "t": "Főbb címke Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Címke pozíció",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Élő címkék megjelenítése",
@@ -65494,6 +65674,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Távolsági mérés",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Terület mérése",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Kör mérése",
               "src": "machine",
@@ -65617,7 +65807,7 @@
           }
         },
         "id": {
-          "file": "8713dbbd9465",
+          "file": "1ee72496cbec",
           "counts": {
             "esri": 60,
             "esri-check": 1,
@@ -66014,11 +66204,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Tampilkan Koordinat",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format Koordinat",
               "src": "machine",
@@ -66263,11 +66448,6 @@
               "t": "Main Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posisi Label",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Tampilkan Label Hidup",
@@ -66634,6 +66814,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Pengukuran Jarak",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Ukuran Area",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Pengukuran Lingkaran",
               "src": "machine",
@@ -66762,10 +66952,10 @@
           }
         },
         "it": {
-          "file": "bea30b12927e",
+          "file": "df54af6e7a25",
           "counts": {
-            "esri": 58,
-            "esri-check": 3,
+            "esri": 57,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -67164,11 +67354,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Mostra Coordinate",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Formato coordinato",
               "src": "machine",
@@ -67413,11 +67598,6 @@
               "t": "Styling dell'etichetta principale",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posizione dell'etichetta",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Mostra etichette dal vivo",
@@ -67784,6 +67964,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Misurazione della distanza",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Misure di area",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Misurazione del cerchio",
               "src": "machine",
@@ -67907,7 +68097,7 @@
           }
         },
         "ja": {
-          "file": "e79cac945f48",
+          "file": "328d698c5626",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -68299,11 +68489,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "座標を表示する",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "座標形式",
               "src": "machine",
@@ -68548,11 +68733,6 @@
               "t": "主要なラベルのスタイリング",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "ラベルの位置",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "ライブラベルを表示する",
@@ -68919,6 +69099,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "距離測定",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "エリア測定",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "円の測定",
               "src": "machine",
@@ -69042,7 +69232,7 @@
           }
         },
         "ko": {
-          "file": "3170f866d0d4",
+          "file": "c067a7a9f674",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -69434,11 +69624,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "연락처",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "연락처",
               "src": "machine",
@@ -69683,11 +69868,6 @@
               "t": "주요 상표 스타일링",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "상표 위치",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "라이브 라벨보기",
@@ -70054,6 +70234,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "거리 측정",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "지역 측정",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "원형 측정",
               "src": "machine",
@@ -70177,7 +70367,7 @@
           }
         },
         "lt": {
-          "file": "c2285e085d7f",
+          "file": "0059a9807e8d",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -70569,11 +70759,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Rodyti koordinates",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinačių formatas",
               "src": "machine",
@@ -70818,11 +71003,6 @@
               "t": "pagrindinės etiketės stilius",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Etiketės padėtis",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Rodyti gyvas etiketes",
@@ -71189,6 +71369,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Ekrano matavimas",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Ploto matavimas",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Rato matavimas",
               "src": "machine",
@@ -71312,7 +71502,7 @@
           }
         },
         "lv": {
-          "file": "9042b378f8ac",
+          "file": "cbe29affba1e",
           "counts": {
             "esri": 60,
             "esri-check": 3,
@@ -71704,11 +71894,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Rādīt koordinātas",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinātu formāts",
               "src": "machine",
@@ -71953,11 +72138,6 @@
               "t": "Galvenās etiķetes styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Marķējuma novietojums",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Rādīt etiķetes",
@@ -72324,6 +72504,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Attāluma mērīšana",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Platības mērīšana",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Apļa mērīšana",
               "src": "machine",
@@ -72447,10 +72637,10 @@
           }
         },
         "no": {
-          "file": "0c0a5421d952",
+          "file": "4c5b0ab57dbd",
           "counts": {
-            "esri": 59,
-            "esri-check": 2,
+            "esri": 57,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -72839,11 +73029,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Vis koordinater",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinatformat",
               "src": "machine",
@@ -73088,11 +73273,6 @@
               "t": "Hovedetikett Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Merkeposisjon",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Vis Live Labels",
@@ -73464,6 +73644,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Avstandsmåling",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Områdemåling",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Sirkelmåling",
               "src": "machine",
@@ -73592,10 +73782,10 @@
           }
         },
         "nl": {
-          "file": "1aceac4d7934",
+          "file": "dcfe5ff2335b",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 59,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -73984,11 +74174,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Coördinaten tonen",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Coördinaatformaat",
               "src": "machine",
@@ -74233,11 +74418,6 @@
               "t": "Hoofdetiketstijl",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Labelpositie",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Live labels tonen",
@@ -74604,6 +74784,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Afstandsmeting",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Oppervlaktemeting",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Cirkelmeting",
               "src": "machine",
@@ -74727,7 +74917,7 @@
           }
         },
         "pl": {
-          "file": "85be1c03084a",
+          "file": "6c7a1395f722",
           "counts": {
             "esri": 60,
             "esri-check": 3,
@@ -75119,11 +75309,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Pokaż współrzędne",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format współrzędnych",
               "src": "machine",
@@ -75368,11 +75553,6 @@
               "t": "Main Etykieta Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Pozycja etykiety",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Pokaż etykiety na żywo",
@@ -75739,6 +75919,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Pomiar odległości",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Pomiar obszaru",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Pomiar okręgu",
               "src": "machine",
@@ -75862,7 +76052,7 @@
           }
         },
         "pt-br": {
-          "file": "bf5f3a91707f",
+          "file": "ea90afe1c9e8",
           "counts": {
             "esri": 58,
             "esri-check": 0,
@@ -76264,11 +76454,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Mostre coordenadas.",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Formato de Coordenadas",
               "src": "machine",
@@ -76513,11 +76698,6 @@
               "t": "Legenda principal Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posição da etiqueta",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Mostrar rótulos ao vivo",
@@ -76894,6 +77074,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Medição de Distância",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Medição de Área",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Medição do Círculo",
               "src": "machine",
@@ -77022,7 +77212,7 @@
           }
         },
         "pt-pt": {
-          "file": "a9d6b5f8fcba",
+          "file": "fb4779829bd9",
           "counts": {
             "esri": 57,
             "esri-check": 2,
@@ -77419,11 +77609,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Mostrar as Coordenadas",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Formato de Coordenadas",
               "src": "machine",
@@ -77668,11 +77853,6 @@
               "t": "Etiqueta principal Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Posição do rótulo",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Mostrar etiquetas ao vivo",
@@ -78049,6 +78229,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Medição de Distância",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Medição da Área",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Medição do Círculo",
               "src": "machine",
@@ -78177,7 +78367,7 @@
           }
         },
         "ro": {
-          "file": "6d510ef9bd0a",
+          "file": "97047eb75502",
           "counts": {
             "esri": 62,
             "esri-check": 0,
@@ -78569,11 +78759,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Arată coordonatele",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Format de coordonate",
               "src": "machine",
@@ -78818,11 +79003,6 @@
               "t": "Stilarea etichetei principale",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Poziția etichetei",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Arată etichete live",
@@ -79189,6 +79369,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Măsurarea distanței",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Măsurarea suprafeței",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Măsurarea cercului",
               "src": "machine",
@@ -79317,7 +79507,7 @@
           }
         },
         "ru": {
-          "file": "72bf90b0a8ac",
+          "file": "9a3d523ece51",
           "counts": {
             "esri": 59,
             "esri-check": 4,
@@ -79709,11 +79899,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Показать координаты",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Координационный формат",
               "src": "machine",
@@ -79958,11 +80143,6 @@
               "t": "Основная этикетка",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Позиция этикетки",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Показать Live Label",
@@ -80329,6 +80509,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Измерение расстояния",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Измерение площади",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Измерение окружности",
               "src": "machine",
@@ -80452,7 +80642,7 @@
           }
         },
         "sk": {
-          "file": "88c1de0cdfd4",
+          "file": "e12dd13b5f84",
           "counts": {
             "esri": 60,
             "esri-check": 3,
@@ -80844,11 +81034,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Zobraziť súradnice",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Formát súradnice",
               "src": "machine",
@@ -81093,11 +81278,6 @@
               "t": "Hlavná značka Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Umiestnenie označenia",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Zobraziť živé značky",
@@ -81464,6 +81644,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Meranie vzdialenosti",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Meranie plochy",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Meranie kruhu",
               "src": "machine",
@@ -81587,10 +81777,10 @@
           }
         },
         "sl": {
-          "file": "8568290ddee6",
+          "file": "aa7adf025712",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 63,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -81979,11 +82169,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Prikaži koordinate",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Oblika koordinat",
               "src": "machine",
@@ -82228,11 +82413,6 @@
               "t": "Glavna oznaka Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Položaj oznake",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Prikaži oznake v živo",
@@ -82599,6 +82779,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Merjenje razdalje",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Merjenje površine",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Merjenje kroga",
               "src": "machine",
@@ -82722,7 +82912,7 @@
           }
         },
         "sr": {
-          "file": "2040386412ed",
+          "file": "cbd1003ea387",
           "counts": {
             "esri": 62,
             "esri-check": 1,
@@ -83114,11 +83304,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Pokaži &natuknice za alate",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Формат координатеQShortcut",
               "src": "machine",
@@ -83363,11 +83548,6 @@
               "t": "Main Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Положај ознаке@ info: whatsthis",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Прикажи уживо ознаке@ info: whatsthis",
@@ -83734,6 +83914,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Mjerenje udaljenosti",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Mjerenje područja",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Mjerenje kruga",
               "src": "machine",
@@ -83857,7 +84047,7 @@
           }
         },
         "sv": {
-          "file": "00b9cc4ead1a",
+          "file": "7ffea024b5fa",
           "counts": {
             "esri": 60,
             "esri-check": 1,
@@ -84254,11 +84444,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Visa samordnare",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinera format",
               "src": "machine",
@@ -84503,11 +84688,6 @@
               "t": "Main Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Etikettposition",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Visa live etiketter",
@@ -84874,6 +85054,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Avståndsmätning",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Områdesmätning",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Cirkelmätning",
               "src": "machine",
@@ -85002,10 +85192,10 @@
           }
         },
         "th": {
-          "file": "b6500dac058f",
+          "file": "5dc541234a59",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 63,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -85394,11 +85584,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "แสดงพิกัด",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "รูปแบบพิกัด",
               "src": "machine",
@@ -85643,11 +85828,6 @@
               "t": "เส้นต่อเนื่องหลัก",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "ตําแหน่งของป้าย",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "แสดงป้ายบอกรับ",
@@ -86014,6 +86194,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "วัดระยะห่าง",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "การวัดพื้นที่",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "การวัดวงกลม",
               "src": "machine",
@@ -86137,14 +86327,14 @@
           }
         },
         "tr": {
-          "file": "67685f184788",
+          "file": "ef06c8df1709",
           "counts": {
             "esri": 59,
-            "esri-check": 2,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 226,
+            "machine": 225,
             "stale": 0,
             "missing": 0
           },
@@ -86529,11 +86719,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Show koordinates",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Koordinasyon",
               "src": "machine",
@@ -86778,11 +86963,6 @@
               "t": "Main Label Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Etiket Pozisyonu",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Canlı Etiketler",
@@ -87139,11 +87319,6 @@
               "src": "machine",
               "h": "ad2150291541"
             },
-            "uiShowHelpGuide": {
-              "t": "Show help guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
-            },
             "noneManualSelection": {
               "t": "Hayır (Manual Selection)",
               "src": "machine",
@@ -87153,6 +87328,16 @@
               "t": "Point ölçümü",
               "src": "machine",
               "h": "287cf0a71516"
+            },
+            "distanceMeasurement": {
+              "t": "Uzaktan ölçüm",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Alan ölçümü",
+              "src": "machine",
+              "h": "476a2420ee82"
             },
             "circleMeasurement": {
               "t": "Circle ölçümü",
@@ -87282,7 +87467,7 @@
           }
         },
         "zh-cn": {
-          "file": "be3a9f8cf1e6",
+          "file": "9709b316e8a2",
           "counts": {
             "esri": 62,
             "esri-check": 1,
@@ -87674,11 +87859,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "显示坐标",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "坐标格式",
               "src": "machine",
@@ -87923,11 +88103,6 @@
               "t": "主标签样式",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "标签位置",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "显示活标签",
@@ -88294,6 +88469,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "距离测量",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "面积测量",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "圆形测量",
               "src": "machine",
@@ -88417,10 +88602,10 @@
           }
         },
         "uk": {
-          "file": "e206c751825e",
+          "file": "4d27b42a4a6a",
           "counts": {
-            "esri": 61,
-            "esri-check": 2,
+            "esri": 62,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -88809,11 +88994,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Показати координати",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Координаційний формат",
               "src": "machine",
@@ -89058,11 +89238,6 @@
               "t": "Основні етикетки Styling",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Позиція етикетки",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Показати живі етикетки",
@@ -89429,6 +89604,16 @@
               "src": "machine",
               "h": "287cf0a71516"
             },
+            "distanceMeasurement": {
+              "t": "Вимірювання відстані",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Вимірювання площі",
+              "src": "machine",
+              "h": "476a2420ee82"
+            },
             "circleMeasurement": {
               "t": "Вимірювання висоти",
               "src": "machine",
@@ -89552,14 +89737,14 @@
           }
         },
         "vi": {
-          "file": "1fe1614b331e",
+          "file": "ca09cdef6a56",
           "counts": {
-            "esri": 63,
+            "esri": 62,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 224,
+            "machine": 225,
             "stale": 0,
             "missing": 0
           },
@@ -89944,11 +90129,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "Hiện & Tọa độ",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "Định dạng Tọa độ",
               "src": "machine",
@@ -90193,11 +90373,6 @@
               "t": "Comment",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "Chèn",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "Hiện nhãn trực tiếp",
@@ -90554,6 +90729,11 @@
               "src": "machine",
               "h": "ad2150291541"
             },
+            "feet": {
+              "t": "Chân",
+              "src": "machine",
+              "h": "7037c84e3199"
+            },
             "noneManualSelection": {
               "t": "Không",
               "src": "machine",
@@ -90563,6 +90743,16 @@
               "t": "Đo điểm",
               "src": "machine",
               "h": "287cf0a71516"
+            },
+            "distanceMeasurement": {
+              "t": "Khoảng cách",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "Đo diện tích",
+              "src": "machine",
+              "h": "476a2420ee82"
             },
             "circleMeasurement": {
               "t": "Đo tròn",
@@ -90687,7 +90877,7 @@
           }
         },
         "zh-hk": {
-          "file": "d08436f48418",
+          "file": "39eccbebf14a",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -91079,11 +91269,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "顯示座標",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "座標格式",
               "src": "machine",
@@ -91328,11 +91513,6 @@
               "t": "主標籤型態",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "標籤位置",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "顯示活的標籤",
@@ -91698,6 +91878,16 @@
               "t": "分量度量",
               "src": "machine",
               "h": "287cf0a71516"
+            },
+            "distanceMeasurement": {
+              "t": "相距度量",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "地區度量",
+              "src": "machine",
+              "h": "476a2420ee82"
             },
             "circleMeasurement": {
               "t": "圓形度量",
@@ -91822,7 +92012,7 @@
           }
         },
         "zh-tw": {
-          "file": "d08436f48418",
+          "file": "39eccbebf14a",
           "counts": {
             "esri": 61,
             "esri-check": 2,
@@ -92214,11 +92404,6 @@
               "src": "machine",
               "h": "4646e69a5206"
             },
-            "uiShowCoordinates": {
-              "t": "顯示座標",
-              "src": "machine",
-              "h": "08ed0d9cc1b9"
-            },
             "uiCoordinateFormat": {
               "t": "座標格式",
               "src": "machine",
@@ -92463,11 +92648,6 @@
               "t": "主標籤型態",
               "src": "machine",
               "h": "47321f40c735"
-            },
-            "uiLabelPosition": {
-              "t": "標籤位置",
-              "src": "machine",
-              "h": "18adad48ea70"
             },
             "uiShowLiveLabels": {
               "t": "顯示活的標籤",
@@ -92833,6 +93013,16 @@
               "t": "分量度量",
               "src": "machine",
               "h": "287cf0a71516"
+            },
+            "distanceMeasurement": {
+              "t": "相距度量",
+              "src": "machine",
+              "h": "2ef30408dd80"
+            },
+            "areaMeasurement": {
+              "t": "地區度量",
+              "src": "machine",
+              "h": "476a2420ee82"
             },
             "circleMeasurement": {
               "t": "圓形度量",

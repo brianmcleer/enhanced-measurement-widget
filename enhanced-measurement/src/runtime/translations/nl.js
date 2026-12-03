@@ -219,7 +219,7 @@ System.register([], function (e) {
         areaCount: "Aantal gebieden",
         circleCount: "Aantal cirkels",
         avgDistance: "Avg-afstand",
-        totalArea: "Totale oppervlakte",
+        totalArea: "Totaal oppervlakte",
         avgArea: "Gem. gebied",
         totalPerimeter: "Totaal gebied",
         avgSegmentLength: "Segmentlengte",

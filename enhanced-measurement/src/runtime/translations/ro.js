@@ -219,7 +219,7 @@ System.register([], function (e) {
         areaCount: "Număr de zone",
         circleCount: "Număr cerc",
         avgDistance: "Distanța Avg",
-        totalArea: "Zonă totală",
+        totalArea: "Suprafață totală",
         avgArea: "Zona Avg",
         totalPerimeter: "Perimetru total",
         avgSegmentLength: "Lungimea segmentului Avg",

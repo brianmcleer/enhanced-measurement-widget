@@ -104,7 +104,7 @@ System.register([], function (e) {
         uiMeasurementDisplay: "Prikaz mjerenja",
         uiShowLiveMeasurement: "Prikaži mjerenje uživo",
         uiAutoLabelMeasurements: "Samooznačene mjere",
-        uiShowCoordinates: "Pokaži &natuknice za alate",
+        uiShowCoordinates: "Prikaži koordinate",
         uiCoordinateFormat: "Format koordinata",
         uiShowTotalDistance: "Prikaži ukupnu udaljenost",
         uiContinuousDrawing: "Kontinuirano crtanje",

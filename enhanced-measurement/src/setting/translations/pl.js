@@ -258,7 +258,7 @@ System.register([], function (e) {
         noneManualSelection: "Brak (wybór ręczny)",
         pointMeasurement: "Pomiar punktowy",
         distanceMeasurement: "Pomiar odległości",
-        areaMeasurement: "Pomiar pola powierzchni",
+        areaMeasurement: "Pomiar obszaru",
         circleMeasurement: "Pomiar okręgu",
         rectangleMeasurement: "Pomiar prostokąta",
         triangleMeasurement: "Pomiar trójkąta",

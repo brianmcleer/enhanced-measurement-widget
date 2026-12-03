@@ -219,7 +219,7 @@ System.register([], function (e) {
         areaCount: "Nombre de zones",
         circleCount: "Compte du cercle",
         avgDistance: "Distance moyenne",
-        totalArea: "Secteur",
+        totalArea: "Surface totale",
         avgArea: "Secteur Avg",
         totalPerimeter: "Périmètre total",
         avgSegmentLength: "Longueur du segment Avg",

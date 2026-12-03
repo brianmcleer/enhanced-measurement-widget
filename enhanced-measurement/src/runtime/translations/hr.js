@@ -137,7 +137,7 @@ System.register([], function (e) {
         idArea: "{id}-područje",
         area: "Poligona",
         idPerim: "{id}-perim",
-        perimeter: "Opseg",
+        perimeter: "Područje",
         idRadius: "{id}-radijus",
         radius: "Polumjer",
         idCirc: "{id}-krug",

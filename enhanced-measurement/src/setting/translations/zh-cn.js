@@ -162,7 +162,7 @@ System.register([], function (e) {
         uiHaloColor: "晕圈颜色",
         uiHaloSize: "晕圈大小",
         uiMainLabelStyling: "主标签样式",
-        uiLabelPosition: "标签位置",
+        uiLabelPosition: "标注位置",
         uiShowLiveLabels: "显示活标签",
         uiLiveLabelFontSize: "活标签字体大小",
         uiEnableImportExport: "启用进出口",

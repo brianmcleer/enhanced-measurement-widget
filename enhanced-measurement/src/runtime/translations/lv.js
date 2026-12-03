@@ -107,7 +107,7 @@ System.register([], function (e) {
         doubleClickToRename: "Dubultklikšķis, lai pārdēvētu",
         chooseColor: "Izvēlēties krāsu",
         colorC: "Krāsa {c}",
-        zoomTo: "Tuvināt",
+        zoomTo: "Tālummaiņa",
         zoomToMeasurementOnMap: "Tuvināt uz kartēm",
         export: "Eksportēt",
         csv: "CSV",
