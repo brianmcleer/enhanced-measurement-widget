@@ -3,7 +3,7 @@
   "compilerOptions": {
     "target": "ES2018",
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "lib": [ "ESNext", "DOM", "DOM.Iterable" ],
     "jsx": "react-jsx",
     "jsxImportSource": "@emotion/react",
