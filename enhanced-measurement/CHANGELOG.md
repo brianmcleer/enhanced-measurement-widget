@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.5 (2026-12-04)
+
+- Security: dompurify (pulled in by jsPDF) raised to 3.5.1 for GHSA-hrxw-jjj6-2g2j (high) and GHSA-qm7q-q8h9-jg8q (medium). Override in `package.json` set to `^3.5.1`; `package-lock.json` and `pnpm-lock.yaml` both updated. Supersedes Dependabot PR #8.
+
 ## 1.5.4 (2026-12-04)
 
 ### Changed
