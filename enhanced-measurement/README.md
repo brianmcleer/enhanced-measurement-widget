@@ -39,7 +39,7 @@ https://community.esri.com/t5/experience-builder-custom-widgets/enhanced-measure
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19, 1.20, or 1.21 (these versions run React 19; EB 1.18 and earlier are not supported)
+- ArcGIS Experience Builder Developer Edition 1.19, 1.20, 1.21 or 1.22 (these versions run React 19; EB 1.18 and earlier are not supported)
 - Node.js as required by your EB version
 
 Dependencies (these install automatically with the standard EB client install; no per-package install needed):
@@ -110,9 +110,9 @@ This means Experience Builder found more than one widget registering the same `n
 
 If removing one copy makes the widget disappear from the widget picker entirely, the remaining copy is nested too deep. Move it so `manifest.json` is directly inside the widget folder.
 
-### Visual Studio shows hundreds of TypeScript errors on EB 1.21
+### Visual Studio shows hundreds of TypeScript errors on EB 1.21 and later
 
-Experience Builder 1.21 installs the client with pnpm. Visual Studio cannot read through the pnpm junctions under `client\node_modules` (`IDE1100 Access to the path ... is denied`), so its own TypeScript analysis has no types for React, jimu or the Maps SDK and reports errors the webpack build does not have. Webpack (`npm start` in `client`) is the only type authority.
+Experience Builder 1.21 and later install the client with pnpm. Visual Studio cannot read through the pnpm junctions under `client\node_modules` (`IDE1100 Access to the path ... is denied`), so its own TypeScript analysis has no types for React, jimu or the Maps SDK and reports errors the webpack build does not have. Webpack (`npm start` in `client`) is the only type authority.
 
 The widget ships a self-contained `tsconfig.json` and `src/exb-editor-shims.d.ts` that give Visual Studio everything it needs without touching `node_modules`. They are `noEmit` and ignored by the build. To use them:
 

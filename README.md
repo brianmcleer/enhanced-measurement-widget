@@ -58,7 +58,7 @@ The `enhanced-measurement` subfolder is the shippable widget. Drop it into your 
 
 ## Requirements
 
-- Experience Builder Developer Edition 1.19 or 1.20 (React 19). EB 1.18 and earlier are not supported.
+- Experience Builder Developer Edition 1.19, 1.20, 1.21 or 1.22 (React 19). EB 1.18 and earlier are not supported.
 - The widget's dependencies (`@turf/turf`, `jspdf`) install automatically with the standard EB client install, because they are listed in the widget's `package.json` inside `your-extensions/widgets/`.
 
 ## Updating the widget on GitHub

@@ -2,6 +2,23 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.4 (2026-12-04)
+
+### Changed
+- Lengths and areas use Esri's geometry operators (`geodeticLengthOperator`, `geodeticAreaOperator`, `lengthOperator`, `areaOperator`) instead of `geometryEngine`, which Esri deprecated in Maps SDK 4.32. Maps in State Plane, UTM or another local projected system still get planar results, as before. Web Mercator and geographic maps still get geodetic results. Each operator loads on its own and the wait is capped at 3 seconds, so a blocked load cannot hang the widget.
+- When the operators cannot load (for example the local developer server with WASM blocked), measuring now falls back to turf on longitude/latitude. Before, it returned 0 when `geometryEngine` failed to load.
+- Map labels, the live readout while drawing, segment and edge names while reshaping, the undo and delete messages, the module load error and the PDF reports now come from the translation file. In languages outside Latin-1 (for example Chinese, Japanese, Arabic, Russian) the PDF stays in English, because the PDF fonts cannot show those characters. CSV and GeoJSON column names stay in English, since other programs read them.
+- Segment and edge names shown while reshaping now use the configured segment and edge prefixes, the same as everywhere else.
+- Map popups while the triangle tool is active: the widget now saves the app's popup setting and puts it back afterwards, instead of always turning popups back on. It uses the map component's `popupDisabled` when the map is an `arcgis-map` element, otherwise `view.popupEnabled`, which also works before any popup has opened.
+
+## 1.5.3 (2026-12-04)
+
+Esri developer guidance check for Experience Builder 1.22 (Maps SDK for JavaScript, authentication, accessibility).
+
+- Map navigation can be cancelled. Zoom to measurement, the pan to a pinned segment and the zoom after an import now go through one helper that passes an `AbortSignal` to `view.goTo`, cancels the previous navigation when a new one starts, and cancels any navigation still running when the widget closes. An interrupted navigation is no longer reported as an error; before this, Zoom to measurement had no error handling at all.
+- Lat/long conversion loads Esri's project operator (`esri/geometry/operators/projectOperator`) first and only falls back to the older `esri/geometry/projection` module, which Esri is replacing. Results are the same.
+- README: Experience Builder 1.22 listed as supported.
+
 ## 1.5.2 (2026-12-02)
 
 - Fixed three type-check errors in `src/runtime/widget.tsx` when building against Esri's full jimu-core types. The record list sent to Near Me was inferred with `type: string` instead of the `'selected'` literal that `DataRecordSet` requires. It is now typed as `DataRecordSet[]`. No change in behavior. Reported by Nicholas Cramer (brianmcleer/draw-advanced-widget#12).

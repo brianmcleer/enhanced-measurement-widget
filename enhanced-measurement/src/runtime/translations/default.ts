@@ -329,7 +329,36 @@ export default {
   unknownError: 'unknown error',
   unserializableError: 'unserializable error',
   input: 'Input',
-  radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2: 'Radius: {formatValue} {currentLinearUnit}\nCircumference: {formatValue2} {currentLinearUnit2}\nArea: {formatValue3} {currentAreaUnit}',
-  areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit: 'Area: {formatValue} {currentAreaUnit}\nPerimeter: {formatValue2} {currentLinearUnit}',
-  sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2: 'Side Length: {formatValue} {currentLinearUnit}\nPerimeter: {formatValue2} {currentLinearUnit2}\nArea: {formatValue3} {currentAreaUnit}'
+
+  /* Map labels, live readout and toasts */
+  fieldValue: '{label}: {value}',
+  distance: 'Distance',
+  removedSegmentFrom: 'Removed "{segment}" from "{name}"',
+  deletedLabel: 'Deleted "{label}"',
+  deletedOneMeasurement: 'Deleted 1 measurement',
+  deletedCountMeasurements: 'Deleted {count} measurements',
+  failedToLoadModules: 'Failed to load required modules: {error}',
+
+  /* PDF reports (languages outside Latin-1 print in English: the PDF fonts cannot show them) */
+  measurementReport: 'Measurement Report',
+  allMeasurementsReport: 'All Measurements Report',
+  measurementDetailsHeading: 'Measurement Details:',
+  segmentsHeading: 'Segments:',
+  perimeterEdgesHeading: 'Perimeter Edges:',
+  date: 'Date',
+  generated: 'Generated',
+  xWebMercator: 'X (Web Mercator)',
+  yWebMercator: 'Y (Web Mercator)',
+  numberOfSegments: 'Number of Segments',
+  numberOfEdges: 'Number of Edges',
+  start: 'Start',
+  end: 'End',
+  centerLatitude: 'Center Latitude',
+  centerLongitude: 'Center Longitude',
+  points: 'Points',
+  circles: 'Circles',
+  edges: 'Edges',
+  pdfLatLonLine: 'Lat: {lat}° | Lon: {lon}°',
+  pdfFooterGeneratedPage: 'Generated on {date} | Page {page} of {pages}',
+  pdfFooterToolPage: 'Enhanced Measurement Tool | Page {page} of {pages}'
 }

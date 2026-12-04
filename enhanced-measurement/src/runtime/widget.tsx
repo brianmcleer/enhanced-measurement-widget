@@ -19,6 +19,7 @@ import { beacon } from '../shared/beacon';
 import type { BeaconHandle } from '../shared/beacon';
 import './style.css';
 import { __locale, __setIntl, __t, __tc } from './i18n-t'
+import __enMessages from './translations/default'
 import { projectedToLonLat, canProjectToLonLat } from './pureProjection'
 
 // Dropdown Menu Components (shadcn/ui style) - WCAG 2.1 AA Accessible
@@ -408,7 +409,14 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     private webMercatorUtils: any = null;
     private projection: any = null;
     private SpatialReference: any = null;
-    private geometryEngine: any = null;
+    /** Geometry operators (Maps SDK 4.32+ replacement for geometryEngine). Each slot is
+     *  (geometry, options) => number, or missing when that operator could not load. */
+    private geomOps: {
+        geodeticLength?: (g: any, o?: any) => number;
+        geodeticArea?: (g: any, o?: any) => number;
+        planarLength?: (g: any, o?: any) => number;
+        planarArea?: (g: any, o?: any) => number;
+    } = {};
     private FeatureSnappingLayerSource: any = null;
 
     private sketchLayer: any = null;
@@ -426,12 +434,15 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     private resizeObserver: ResizeObserver | null = null;
     /** Track mounted state so async callbacks (module loads, file reads, Esri callbacks) can avoid calling setState after unmount. */
     private _isMounted: boolean = false;
+    private popupRestore: (() => void) | null = null;
     /** Sketch handler refs we keep for explicit removal when switching map views (instead of leaking on the old SketchViewModel). */
     private sketchHandlers: any[] = [];
     /** Temporary layer that draws the highlighted segment (hover or click in the detail list). */
     private highlightLayer: any = null;
     /** Small lat/long readout that follows the cursor while a draw tool is active (see updateCoordinateReadout). */
     private coordReadout: HTMLDivElement | null = null;
+    /** Cancels the previous map navigation when a new one starts, and all of them on unmount. */
+    private navAbort: AbortController | null = null;
     /** Refs map keyed by measurement id — replaces leaky `this[`exportTrigger_${id}`]` properties so we can clean up on delete. */
     private exportTriggerRefs: Map<string, HTMLElement | null> = new Map();
     private overflowTriggerRefs: Map<string, HTMLElement | null> = new Map();
@@ -912,6 +923,8 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
     componentWillUnmount() {
         this._isMounted = false;
+        if (this.navAbort) { this.navAbort.abort(); this.navAbort = null; }
+        this.resumeMapPopups();
         if (this.deleteToastTimer) { clearTimeout(this.deleteToastTimer); this.deleteToastTimer = null; }
         if (this.noticeToastTimer) { clearTimeout(this.noticeToastTimer); this.noticeToastTimer = null; }
         if (this.persistTimer) {
@@ -1202,6 +1215,62 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     }
 
 
+    /** "Label: value unit" in the app language, e.g. "Distance: 1.25 miles". */
+    labelLine(key: string, value: number, unit: string): string {
+        return __t('fieldValue', { label: __t(key), value: `${this.formatValue(value)} ${unit}` });
+    }
+
+    distanceLabelText(distance: number, linearUnit: string): string {
+        return this.labelLine('distance', distance, linearUnit);
+    }
+
+    circleLabelText(radius: number, circumference: number, area: number, linearUnit: string, areaUnit: string): string {
+        return [
+            this.labelLine('radius', radius, linearUnit),
+            this.labelLine('circumference', circumference, linearUnit),
+            this.labelLine('area', area, areaUnit)
+        ].join('\n');
+    }
+
+    areaLabelText(area: number, perimeter: number, areaUnit: string, linearUnit: string): string {
+        return [
+            this.labelLine('area', area, areaUnit),
+            this.labelLine('perimeter', perimeter, linearUnit)
+        ].join('\n');
+    }
+
+    triangleLabelText(sideLength: number, perimeter: number, area: number, linearUnit: string, areaUnit: string): string {
+        return [
+            this.labelLine('sideLength', sideLength, linearUnit),
+            this.labelLine('perimeter', perimeter, linearUnit),
+            this.labelLine('area', area, areaUnit)
+        ].join('\n');
+    }
+
+    /**
+     * Text for the PDF in the app language. jsPDF's built-in fonts only cover Latin-1,
+     * so text in another script (Chinese, Arabic, Cyrillic and so on) would print as
+     * garbage; English is used for those languages instead.
+     */
+    pdfT(id: string, values?: { [key: string]: any }): string {
+        const t = __t(id, values);
+        if (!/[^\u0000-ÿ]/.test(t)) return t;
+        const en: string = (__enMessages as any)[id] ?? id;
+        return en.replace(/\{(\w+)\}/g, (m: string, k: string) => (values && values[k] != null ? String(values[k]) : m));
+    }
+
+    /** "Label: value" line for the PDF. */
+    pdfField(key: string, value: string | number): string {
+        return this.pdfT('fieldValue', { label: this.pdfT(key), value: String(value) });
+    }
+
+    /** Measurement type name for the PDF ("Distance", "Circle" ...). */
+    pdfTypeName(type: string): string {
+        const key = type === 'distance' ? 'distance' : type;
+        if ((__enMessages as any)[key]) return this.pdfT(key);
+        return type.charAt(0).toUpperCase() + type.slice(1);
+    }
+
     getMeasurementLabelText(measurement: MeasurementRecord): string {
         const geometry = measurement.geometry;
         let labelText: string;
@@ -1209,11 +1278,11 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         if (geometry.type === 'point') {
             labelText = this.getPointLabelText(measurement.coordinates);
         } else if (geometry.type === 'polyline') {
-            labelText = `Distance: ${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`;
+            labelText = this.distanceLabelText(measurement.totalDistance, measurement.linearUnit);
         } else if (measurement.type === 'circle') {
-            labelText = `Radius: ${this.formatValue(measurement.radius)} ${measurement.linearUnit}\nCircumference: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}\nArea: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`;
+            labelText = this.circleLabelText(measurement.radius, measurement.perimeter, measurement.totalArea, measurement.linearUnit, measurement.areaUnit);
         } else {
-            labelText = `Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}\nPerimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`;
+            labelText = this.areaLabelText(measurement.totalArea, measurement.perimeter, measurement.areaUnit, measurement.linearUnit);
         }
 
         return labelText;
@@ -1859,9 +1928,10 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 'esri/geometry/SpatialReference'
             ]);
 
-            // Load geometryEngine separately - its dependencies (geometryEngineAsync,
-            // geometry.js, symbols.js) are blocked by CSP in local dev. Loading it
-            // separately prevents a failure from taking down the whole widget.
+            // Geometry operators replace geometryEngine (deprecated since Maps SDK 4.32).
+            // Each one loads on its own, so one failure cannot take down the widget, and the
+            // wait is capped: on the local dev server WASM can be blocked by CSP and an AMD
+            // load then never settles. Measuring falls back to turf until they are ready.
             // Suppress the AMD scriptError noise during the attempt.
             const _origErr = console.error;
             const _suppressedErr = (...args: any[]) => {
@@ -1871,12 +1941,14 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             };
             console.error = _suppressedErr;
             try {
-                const [ge] = await loadArcGISJSAPIModules(['esri/geometry/geometryEngine']);
-                this.geometryEngine = ge;
+                await Promise.race([
+                    this.loadGeometryOperators(),
+                    new Promise<void>(resolve => setTimeout(resolve, 3000))
+                ]);
             } catch (_) {
-                this.geometryEngine = null; // local dev only - Euclidean fallback used instead
+                // turf fallback used instead
             } finally {
-                // Restore synchronously — but only if no one else has further-patched console.error in the meantime.
+                // Restore synchronously, but only if no one else has further-patched console.error in the meantime.
                 if (console.error === _suppressedErr) {
                     console.error = _origErr;
                 }
@@ -1907,7 +1979,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             console.error('Failed to load modules:', error);
             const errMsg = (error && typeof error === 'object' && 'message' in error) ? (error as Error).message : String(error || 'unknown error');
             this.safeSetState({
-                moduleLoadError: `Failed to load required modules: ${errMsg}`
+                moduleLoadError: __t('failedToLoadModules', { error: errMsg })
             });
         }
     }
@@ -1949,13 +2021,14 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             if (this.labelLayer) this.refreshPointLabels();
         };
 
-        loadArcGISJSAPIModules(['esri/geometry/projection']).then(([proj]) => {
-            return proj.load().then(() => engineReady(proj));
+        // The project operator is Esri's replacement for the older esri/geometry/projection module,
+        // so it is tried first; the older module is only a fallback for SDK builds without it.
+        loadArcGISJSAPIModules(['esri/geometry/operators/projectOperator']).then(([op]) => {
+            const ready = op.isLoaded && op.isLoaded() ? Promise.resolve() : op.load();
+            return ready.then(() => engineReady({ project: (geometry: any, sr: any) => op.execute(geometry, sr) }));
         }).catch(() => {
-            // Older projection module unavailable: try its replacement, the project operator
-            return loadArcGISJSAPIModules(['esri/geometry/operators/projectOperator']).then(([op]) => {
-                const ready = op.isLoaded && op.isLoaded() ? Promise.resolve() : op.load();
-                return ready.then(() => engineReady({ project: (geometry: any, sr: any) => op.execute(geometry, sr) }));
+            return loadArcGISJSAPIModules(['esri/geometry/projection']).then(([proj]) => {
+                return proj.load().then(() => engineReady(proj));
             });
         }).catch(() => {
             // No engine (WebAssembly blocked, as in the Developer Edition client).
@@ -2267,13 +2340,13 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
                 this.setState({
                     liveMeasurement: {
-                        value: `Distance: ${this.formatValue(distance)} ${this.state.currentLinearUnit}`,
+                        value: this.distanceLabelText(distance, this.state.currentLinearUnit),
                         type: 'distance'
                     }
                 });
 
                 // Update live label
-                this.updateLiveLabel(geometry, `Distance: ${this.formatValue(distance)} ${this.state.currentLinearUnit}`, 'polyline');
+                this.updateLiveLabel(geometry, this.distanceLabelText(distance, this.state.currentLinearUnit), 'polyline');
             } else if (geometryType === 'polygon' && geometry.rings && geometry.rings[0] && geometry.rings[0].length > 2) {
                 const rings = geometry.rings[0];
                 const areaConverted = this.measureArea(geometry, this.state.currentAreaUnit);
@@ -2287,21 +2360,21 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
                     this.setState({
                         liveMeasurement: {
-                            value: `Radius: ${this.formatValue(radius)} ${this.state.currentLinearUnit}\nCircumference: ${this.formatValue(perimeter)} ${this.state.currentLinearUnit}\nArea: ${this.formatValue(areaConverted)} ${this.state.currentAreaUnit}`,
+                            value: this.circleLabelText(radius, perimeter, areaConverted, this.state.currentLinearUnit, this.state.currentAreaUnit),
                             type: 'circle'
                         }
                     });
 
-                    this.updateLiveLabel(geometry, __t("radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2", { formatValue: this.formatValue(radius), currentLinearUnit: this.state.currentLinearUnit, formatValue2: this.formatValue(perimeter), currentLinearUnit2: this.state.currentLinearUnit, formatValue3: this.formatValue(areaConverted), currentAreaUnit: this.state.currentAreaUnit }), 'polygon');
+                    this.updateLiveLabel(geometry, this.circleLabelText(radius, perimeter, areaConverted, this.state.currentLinearUnit, this.state.currentAreaUnit), 'polygon');
                 } else {
                     this.setState({
                         liveMeasurement: {
-                            value: `Area: ${this.formatValue(areaConverted)} ${this.state.currentAreaUnit}\nPerimeter: ${this.formatValue(perimeter)} ${this.state.currentLinearUnit}`,
+                            value: this.areaLabelText(areaConverted, perimeter, this.state.currentAreaUnit, this.state.currentLinearUnit),
                             type: 'area'
                         }
                     });
 
-                    this.updateLiveLabel(geometry, __t("areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit", { formatValue: this.formatValue(areaConverted), currentAreaUnit: this.state.currentAreaUnit, formatValue2: this.formatValue(perimeter), currentLinearUnit: this.state.currentLinearUnit }), 'polygon');
+                    this.updateLiveLabel(geometry, this.areaLabelText(areaConverted, perimeter, this.state.currentAreaUnit, this.state.currentLinearUnit), 'polygon');
                 }
             } else if (geometryType === 'point') {
                 const lonLat = this.convertToGeographic(geometry.x, geometry.y, geometry.spatialReference);
@@ -2714,7 +2787,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 if (pts && pts[index] && pts[index + 1] && view && view.extent && this.Polyline) {
                     const line = new this.Polyline({ paths: [[pts[index], pts[index + 1]]], spatialReference: m.geometry.spatialReference });
                     if (!line.extent || !view.extent.contains(line.extent)) {
-                        view.goTo(line, { duration: 300 }).catch(() => { /* interrupted by another navigation */ });
+                        this.navigateTo(line, { duration: 300 });
                     }
                 }
             } catch (_) { /* highlight still shows; panning is a convenience */ }
@@ -2779,7 +2852,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
             this.setState(prevState => ({
                 measurements: prevState.measurements.map(x => x.id === measurementId ? updated : x),
-                undoToast: { message: `Removed "${segment.label}" from "${m.label}"`, action }
+                undoToast: { message: __t('removedSegmentFrom', { segment: String(segment.label), name: String(m.label) }), action }
             }), () => {
                 this.refreshSingleMeasurementLabels(updated);
                 this.refreshNearMeLocation(measurementId);
@@ -2834,7 +2907,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
                     // Recalculate distance
                     const distance = this.measureLength(geometry, measurement.linearUnit);
-                    labelText = `Distance: ${this.formatValue(distance)} ${measurement.linearUnit}`;
+                    labelText = this.distanceLabelText(distance, measurement.linearUnit);
                 } else if (geometry.type === 'polygon') {
                     labelPoint = geometry.centroid;
 
@@ -2848,9 +2921,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         const centerY = geometry.centroid.y;
                         const edgePoint = rings[0];
                         const radius = this.measurePointDistance(centerX, centerY, edgePoint[0], edgePoint[1], geometry.spatialReference, measurement.linearUnit);
-                        labelText = `Radius: ${this.formatValue(radius)} ${measurement.linearUnit}\nCircumference: ${this.formatValue(perimeter)} ${measurement.linearUnit}\nArea: ${this.formatValue(areaConverted)} ${measurement.areaUnit}`;
+                        labelText = this.circleLabelText(radius, perimeter, areaConverted, measurement.linearUnit, measurement.areaUnit);
                     } else {
-                        labelText = `Area: ${this.formatValue(areaConverted)} ${measurement.areaUnit}\nPerimeter: ${this.formatValue(perimeter)} ${measurement.linearUnit}`;
+                        labelText = this.areaLabelText(areaConverted, perimeter, measurement.areaUnit, measurement.linearUnit);
                     }
                 }
 
@@ -2905,12 +2978,14 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                             measurement.linearUnit
                         );
 
-                        const segmentLabel = measurement.type === 'distance' ? `Segment ${segmentIndex + 1}` : `Edge ${segmentIndex + 1}`;
+                        const segmentLabel = measurement.type === 'distance'
+                            ? `${__tc((this.props.config || {}).segmentLabelPrefix, 'segment')} ${segmentIndex + 1}`
+                            : `${__tc((this.props.config || {}).edgeLabelPrefix, 'edge')} ${segmentIndex + 1}`;
                         const segPlacement = this.getSegmentLabelPlacement(geometry, startCoords, endCoords);
 
                         label.geometry = segPlacement.point;
                         label.symbol = new this.TextSymbol({
-                            text: `${segmentLabel}: ${this.formatValue(distance)} ${measurement.linearUnit}`,
+                            text: __t('fieldValue', { label: segmentLabel, value: `${this.formatValue(distance)} ${measurement.linearUnit}` }),
                             color: (this.props.config || {}).segmentLabelColor || (this.props.config || {}).labelColor || 'white',
                             haloColor: (this.props.config || {}).segmentLabelHaloColor || (this.props.config || {}).labelHaloColor || measurement.color,
                             haloSize: (this.props.config || {}).segmentLabelHaloSize ?? (this.props.config || {}).labelHaloSize ?? 1.5,
@@ -3262,62 +3337,104 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     }
 
     /**
-     * Geodesic length using JSAPI geometryEngine directly on a raw JSAPI geometry.
-     * Works correctly for ANY spatial reference (Web Mercator, UTM 32612, Geographic, etc.)
-     * without needing coordinate conversion. Falls back to turf on WGS84 geojson.
+     * Load the geometry operators that replace geometryEngine. Function names are
+     * feature-detected: Maps SDK 5.2 adds geodeticLengthExecute(), lengthExecute() and
+     * areaExecute() and deprecates execute() on those operators; older 5.x builds only
+     * have execute(). Geodetic operators also need load() before first use.
      */
-    // Returns true when coordinates are in a projected metric CS (e.g. UTM)
-    // where raw XY differences are in meters and Euclidean math is valid.
+    async loadGeometryOperators(): Promise<void> {
+        const specs: Array<[keyof EnhancedMeasurement['geomOps'], string, string]> = [
+            ['geodeticLength', 'esri/geometry/operators/geodeticLengthOperator', 'geodeticLength'],
+            ['geodeticArea', 'esri/geometry/operators/geodeticAreaOperator', 'geodeticArea'],
+            ['planarLength', 'esri/geometry/operators/lengthOperator', 'length'],
+            ['planarArea', 'esri/geometry/operators/areaOperator', 'area']
+        ];
+        await Promise.all(specs.map(async ([slot, path, prefix]) => {
+            try {
+                const [mod] = await loadArcGISJSAPIModules([path]);
+                const op: any = mod && (mod.default && typeof mod.default === 'object' ? mod.default : mod);
+                if (!op) return;
+                const exec = typeof op[`${prefix}Execute`] === 'function' ? op[`${prefix}Execute`] : op.execute;
+                if (typeof exec !== 'function') return;
+                const isLoaded = typeof op[`${prefix}IsLoaded`] === 'function' ? op[`${prefix}IsLoaded`] : op.isLoaded;
+                const load = typeof op[`${prefix}Load`] === 'function' ? op[`${prefix}Load`] : op.load;
+                if (typeof isLoaded === 'function' && !isLoaded.call(op) && typeof load === 'function') {
+                    await load.call(op);
+                }
+                if (!this._isMounted) return;
+                this.geomOps[slot] = (g: any, o?: any) => exec.call(op, g, o);
+            } catch (_) {
+                // Not available here (local dev without WASM, or an older SDK). turf fallback is used.
+            }
+        }));
+    }
+
+    /** True for a projected SR other than Web Mercator (State Plane, UTM and the like). */
+    isLocalProjectedSR(sr: any): boolean {
+        return !!sr && !sr.isGeographic && !sr.isWebMercator;
+    }
+
+    /** Meters to the widget unit (standard or custom). */
+    metersToLinearUnit(meters: number, unit: string): number {
+        if (this.isCustomLinearUnit(unit)) return meters / this.getCustomLinearFactor(unit);
+        const turfUnit = unit === 'nautical-miles' || unit === 'nauticalMiles' ? 'nauticalmiles' : unit;
+        return turf.convertLength(meters, 'meters' as any, turfUnit as any);
+    }
+
+    /** Square meters to the widget area unit (standard or custom). */
+    squareMetersToAreaUnit(sqm: number, unit: string): number {
+        if (this.isCustomAreaUnit(unit)) return sqm / this.getCustomAreaFactor(unit);
+        return this.convertArea(sqm, 'square-meters', unit);
+    }
+
+    /** Run one geometry operator and return a finite, non-negative number, or null. */
+    runGeomOp(slot: keyof EnhancedMeasurement['geomOps'], geometry: any, options: any): number | null {
+        const fn = this.geomOps[slot];
+        if (!fn) return null;
+        try {
+            const v = Math.abs(Number(fn(geometry, options)));
+            return isFinite(v) ? v : null;
+        } catch (_) {
+            return null;
+        }
+    }
+
     /**
      * Measure length of a JSAPI geometry in the requested unit.
      *
      * Strategy (handles ANY coordinate system):
-     * 1. Try geometryEngine.geodesicLength — correct for any SR, works on deployed
-     *    Portal servers. Throws "Not Implemented" in local dev (WASM blocked by CSP).
-     * 2. Fallback: geometryEngine.planarLength — works everywhere, no WASM needed.
-     *    Uses the geometry's native SR units and converts. Accurate for projected SRs
-     *    (UTM meters, State Plane feet, etc.). Not ideal for geographic SRs at scale
-     *    but acceptable as a local-dev fallback.
-     * 3. Further fallback: webMercatorUtils → turf for Web Mercator / WGS84 SRs.
+     * 1. Local projected SR (State Plane, UTM): planar length (lengthOperator). Same
+     *    result as before, when geometryEngine.geodesicLength refused these SRs.
+     * 2. Geodetic length (geodeticLengthOperator) for Web Mercator and geographic SRs,
+     *    and as the backup for a projected SR.
+     * 3. turf on longitude/latitude (convertToGeographic, which works without the
+     *    projection engine). Used in local dev when the operators cannot load.
      */
     measureLength(jsapiGeometry: any, unit: string): number {
         try {
-            if (!jsapiGeometry || !this.geometryEngine) return 0;
-            const linearUnit = this.isCustomLinearUnit(unit) ? 'meters' : unit;
+            if (!jsapiGeometry) return 0;
+            const sr = jsapiGeometry.spatialReference;
 
-            // Primary: geodesic (correct for any SR, needs WASM - works on Portal)
-            try {
-                const result = this.geometryEngine.geodesicLength(jsapiGeometry, linearUnit);
-                const meters = Math.abs(result);
-                if (!isNaN(meters) && meters >= 0) {
-                    if (this.isCustomLinearUnit(unit)) return meters / this.getCustomLinearFactor(unit);
-                    return meters;
-                }
-            } catch (_) {
-                // geodesicLength requires WASM - blocked in local dev, fall through
+            if (this.isLocalProjectedSR(sr)) {
+                const planar = this.runGeomOp('planarLength', jsapiGeometry, { unit: 'meters' });
+                if (planar !== null) return this.metersToLinearUnit(planar, unit);
             }
 
-            // Fallback: planar — no WASM needed, handles any projected SR
-            // geometryEngine converts to meters automatically when unit='meters'
-            try {
-                const planar = Math.abs(this.geometryEngine.planarLength(jsapiGeometry, 'meters'));
-                if (!isNaN(planar) && planar > 0) {
-                    if (this.isCustomLinearUnit(unit)) return planar / this.getCustomLinearFactor(unit);
-                    return turf.convertLength(planar, 'meters' as any, unit as any);
-                }
-            } catch (_) { }
+            const geodetic = this.runGeomOp('geodeticLength', jsapiGeometry, { unit: 'meters' });
+            if (geodetic !== null) return this.metersToLinearUnit(geodetic, unit);
 
-            // Last resort: WGS84/Web Mercator conversion → turf
+            // Fallback: longitude/latitude → turf (geodesic)
             if (jsapiGeometry.type === 'polyline' && jsapiGeometry.paths?.[0]) {
                 const coords = jsapiGeometry.paths[0].map((p: number[]) =>
-                    this.convertToGeographic(p[0], p[1], jsapiGeometry.spatialReference)
+                    this.convertToGeographic(p[0], p[1], sr)
                 );
                 if (coords.length >= 2) return this.turfLength(turf.lineString(coords), unit);
             }
             if (jsapiGeometry.type === 'polygon' && jsapiGeometry.rings?.[0]) {
                 const coords = jsapiGeometry.rings[0].map((p: number[]) =>
-                    this.convertToGeographic(p[0], p[1], jsapiGeometry.spatialReference)
+                    this.convertToGeographic(p[0], p[1], sr)
                 );
+                if (coords.length < 3) return 0;
                 if (coords[0][0] !== coords[coords.length - 1][0] || coords[0][1] !== coords[coords.length - 1][1]) {
                     coords.push(coords[0]);
                 }
@@ -3331,41 +3448,32 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
     /**
      * Measure area of a JSAPI polygon in the requested unit.
-     * Same strategy as measureLength: geodesic → planar → turf fallback.
+     * Same strategy as measureLength: planar for a local projected SR, geodetic
+     * otherwise, turf when the operators are not available.
      */
     measureArea(jsapiGeometry: any, unit: string): number {
         try {
             if (!jsapiGeometry || jsapiGeometry.type !== 'polygon') return 0;
             if (!jsapiGeometry.rings?.[0] || jsapiGeometry.rings[0].length < 3) return 0;
-            if (!this.geometryEngine) return 0;
+            const sr = jsapiGeometry.spatialReference;
 
-            // Primary: geodesic (needs WASM)
-            try {
-                const sqm = Math.abs(this.geometryEngine.geodesicArea(jsapiGeometry, 'square-meters'));
-                if (!isNaN(sqm) && sqm > 0) {
-                    if (this.isCustomAreaUnit(unit)) return sqm / this.getCustomAreaFactor(unit);
-                    return this.convertArea(sqm, 'square-meters', unit);
-                }
-            } catch (_) { }
+            if (this.isLocalProjectedSR(sr)) {
+                const planar = this.runGeomOp('planarArea', jsapiGeometry, { unit: 'square-meters' });
+                if (planar !== null) return this.squareMetersToAreaUnit(planar, unit);
+            }
 
-            // Fallback: planar (no WASM)
-            try {
-                const sqm = Math.abs(this.geometryEngine.planarArea(jsapiGeometry, 'square-meters'));
-                if (!isNaN(sqm) && sqm > 0) {
-                    if (this.isCustomAreaUnit(unit)) return sqm / this.getCustomAreaFactor(unit);
-                    return this.convertArea(sqm, 'square-meters', unit);
-                }
-            } catch (_) { }
+            const geodetic = this.runGeomOp('geodeticArea', jsapiGeometry, { unit: 'square-meters' });
+            if (geodetic !== null) return this.squareMetersToAreaUnit(geodetic, unit);
 
-            // Last resort: turf
+            // Fallback: turf on longitude/latitude
             const coords = jsapiGeometry.rings[0].map((p: number[]) =>
-                this.convertToGeographic(p[0], p[1], jsapiGeometry.spatialReference)
+                this.convertToGeographic(p[0], p[1], sr)
             );
             if (coords[0][0] !== coords[coords.length - 1][0] || coords[0][1] !== coords[coords.length - 1][1]) {
                 coords.push(coords[0]);
             }
             const sqm = turf.area(turf.polygon([coords]));
-            return this.convertArea(sqm, 'square-meters', unit);
+            return this.squareMetersToAreaUnit(sqm, unit);
         } catch (e) {
             return 0;
         }
@@ -3391,28 +3499,6 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         } catch (e) {
             return 0;
         }
-    }
-
-    /** Map widget linear unit strings to geometryEngine unit strings */
-    toGeometryEngineLinearUnit(unit: string): string {
-        const map: Record<string, string> = {
-            'miles': 'miles', 'feet': 'feet', 'meters': 'meters',
-            'kilometers': 'kilometers', 'yards': 'yards',
-            'nautical-miles': 'nautical-miles', 'nauticalMiles': 'nautical-miles'
-        };
-        return map[unit] || 'meters';
-    }
-
-    /** Map widget area unit strings to geometryEngine unit strings */
-    toGeometryEngineAreaUnit(unit: string): string {
-        const map: Record<string, string> = {
-            'square-meters': 'square-meters', 'square-feet': 'square-feet',
-            'square-kilometers': 'square-kilometers', 'square-miles': 'square-miles',
-            'square-yards': 'square-yards', 'acres': 'acres', 'hectares': 'hectares',
-            'squareMeters': 'square-meters', 'squareFeet': 'square-feet',
-            'squareKilometers': 'square-kilometers', 'squareMiles': 'square-miles'
-        };
-        return map[unit] || 'square-meters';
     }
 
     /**
@@ -3869,13 +3955,13 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 });
             }
 
-            labelText = `Distance: ${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`;
+            labelText = this.distanceLabelText(measurement.totalDistance, measurement.linearUnit);
         } else if (measurement.type === 'circle') {
             labelPoint = geometry.centroid;
-            labelText = `Radius: ${this.formatValue(measurement.radius)} ${measurement.linearUnit}\nCircumference: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}\nArea: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`;
+            labelText = this.circleLabelText(measurement.radius, measurement.perimeter, measurement.totalArea, measurement.linearUnit, measurement.areaUnit);
         } else {
             labelPoint = geometry.centroid;
-            labelText = `Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}\nPerimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`;
+            labelText = this.areaLabelText(measurement.totalArea, measurement.perimeter, measurement.areaUnit, measurement.linearUnit);
         }
 
         // Main measurement label - adjust offsets for print-ready mode
@@ -4351,7 +4437,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             // If we're currently viewing this measurement in the detail pane, fall back to the list
             detailViewMeasurementId: prevState.detailViewMeasurementId === id ? null : prevState.detailViewMeasurementId,
             undoToast: opts.showToast !== false
-                ? { message: `Deleted "${measurement.label}"`, action }
+                ? { message: __t('deletedLabel', { label: String(measurement.label) }), action }
                 : prevState.undoToast
         }));
 
@@ -4526,12 +4612,8 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         this.setState({ trianglePoints: [], liveMeasurement: null });
         this.clearLiveLabel();
 
-        // Disable popups while drawing. Maps SDK 5.x: view.popup is undefined until a popup
-        // has opened, so guard every access and prefer closePopup() when present.
-        try {
-            if (typeof (view as any).closePopup === 'function') (view as any).closePopup();
-            if (view.popup) (view.popup as any).autoOpenEnabled = false;
-        } catch (e) { /* popup not available on this view */ }
+        // Stop popups from opening while the triangle tool takes map clicks.
+        this.suspendMapPopups(view);
 
         let startPoint: any = null;
         let previewGraphic: any = null;
@@ -4578,7 +4660,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 // Cleanup handlers
                 clickHandler.remove();
                 pointerMoveHandler.remove();
-                try { if (view.popup) (view.popup as any).autoOpenEnabled = true; } catch (e) { /* popup not available */ }
+                this.resumeMapPopups();
                 view.container.style.cursor = 'default';
 
                 // Restart if continuous drawing
@@ -4634,7 +4716,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
                 this.setState({
                     liveMeasurement: {
-                        value: `Side Length: ${this.formatValue(avgSideLength)} ${this.state.currentLinearUnit}\nPerimeter: ${this.formatValue(perimeter)} ${this.state.currentLinearUnit}\nArea: ${this.formatValue(areaConverted)} ${this.state.currentAreaUnit}`,
+                        value: this.triangleLabelText(avgSideLength, perimeter, areaConverted, this.state.currentLinearUnit, this.state.currentAreaUnit),
                         type: 'triangle'
                     }
                 });
@@ -4642,7 +4724,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 // Update live label
                 this.updateLiveLabel(
                     triangle,
-                    __t("sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2", { formatValue: this.formatValue(avgSideLength), currentLinearUnit: this.state.currentLinearUnit, formatValue2: this.formatValue(perimeter), currentLinearUnit2: this.state.currentLinearUnit, formatValue3: this.formatValue(areaConverted), currentAreaUnit: this.state.currentAreaUnit }),
+                    this.triangleLabelText(avgSideLength, perimeter, areaConverted, this.state.currentLinearUnit, this.state.currentAreaUnit),
                     'polygon'
                 );
             } catch (error) {
@@ -4692,6 +4774,48 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         });
     }
 
+    /**
+     * Stop map popups from opening while a drawing tool takes clicks, and remember the
+     * app's own setting so it comes back exactly as it was. Maps SDK 5.2 deprecates
+     * view.popup (and view.popupEnabled) in favor of the map component, so the map
+     * component's popupDisabled is used when the view sits in an arcgis-map element.
+     * Otherwise view.popupEnabled, which works before any popup has been created,
+     * unlike view.popup.autoOpenEnabled.
+     */
+    suspendMapPopups(view: any): void {
+        if (!view || this.popupRestore) return;
+        try { if (typeof view.closePopup === 'function') view.closePopup(); } catch (_) { /* no popup open */ }
+        try {
+            const container: any = view.container;
+            const mapEl: any = container && typeof container.closest === 'function' ? container.closest('arcgis-map') : null;
+            if (mapEl && 'popupDisabled' in mapEl) {
+                const prev = mapEl.popupDisabled;
+                mapEl.popupDisabled = true;
+                this.popupRestore = () => { mapEl.popupDisabled = prev; };
+                return;
+            }
+            if ('popupEnabled' in view) {
+                const prev = view.popupEnabled;
+                view.popupEnabled = false;
+                this.popupRestore = () => { view.popupEnabled = prev; };
+                return;
+            }
+            const popup: any = view.popup;
+            if (popup && 'autoOpenEnabled' in popup) {
+                const prev = popup.autoOpenEnabled;
+                popup.autoOpenEnabled = false;
+                this.popupRestore = () => { popup.autoOpenEnabled = prev; };
+            }
+        } catch (_) { /* popup settings not available on this view */ }
+    }
+
+    /** Put map popups back the way suspendMapPopups found them. */
+    resumeMapPopups(): void {
+        const restore = this.popupRestore;
+        this.popupRestore = null;
+        if (restore) { try { restore(); } catch (_) { /* view already destroyed */ } }
+    }
+
     cleanupTriangleHandlers() {
         if (this.triangleClickHandler) {
             this.triangleClickHandler.remove();
@@ -4704,10 +4828,8 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             this.setState({ liveMeasurement: null });
         }
 
-        // Re-enable popups
-        if (this.state && this.state.jimuMapView && this.state.jimuMapView.view && this.state.jimuMapView.view.popup) {
-            (this.state.jimuMapView.view.popup as any).autoOpenEnabled = true;
-        }
+        // Popups back to how the app had them
+        this.resumeMapPopups();
 
         if (this.state && this.state.jimuMapView && this.state.jimuMapView.view && this.state.jimuMapView.view.container) {
             this.state.jimuMapView.view.container.style.cursor = 'default';
@@ -4774,7 +4896,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             selectMode: false,
             selectedIds: new Set<string>(),
             undoToast: {
-                message: `Deleted ${ids.length} measurement${ids.length === 1 ? '' : 's'}`,
+                message: ids.length === 1 ? __t('deletedOneMeasurement') : __t('deletedCountMeasurements', { count: ids.length }),
                 action: null,
                 bulkCount: ids.length
             }
@@ -4944,9 +5066,29 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         });
     }
 
+    /**
+     * view.goTo with cancellation: a new navigation cancels the one still running, and unmounting
+     * cancels whatever is left. A cancelled or interrupted navigation is not an error.
+     */
+    navigateTo(target: any, options: any = {}): Promise<void> {
+        const view = this.state.jimuMapView && this.state.jimuMapView.view;
+        if (!view) return Promise.resolve();
+        if (this.navAbort) this.navAbort.abort();
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        this.navAbort = controller;
+        const opts = controller ? { ...options, signal: controller.signal } : options;
+        return Promise.resolve(view.goTo(target, opts))
+            .catch((error: any) => {
+                const name = error && (error.name || '');
+                if (name === 'AbortError' || name === 'view:goto-interrupted') return;
+                console.warn('Map navigation failed:', error);
+            })
+            .finally(() => { if (this.navAbort === controller) this.navAbort = null; });
+    }
+
     zoomToMeasurement(measurement: MeasurementRecord) {
         if (this.state.jimuMapView && measurement.graphic) {
-            this.state.jimuMapView.view.goTo({
+            this.navigateTo({
                 target: measurement.graphic,
                 scale: this.state.jimuMapView.view.scale / 2
             });
@@ -5313,11 +5455,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 if (importedMeasurements.length > 0 && this.state.jimuMapView) {
                     const graphics = importedMeasurements.map(m => m.graphic).filter(g => g);
                     if (graphics.length > 0) {
-                        this.state.jimuMapView.view.goTo(graphics, {
+                        this.navigateTo(graphics, {
                             duration: 1000,
                             easing: 'ease-in-out'
-                        }).catch(err => {
-                            console.warn('Could not zoom to imported features:', err);
                         });
                     }
                 }
@@ -5523,7 +5663,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         // Title
         doc.setFontSize(20);
         doc.setFont('helvetica', 'bold');
-        doc.text('Measurement Report', pageWidth / 2, yPos, { align: 'center' });
+        doc.text(this.pdfT('measurementReport'), pageWidth / 2, yPos, { align: 'center' });
         yPos += 12;
 
         // Measurement Label
@@ -5538,9 +5678,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         doc.setFont('helvetica', 'normal');
 
         // Date and Type
-        doc.text(`Date: ${measurement.timestamp.toLocaleString(__locale())}`, 20, yPos);
+        doc.text(this.pdfField('date', measurement.timestamp.toLocaleString(__locale())), 20, yPos);
         yPos += 6;
-        doc.text(`Type: ${measurement.type.charAt(0).toUpperCase() + measurement.type.slice(1)}`, 20, yPos);
+        doc.text(this.pdfField('type', this.pdfTypeName(measurement.type)), 20, yPos);
         yPos += 10;
 
         // Capture and add screenshot full-width
@@ -5555,29 +5695,29 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         // Measurement Details
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(11);
-        doc.text('Measurement Details:', 20, yPos);
+        doc.text(this.pdfT('measurementDetailsHeading'), 20, yPos);
         yPos += 7;
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
 
         if (measurement.type === 'point') {
-            doc.text(`Latitude: ${measurement.coordinates.lat.toFixed(6)}°`, 30, yPos);
+            doc.text(this.pdfField('latitude', `${measurement.coordinates.lat.toFixed(6)}°`), 30, yPos);
             yPos += 6;
-            doc.text(`Longitude: ${measurement.coordinates.lon.toFixed(6)}°`, 30, yPos);
+            doc.text(this.pdfField('longitude', `${measurement.coordinates.lon.toFixed(6)}°`), 30, yPos);
             yPos += 6;
-            doc.text(`X (Web Mercator): ${measurement.coordinates.x.toFixed(2)}`, 30, yPos);
+            doc.text(this.pdfField('xWebMercator', measurement.coordinates.x.toFixed(2)), 30, yPos);
             yPos += 6;
-            doc.text(`Y (Web Mercator): ${measurement.coordinates.y.toFixed(2)}`, 30, yPos);
+            doc.text(this.pdfField('yWebMercator', measurement.coordinates.y.toFixed(2)), 30, yPos);
         } else if (measurement.type === 'distance') {
-            doc.text(`Total Distance: ${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalDistance', `${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Number of Segments: ${measurement.segments.length}`, 30, yPos);
+            doc.text(this.pdfField('numberOfSegments', measurement.segments.length), 30, yPos);
             yPos += 10;
 
             // Segments
             if (measurement.segments.length > 0) {
                 doc.setFont('helvetica', 'bold');
-                doc.text('Segments:', 20, yPos);
+                doc.text(this.pdfT('segmentsHeading'), 20, yPos);
                 yPos += 7;
                 doc.setFont('helvetica', 'normal');
 
@@ -5590,26 +5730,26 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(`Distance: ${this.formatValue(segment.distance)} ${measurement.linearUnit}`, 35, yPos);
+                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
                     yPos += 5;
-                    doc.text(`Start: ${this.formatSegmentCoords(segment.startPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
-                    doc.text(`End: ${this.formatSegmentCoords(segment.endPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('end', this.formatSegmentCoords(segment.endPoint)), 35, yPos);
                     yPos += 7;
                 });
             }
         } else if (measurement.type === 'area') {
-            doc.text(`Total Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalArea', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Perimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Number of Edges: ${measurement.segments.length}`, 30, yPos);
+            doc.text(this.pdfField('numberOfEdges', measurement.segments.length), 30, yPos);
             yPos += 10;
 
             // Perimeter Edges
             if (measurement.segments.length > 0) {
                 doc.setFont('helvetica', 'bold');
-                doc.text('Perimeter Edges:', 20, yPos);
+                doc.text(this.pdfT('perimeterEdgesHeading'), 20, yPos);
                 yPos += 7;
                 doc.setFont('helvetica', 'normal');
 
@@ -5622,38 +5762,38 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(`Distance: ${this.formatValue(segment.distance)} ${measurement.linearUnit}`, 35, yPos);
+                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
                     yPos += 5;
-                    doc.text(`Start: ${this.formatSegmentCoords(segment.startPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
-                    doc.text(`End: ${this.formatSegmentCoords(segment.endPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('end', this.formatSegmentCoords(segment.endPoint)), 35, yPos);
                     yPos += 7;
                 });
             }
         } else if (measurement.type === 'circle') {
-            doc.text(`Radius: ${this.formatValue(measurement.radius)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('radius', `${this.formatValue(measurement.radius)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 30, yPos);
+            doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Circumference: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('circumference', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Center Latitude: ${measurement.coordinates.lat.toFixed(6)}°`, 30, yPos);
+            doc.text(this.pdfField('centerLatitude', `${measurement.coordinates.lat.toFixed(6)}°`), 30, yPos);
             yPos += 6;
-            doc.text(`Center Longitude: ${measurement.coordinates.lon.toFixed(6)}°`, 30, yPos);
+            doc.text(this.pdfField('centerLongitude', `${measurement.coordinates.lon.toFixed(6)}°`), 30, yPos);
         } else if (measurement.type === 'triangle') {
-            doc.text(`Side Length: ${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('sideLength', `${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Total Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalArea', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Perimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`, 30, yPos);
+            doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
             yPos += 6;
-            doc.text(`Number of Edges: ${measurement.segments.length}`, 30, yPos);
+            doc.text(this.pdfField('numberOfEdges', measurement.segments.length), 30, yPos);
             yPos += 10;
 
             // Perimeter Edges
             if (measurement.segments.length > 0) {
                 doc.setFont('helvetica', 'bold');
-                doc.text('Perimeter Edges:', 20, yPos);
+                doc.text(this.pdfT('perimeterEdgesHeading'), 20, yPos);
                 yPos += 7;
                 doc.setFont('helvetica', 'normal');
 
@@ -5666,11 +5806,11 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(`Distance: ${this.formatValue(segment.distance)} ${measurement.linearUnit}`, 35, yPos);
+                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
                     yPos += 5;
-                    doc.text(`Start: ${this.formatSegmentCoords(segment.startPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
-                    doc.text(`End: ${this.formatSegmentCoords(segment.endPoint)}`, 35, yPos);
+                    doc.text(this.pdfField('end', this.formatSegmentCoords(segment.endPoint)), 35, yPos);
                     yPos += 7;
                 });
             }
@@ -5682,7 +5822,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             doc.setPage(i);
             doc.setFontSize(8);
             doc.setTextColor(128);
-            doc.text(`Generated on ${new Date().toLocaleString(__locale())} | Page ${i} of ${pageCount}`, pageWidth / 2, pageHeight - 5, { align: 'center' });
+            doc.text(this.pdfT('pdfFooterGeneratedPage', { date: new Date().toLocaleString(__locale()), page: i, pages: pageCount }), pageWidth / 2, pageHeight - 5, { align: 'center' });
         }
 
         // Save
@@ -5765,33 +5905,33 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         // Title
         doc.setFontSize(20);
         doc.setFont('helvetica', 'bold');
-        doc.text('All Measurements Report', pageWidth / 2, yPos, { align: 'center' });
+        doc.text(this.pdfT('allMeasurementsReport'), pageWidth / 2, yPos, { align: 'center' });
         yPos += 15;
 
         // Report Date
         doc.setFontSize(10);
         doc.setFont('helvetica', 'normal');
-        doc.text(`Generated: ${new Date().toLocaleString(__locale())}`, pageWidth / 2, yPos, { align: 'center' });
+        doc.text(this.pdfField('generated', new Date().toLocaleString(__locale())), pageWidth / 2, yPos, { align: 'center' });
         yPos += 15;
 
         // Summary Statistics
         const stats = this.getStatistics();
         doc.setFontSize(14);
         doc.setFont('helvetica', 'bold');
-        doc.text('Summary Statistics', 20, yPos);
+        doc.text(this.pdfT('summaryStatistics'), 20, yPos);
         yPos += 10;
 
         doc.setFontSize(10);
         doc.setFont('helvetica', 'normal');
-        doc.text(`Total Measurements: ${stats.totalMeasurements}`, 30, yPos);
+        doc.text(this.pdfField('totalMeasurements', stats.totalMeasurements), 30, yPos);
         yPos += 6;
 
         // Build type summary only for active types
         const typeSummary = [];
-        if (stats.pointMeasurements > 0) typeSummary.push(`Points: ${stats.pointMeasurements}`);
-        if (stats.distanceMeasurements > 0) typeSummary.push(`Distance: ${stats.distanceMeasurements}`);
-        if (stats.areaMeasurements > 0) typeSummary.push(`Area: ${stats.areaMeasurements}`);
-        if (stats.circleMeasurements > 0) typeSummary.push(`Circles: ${stats.circleMeasurements}`);
+        if (stats.pointMeasurements > 0) typeSummary.push(this.pdfField('points', stats.pointMeasurements));
+        if (stats.distanceMeasurements > 0) typeSummary.push(this.pdfField('distance', stats.distanceMeasurements));
+        if (stats.areaMeasurements > 0) typeSummary.push(this.pdfField('area', stats.areaMeasurements));
+        if (stats.circleMeasurements > 0) typeSummary.push(this.pdfField('circles', stats.circleMeasurements));
 
         if (typeSummary.length > 0) {
             doc.text(typeSummary.join(' | '), 30, yPos);
@@ -5799,22 +5939,22 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         }
 
         if (stats.totalSegments > 0) {
-            doc.text(`Total Segments: ${stats.totalSegments}`, 30, yPos);
+            doc.text(this.pdfField('totalSegments', stats.totalSegments), 30, yPos);
             yPos += 6;
         }
 
         if (stats.totalDistance > 0) {
-            doc.text(`Total Distance: ${this.formatValue(stats.totalDistance)} ${this.state.currentLinearUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalDistance', `${this.formatValue(stats.totalDistance)} ${this.state.currentLinearUnit}`), 30, yPos);
             yPos += 6;
         }
 
         if (stats.totalArea > 0) {
-            doc.text(`Total Area: ${this.formatValue(stats.totalArea)} ${this.state.currentAreaUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalArea', `${this.formatValue(stats.totalArea)} ${this.state.currentAreaUnit}`), 30, yPos);
             yPos += 6;
         }
 
         if (stats.totalPerimeter > 0) {
-            doc.text(`Total Perimeter: ${this.formatValue(stats.totalPerimeter)} ${this.state.currentLinearUnit}`, 30, yPos);
+            doc.text(this.pdfField('totalPerimeter', `${this.formatValue(stats.totalPerimeter)} ${this.state.currentLinearUnit}`), 30, yPos);
             yPos += 6;
         }
 
@@ -5823,7 +5963,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         // Individual Measurements
         doc.setFontSize(14);
         doc.setFont('helvetica', 'bold');
-        doc.text('Measurements', 20, yPos);
+        doc.text(this.pdfT('measurements'), 20, yPos);
         yPos += 10;
 
         for (let idx = 0; idx < this.state.measurements.length; idx++) {
@@ -5856,37 +5996,37 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 yPos += imgHeight + 6;
             }
 
-            doc.text(`Date: ${measurement.timestamp.toLocaleString(__locale())}`, 25, yPos);
+            doc.text(this.pdfField('date', measurement.timestamp.toLocaleString(__locale())), 25, yPos);
             yPos += 5;
-            doc.text(`Type: ${measurement.type.charAt(0).toUpperCase() + measurement.type.slice(1)}`, 25, yPos);
+            doc.text(this.pdfField('type', this.pdfTypeName(measurement.type)), 25, yPos);
             yPos += 5;
 
             if (measurement.type === 'point') {
-                doc.text(`Lat: ${measurement.coordinates.lat.toFixed(6)}° | Lon: ${measurement.coordinates.lon.toFixed(6)}°`, 25, yPos);
+                doc.text(this.pdfT('pdfLatLonLine', { lat: measurement.coordinates.lat.toFixed(6), lon: measurement.coordinates.lon.toFixed(6) }), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'distance') {
-                doc.text(`Distance: ${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`, 25, yPos);
+                doc.text(this.pdfField('distance', `${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Segments: ${measurement.segments.length}`, 25, yPos);
+                doc.text(this.pdfField('segments', measurement.segments.length), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'area') {
-                doc.text(`Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 25, yPos);
+                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Perimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`, 25, yPos);
+                doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Edges: ${measurement.segments.length}`, 25, yPos);
+                doc.text(this.pdfField('edges', measurement.segments.length), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'circle') {
-                doc.text(`Radius: ${this.formatValue(measurement.radius)} ${measurement.linearUnit}`, 25, yPos);
+                doc.text(this.pdfField('radius', `${this.formatValue(measurement.radius)} ${measurement.linearUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 25, yPos);
+                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'triangle') {
-                doc.text(`Side Length: ${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`, 25, yPos);
+                doc.text(this.pdfField('sideLength', `${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Area: ${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`, 25, yPos);
+                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
                 yPos += 5;
-                doc.text(`Perimeter: ${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`, 25, yPos);
+                doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 25, yPos);
                 yPos += 5;
 
             }
@@ -5899,7 +6039,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             doc.setPage(i);
             doc.setFontSize(8);
             doc.setTextColor(128);
-            doc.text(`Enhanced Measurement Tool | Page ${i} of ${pageCount}`, pageWidth / 2, pageHeight - 5, { align: 'center' });
+            doc.text(this.pdfT('pdfFooterToolPage', { page: i, pages: pageCount }), pageWidth / 2, pageHeight - 5, { align: 'center' });
         }
 
         // Save

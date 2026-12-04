@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "03784e9057d3",
-      "keys": 303,
+      "en": "cd46b3edb94f",
+      "keys": 328,
       "hashes": {
         "_widgetLabel": "302ebaf90be8",
         "helpTitle": "c47ae15370cf",
@@ -306,22 +306,47 @@
         "unknownError": "af6321ca7a8b",
         "unserializableError": "76e73551597a",
         "input": "b568d47f2e24",
-        "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": "eecb8dae45c4",
-        "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": "11a3d293fa73",
-        "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": "599dbd8a3c31"
+        "fieldValue": "468ddecacd77",
+        "distance": "423208095dd7",
+        "removedSegmentFrom": "63121a302593",
+        "deletedLabel": "eaabaa782ea7",
+        "deletedOneMeasurement": "38aaf656d5ea",
+        "deletedCountMeasurements": "8800da793ef5",
+        "failedToLoadModules": "e6a28000ca15",
+        "measurementReport": "f1a7e112c0d8",
+        "allMeasurementsReport": "6fdd1f8d53fb",
+        "measurementDetailsHeading": "3018cc3edd48",
+        "segmentsHeading": "24db6f22967f",
+        "perimeterEdgesHeading": "3ee7534be0dc",
+        "date": "eb9a4bc1c0c1",
+        "generated": "8eefdd52ad2d",
+        "xWebMercator": "61dac1439364",
+        "yWebMercator": "ef7b41c1b40e",
+        "numberOfSegments": "c6e8a4916d0c",
+        "numberOfEdges": "a9f4847139e1",
+        "start": "952f375412e8",
+        "end": "a2bb9d34b8a1",
+        "centerLatitude": "0bed68865cf1",
+        "centerLongitude": "4193c59af3ae",
+        "points": "4b2a6a314956",
+        "circles": "947d116e6748",
+        "edges": "dffa33ca21cc",
+        "pdfLatLonLine": "26611589e11b",
+        "pdfFooterGeneratedPage": "2d700d000afc",
+        "pdfFooterToolPage": "ad46a0d03b50"
       },
       "locales": {
         "ar": {
-          "file": "e7338a168324",
+          "file": "eca3f50a9359",
           "counts": {
-            "esri": 56,
-            "esri-check": 4,
+            "esri": 60,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -1523,35 +1548,20 @@
               "t": "المستوردة {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "راديوس: {formatValue} {currentLinearUnit}الدائرة: {formatValue2} {currentLinearUnit2}المجال: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "المجال: {formatValue} {currentAreaUnit}Perimeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Side Length: {formatValue} {currentLinearUnit}Perimeter: {formatValue2} {currentLinearUnit2}المجال: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "bg": {
-          "file": "21df5afbf3bd",
+          "file": "9da7c6d056cb",
           "counts": {
-            "esri": 56,
+            "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -2753,35 +2763,20 @@
               "t": "Внос {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Радиус: {formatValue} {currentLinearUnit}Обрязване: {formatValue2} {currentLinearUnit2}Зона: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Зона: {formatValue} {currentAreaUnit}Периметър: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Дължина на страната: {formatValue} {currentLinearUnit}Периметър: {formatValue2} {currentLinearUnit2}Зона: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "bs": {
-          "file": "29f05067d6a9",
+          "file": "ffa2709f271d",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 229,
+            "machine": 226,
             "stale": 0,
-            "missing": 14
+            "missing": 37
           },
           "entries": {
             "_widgetLabel": {
@@ -3913,35 +3908,20 @@
               "t": "Povucite rubove za preoblikovanje · Završeno, esc ili klik van oblika završava",
               "src": "machine",
               "h": "25365ba0c39f"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit} Cirkumferencija: {formatValue2} {currentLinearUnit2} Površina: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Površina: {formatValue} {currentAreaUnit} Perimetar: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Dužina bočnog: {formatValue} {currentLinearUnit} Perimetar: {formatValue2} {currentLinearUnit2} Površina: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "ca": {
-          "file": "de7cddf7262e",
+          "file": "0310e3af42e0",
           "counts": {
-            "esri": 57,
+            "esri": 62,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -5153,35 +5133,20 @@
               "t": "Importat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radi: {formatValue} {currentLinearUnit}Circumferència: {formatValue2} {currentLinearUnit2}Àrea: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Àrea: {formatValue} {currentAreaUnit}Perímetre: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Longitud lateral: {formatValue} {currentLinearUnit}Perímetre: {formatValue2} {currentLinearUnit2}Àrea: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "cs": {
-          "file": "d051cd3aca16",
+          "file": "bf3a4ce1021c",
           "counts": {
-            "esri": 57,
+            "esri": 61,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -6389,34 +6354,24 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Poloměr: {formatValue} {currentLinearUnit}Obvod: {formatValue2} {currentLinearUnit2}Oblast: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Start",
               "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Oblast: {formatValue} {currentAreaUnit}Perimetr: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Boční délka: {formatValue} {currentLinearUnit}Perimetr: {formatValue2} {currentLinearUnit2}Oblast: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "952f375412e8"
             }
           }
         },
         "da": {
-          "file": "98c14303b3db",
+          "file": "bc8e02e5bfb5",
           "counts": {
-            "esri": 53,
+            "esri": 57,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 247,
+            "machine": 245,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -7639,34 +7594,24 @@
               "src": "machine",
               "h": "b568d47f2e24"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Omkreds: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Start",
               "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Område: {formatValue} {currentAreaUnit}Område: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Sidelængde: {formatValue} {currentLinearUnit}Område: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "952f375412e8"
             }
           }
         },
         "de": {
-          "file": "d9b3555e6ba3",
+          "file": "4924f3cf2ae2",
           "counts": {
-            "esri": 57,
+            "esri": 61,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -8884,34 +8829,24 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Umfang: {formatValue2} {currentLinearUnit2}Fläche: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Beginn",
               "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Fläche: {formatValue} {currentAreaUnit}Umfang: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Seitenlänge: {formatValue} {currentLinearUnit}Umfang: {formatValue2} {currentLinearUnit2}Fläche: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "952f375412e8"
             }
           }
         },
         "el": {
-          "file": "5dd3f671ac17",
+          "file": "18c54321d649",
           "counts": {
-            "esri": 56,
+            "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -10113,35 +10048,20 @@
               "t": "Εισαγωγή {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Ακτίνα: {formatValue} {currentLinearUnit}Περίμετρος: {formatValue2} {currentLinearUnit2}Περιοχή: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Περιοχή: {formatValue} {currentAreaUnit}Περίμετρος: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Μήκος πλευράς: {formatValue} {currentLinearUnit}Περίμετρος: {formatValue2} {currentLinearUnit2}Περιοχή: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "es": {
-          "file": "3f07cde84baf",
+          "file": "eb0aec2b7bb6",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 241,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -11348,35 +11268,20 @@
               "t": "Importados {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Circunferencia: {formatValue2} {currentLinearUnit2}Zona: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Zona: {formatValue} {currentAreaUnit}Perímetro: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Longitud lateral: {formatValue} {currentLinearUnit}Perímetro: {formatValue2} {currentLinearUnit2}Zona: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "et": {
-          "file": "101249dfb993",
+          "file": "6ef284ac171d",
           "counts": {
-            "esri": 55,
+            "esri": 60,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -12578,35 +12483,20 @@
               "t": "Imporditud {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Ümbermõõt: {formatValue2} {currentLinearUnit2}Piirkond: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Piirkond: {formatValue} {currentAreaUnit}Perimeeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Külgpikkus: {formatValue} {currentLinearUnit}Perimeeter: {formatValue2} {currentLinearUnit2}Piirkond: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "fi": {
-          "file": "faed6c6e3965",
+          "file": "4e5a65f9e2c7",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -13808,35 +13698,20 @@
               "t": "Tuotu {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Säde: {formatValue} {currentLinearUnit}Ympyrä: {formatValue2} {currentLinearUnit2}Alue: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Alue: {formatValue} {currentAreaUnit}Alue: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Sivun pituus: {formatValue} {currentLinearUnit}Alue: {formatValue2} {currentLinearUnit2}Alue: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "fr": {
-          "file": "013b8d58ddb2",
+          "file": "87f075a0ccb5",
           "counts": {
-            "esri": 49,
-            "esri-check": 2,
+            "esri": 52,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 252,
+            "machine": 251,
             "stale": 0,
-            "missing": 0
+            "missing": 22
           },
           "entries": {
             "_widgetLabel": {
@@ -15084,34 +14959,29 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Rayon: {formatValue} {currentLinearUnit}Circonférence: {formatValue2} {currentLinearUnit2}Domaine: {formatValue3} {currentAreaUnit}",
+            "distance": {
+              "t": "Distance",
               "src": "machine",
-              "h": "eecb8dae45c4"
+              "h": "423208095dd7"
             },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Domaine: {formatValue} {currentAreaUnit}Périmètre: {formatValue2} {currentLinearUnit}",
+            "date": {
+              "t": "Date",
               "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Longueur latérale: {formatValue} {currentLinearUnit}Périmètre: {formatValue2} {currentLinearUnit2}Domaine: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "eb9a4bc1c0c1"
             }
           }
         },
         "he": {
-          "file": "9494abab0465",
+          "file": "61d2f7cf406d",
           "counts": {
-            "esri": 56,
+            "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -16313,35 +16183,20 @@
               "t": "יבוא {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "רדוס: {formatValue} {currentLinearUnit}המונחים: {formatValue2} {currentLinearUnit2}שטח: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "שטח: {formatValue} {currentAreaUnit}המונחים: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "אורך הצד: {formatValue} {currentLinearUnit}המונחים: {formatValue2} {currentLinearUnit2}שטח: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "hr": {
-          "file": "6b0790b05afa",
+          "file": "678479b0866f",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 238,
+            "machine": 235,
             "stale": 0,
-            "missing": 5
+            "missing": 28
           },
           "entries": {
             "_widgetLabel": {
@@ -17518,35 +17373,20 @@
               "t": "Uvezeno {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit} Cirkumferencija: {formatValue2} {currentLinearUnit2} Površina: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Područje: {formatValue} {currentAreaUnit} Perimetar: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Duljina: {formatValue} {currentLinearUnit} Perimetar: {formatValue2} {currentLinearUnit2} Površina: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "hu": {
-          "file": "761e508a92d1",
+          "file": "1d7afa396cc3",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -18748,35 +18588,20 @@
               "t": "Importált {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Kerület: {formatValue2} {currentLinearUnit2}Terület: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Terület: {formatValue} {currentAreaUnit}Periméter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Oldalhossz: {formatValue} {currentLinearUnit}Periméter: {formatValue2} {currentLinearUnit2}Terület: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "id": {
-          "file": "8f00c4b8effa",
+          "file": "87446ecb3b5f",
           "counts": {
-            "esri": 56,
+            "esri": 61,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -19993,35 +19818,20 @@
               "t": "Masukan",
               "src": "machine",
               "h": "b568d47f2e24"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Sirkuit: {formatValue2} {currentLinearUnit2}Area: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Area: {formatValue} {currentAreaUnit}Perimeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Panjang Sisi: {formatValue} {currentLinearUnit}Perimeter: {formatValue2} {currentLinearUnit2}Area: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "it": {
-          "file": "6d49b1b6a261",
+          "file": "d45da12b75a6",
           "counts": {
-            "esri": 54,
+            "esri": 59,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -21233,35 +21043,20 @@
               "t": "Input",
               "src": "machine",
               "h": "b568d47f2e24"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Circonferenza: {formatValue2} {currentLinearUnit2}Area: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Area: {formatValue} {currentAreaUnit}Perimetro: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Lunghezza laterale: {formatValue} {currentLinearUnit}Perimetro: {formatValue2} {currentLinearUnit2}Area: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "ja": {
-          "file": "e1b912fe8244",
+          "file": "392c22d441ee",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -22463,35 +22258,20 @@
               "t": "インポート {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "半径: {formatValue} {currentLinearUnit}周囲: {formatValue2} {currentLinearUnit2}エリア: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "エリア: {formatValue} {currentAreaUnit}周囲: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "側面の長さ: {formatValue} {currentLinearUnit}周囲: {formatValue2} {currentLinearUnit2}エリア: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "ko": {
-          "file": "3ffbbf50486c",
+          "file": "4a035801185f",
           "counts": {
-            "esri": 60,
+            "esri": 65,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -23693,35 +23473,20 @@
               "t": "관련 상품 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "반경: {formatValue} {currentLinearUnit}공급 능력: {formatValue2} {currentLinearUnit2}지역: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "지역: {formatValue} {currentAreaUnit}둘레: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "옆 길이: {formatValue} {currentLinearUnit}둘레: {formatValue2} {currentLinearUnit2}지역: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "lt": {
-          "file": "89979ca941df",
+          "file": "63f0e6511dfa",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -24923,35 +24688,20 @@
               "t": "Importuoti {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Spindulys: {formatValue} {currentLinearUnit}Trukmė: {formatValue2} {currentLinearUnit2}Plotas: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Plotas: {formatValue} {currentAreaUnit}Perimetras: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Šoninis ilgis: {formatValue} {currentLinearUnit}Perimetras: {formatValue2} {currentLinearUnit2}Plotas: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "lv": {
-          "file": "1e2faef2ef75",
+          "file": "36b84cad361e",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -26153,35 +25903,20 @@
               "t": "Importēts {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Rādiuss {formatValue} {currentLinearUnit}Apkārtraksts: {formatValue2} {currentLinearUnit2}Platība: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Platība: {formatValue} {currentAreaUnit}Perimetrs: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Sānu garums: {formatValue} {currentLinearUnit}Perimetrs: {formatValue2} {currentLinearUnit2}Platība: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "no": {
-          "file": "0fb3bc49d3ff",
+          "file": "72fbe0e35fd4",
           "counts": {
-            "esri": 54,
+            "esri": 58,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -27399,34 +27134,24 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Omkrets: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Start",
               "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Område: {formatValue} {currentAreaUnit}Perimeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Sidelengde: {formatValue} {currentLinearUnit}Perimeter: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "952f375412e8"
             }
           }
         },
         "nl": {
-          "file": "f114a627fd0e",
+          "file": "b55beae2fe6a",
           "counts": {
-            "esri": 57,
+            "esri": 60,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -28634,34 +28359,29 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Straal: {formatValue} {currentLinearUnit}Omtrek: {formatValue2} {currentLinearUnit2}Gebied: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Begin",
               "src": "machine",
-              "h": "eecb8dae45c4"
+              "h": "952f375412e8"
             },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Gebied: {formatValue} {currentAreaUnit}Omtrek: {formatValue2} {currentLinearUnit}",
+            "end": {
+              "t": "Einde",
               "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Zijlengte: {formatValue} {currentLinearUnit}Omtrek: {formatValue2} {currentLinearUnit2}Gebied: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "a2bb9d34b8a1"
             }
           }
         },
         "pl": {
-          "file": "ffbf20995445",
+          "file": "5d07fabf03db",
           "counts": {
-            "esri": 57,
+            "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -29863,35 +29583,20 @@
               "t": "Przywożone {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Promień: {formatValue} {currentLinearUnit}Obwód: {formatValue2} {currentLinearUnit2}Obszar: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Obszar: {formatValue} {currentAreaUnit}Obwód: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Długość boku: {formatValue} {currentLinearUnit}Obwód: {formatValue2} {currentLinearUnit2}Obszar: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "pt-br": {
-          "file": "0b458e32a5f7",
+          "file": "e21265b4416c",
           "counts": {
-            "esri": 53,
+            "esri": 58,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 247,
+            "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -31113,35 +30818,20 @@
               "t": "Importado {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Raio: {formatValue} {currentLinearUnit}Circunferência: {formatValue2} {currentLinearUnit2}Área: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Área: {formatValue} {currentAreaUnit}Perímetro: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Comprimento lateral: {formatValue} {currentLinearUnit}Perímetro: {formatValue2} {currentLinearUnit2}Área: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "pt-pt": {
-          "file": "5dc9cc429822",
+          "file": "c536efa4832f",
           "counts": {
-            "esri": 54,
+            "esri": 59,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 247,
+            "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -32363,35 +32053,20 @@
               "t": "Importado {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Raio: {formatValue} {currentLinearUnit}Circunferência: {formatValue2} {currentLinearUnit2}Área: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Área: {formatValue} {currentAreaUnit}Perímetro: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Comprimento Lateral: {formatValue} {currentLinearUnit}Perímetro: {formatValue2} {currentLinearUnit2}Área: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "ro": {
-          "file": "f0ac0b9964b0",
+          "file": "5f1ef8842fb4",
           "counts": {
-            "esri": 55,
+            "esri": 60,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 246,
+            "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -33608,35 +33283,20 @@
               "t": "Importat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Circumferinţa: {formatValue2} {currentLinearUnit2}Zonă: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Zonă: {formatValue} {currentAreaUnit}Perimetru: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Lungime laterală: {formatValue} {currentLinearUnit}Perimetru: {formatValue2} {currentLinearUnit2}Zonă: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "ru": {
-          "file": "5309311d1ff5",
+          "file": "e6f75bbbdc99",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -34838,35 +34498,20 @@
               "t": "импортный {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Радиус: {formatValue} {currentLinearUnit}Круглый стол: {formatValue2} {currentLinearUnit2}Район: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Район: {formatValue} {currentAreaUnit}Периметр: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Длина стороны: {formatValue} {currentLinearUnit}Периметр: {formatValue2} {currentLinearUnit2}Район: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "sk": {
-          "file": "f39b5639fd05",
+          "file": "aedeca4803d1",
           "counts": {
-            "esri": 55,
+            "esri": 60,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 241,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -36073,35 +35718,20 @@
               "t": "Dovoz {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Polomer: {formatValue} {currentLinearUnit}Obvod: {formatValue2} {currentLinearUnit2}Oblasť: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Oblasť: {formatValue} {currentAreaUnit}Obvod: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Dĺžka strany: {formatValue} {currentLinearUnit}Obvod: {formatValue2} {currentLinearUnit2}Oblasť: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "sl": {
-          "file": "18e09126308c",
+          "file": "401bbc6b08be",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -37303,35 +36933,20 @@
               "t": "Uvoženo {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Polmer: {formatValue} {currentLinearUnit}Obtožba: {formatValue2} {currentLinearUnit2}Območje: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Območje: {formatValue} {currentAreaUnit}Območje: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Dolžina strani: {formatValue} {currentLinearUnit}Območje: {formatValue2} {currentLinearUnit2}Območje: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "sr": {
-          "file": "a9337d6ca26c",
+          "file": "e0f2ef6b99ca",
           "counts": {
-            "esri": 57,
+            "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 241,
+            "machine": 239,
             "stale": 0,
-            "missing": 2
+            "missing": 24
           },
           "entries": {
             "_widgetLabel": {
@@ -38528,30 +38143,20 @@
               "t": "Увезено {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Oblast: {formatValue} {currentAreaUnit} Perimetar: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Duljina strane: {formatValue} {currentLinearUnit} Perimetar: {formatValue2} {currentLinearUnit2} Površina: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "sv": {
-          "file": "d347db594b46",
+          "file": "ff1f7df2a926",
           "counts": {
-            "esri": 56,
+            "esri": 60,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -39759,34 +39364,24 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Omständighet: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
+            "start": {
+              "t": "Börja",
               "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Område: {formatValue} {currentAreaUnit}Perimeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Side Length: {formatValue} {currentLinearUnit}Perimeter: {formatValue2} {currentLinearUnit2}Område: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
+              "h": "952f375412e8"
             }
           }
         },
         "th": {
-          "file": "2e3702ded7a1",
+          "file": "d5959e2c3ca3",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -40988,35 +40583,20 @@
               "t": "นําเข้า {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "รัศมี: {formatValue} {currentLinearUnit}ความต่อเนื่อง: {formatValue2} {currentLinearUnit2}พื้นที่: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "พื้นที่: {formatValue} {currentAreaUnit}พื้นที่พื้นที่: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "ความยาวด้าน: {formatValue} {currentLinearUnit}พื้นที่พื้นที่: {formatValue2} {currentLinearUnit2}พื้นที่: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "tr": {
-          "file": "73aab21a3e30",
+          "file": "255e0cf46d78",
           "counts": {
-            "esri": 57,
+            "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -42218,35 +41798,20 @@
               "t": "İthalat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Radius: {formatValue} {currentLinearUnit}Circumference: {formatValue2} {currentLinearUnit2}Alan: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Alan: {formatValue} {currentAreaUnit}Perimeter: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Side Uzunluk: {formatValue} {currentLinearUnit}Perimeter: {formatValue2} {currentLinearUnit2}Alan: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "zh-cn": {
-          "file": "6170c6f54b40",
+          "file": "482f84a6b3b6",
           "counts": {
-            "esri": 59,
+            "esri": 65,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 22
           },
           "entries": {
             "_widgetLabel": {
@@ -43448,35 +43013,20 @@
               "t": "已导入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "半径 : {formatValue} {currentLinearUnit}循环 : {formatValue2} {currentLinearUnit2}区域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "区域 : {formatValue} {currentAreaUnit}周边 : {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "边长 : {formatValue} {currentLinearUnit}周边 : {formatValue2} {currentLinearUnit2}区域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "uk": {
-          "file": "9209d81a2043",
+          "file": "d674cf070b36",
           "counts": {
-            "esri": 58,
+            "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -44678,35 +44228,20 @@
               "t": "Імпорт {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Радій: {formatValue} {currentLinearUnit}Посилання: {formatValue2} {currentLinearUnit2}Площа: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Площа: {formatValue} {currentAreaUnit}Периметр: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Довжина стороні: {formatValue} {currentLinearUnit}Периметр: {formatValue2} {currentLinearUnit2}Площа: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "vi": {
-          "file": "4db3e0370939",
+          "file": "fb25d5902f36",
           "counts": {
-            "esri": 57,
+            "esri": 62,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 241,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -45913,35 +45448,20 @@
               "t": "Nhập {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "Bán kính: {formatValue} {currentLinearUnit}Phân loại: {formatValue2} {currentLinearUnit2}Vùng: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "Vùng: {formatValue} {currentAreaUnit}Vòng tròn: {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "Chiều dài Mặt: {formatValue} {currentLinearUnit}Vòng tròn: {formatValue2} {currentLinearUnit2}Vùng: {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "zh-hk": {
-          "file": "e719d1a637e1",
+          "file": "7d80fe92adf7",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -47143,35 +46663,20 @@
               "t": "已匯入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "半徑 : {formatValue} {currentLinearUnit}周圍 : {formatValue2} {currentLinearUnit2}區域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "區域 : {formatValue} {currentAreaUnit}周圍 : {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "邊長 : {formatValue} {currentLinearUnit}周圍 : {formatValue2} {currentLinearUnit2}區域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         },
         "zh-tw": {
-          "file": "e719d1a637e1",
+          "file": "7d80fe92adf7",
           "counts": {
-            "esri": 59,
+            "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 240,
             "stale": 0,
-            "missing": 0
+            "missing": 23
           },
           "entries": {
             "_widgetLabel": {
@@ -48373,21 +47878,6 @@
               "t": "已匯入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
-            },
-            "radiusFormatValueCurrentLinearUnitCircumferenceFormatValue2CurrentLinearUnit2": {
-              "t": "半徑 : {formatValue} {currentLinearUnit}周圍 : {formatValue2} {currentLinearUnit2}區域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "eecb8dae45c4"
-            },
-            "areaFormatValueCurrentAreaUnitPerimeterFormatValue2CurrentLinearUnit": {
-              "t": "區域 : {formatValue} {currentAreaUnit}周圍 : {formatValue2} {currentLinearUnit}",
-              "src": "machine",
-              "h": "11a3d293fa73"
-            },
-            "sideLengthFormatValueCurrentLinearUnitPerimeterFormatValue2": {
-              "t": "邊長 : {formatValue} {currentLinearUnit}周圍 : {formatValue2} {currentLinearUnit2}區域 : {formatValue3} {currentAreaUnit}",
-              "src": "machine",
-              "h": "599dbd8a3c31"
             }
           }
         }
