@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.6 (2026-12-15)
+
+- Dependencies: `@turf/turf` raised from 7.4.0 to 7.5.1. `package-lock.json` and `pnpm-lock.yaml` both updated. No change to how the widget works. Supersedes Dependabot PR #9.
+
 ## 1.5.5 (2026-12-04)
 
 - Security: dompurify (pulled in by jsPDF) raised to 3.5.1 for GHSA-hrxw-jjj6-2g2j (high) and GHSA-qm7q-q8h9-jg8q (medium). Override in `package.json` set to `^3.5.1`; `package-lock.json` and `pnpm-lock.yaml` both updated. Supersedes Dependabot PR #8.

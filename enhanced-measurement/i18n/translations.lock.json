@@ -337,16 +337,16 @@
       },
       "locales": {
         "ar": {
-          "file": "eca3f50a9359",
+          "file": "49a80e383f5e",
           "counts": {
             "esri": 60,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -1548,20 +1548,135 @@
               "t": "المستوردة {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "أزيل{segment}من{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Deleted \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "تم حذف قياس واحد",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Deleted {count} القياسات",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "عدم تحميل الوحدات المطلوبة: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "تقرير القياس",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "جميع القياسات",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "تفاصيل القياس:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "أجزاء:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "المولدات",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "عدد الأجزاء",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "عدد العشائر",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "المركز",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "المركز",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "الدائرة",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "العشب",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "لات: {lat}° : Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "تولد على {date} الصفحة {page} of of {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "أداة القياس المعززة {page} of of {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "bg": {
-          "file": "9da7c6d056cb",
+          "file": "cb40445bb334",
           "counts": {
             "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -2763,20 +2878,135 @@
               "t": "Внос {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Премахнати \"{segment}\"от\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Изтрито \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Изтрито 1 измерване",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Изтриване {count} измервания",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Неуспешно зареждане на изискваните модули: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Доклад за измерване",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Доклад за всички измервания",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Данни за измерването:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Сегменти:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Периметър на ръбовете:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Генерирани",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Брой сегменти",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Брой ръбове",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Средна географска ширина",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Дължина на центъра",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Кръгове",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Краища",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Лат: {lat}° год.: {lon}о",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Генерирани на {date} & Страница {page} на {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Обогатен инструмент за измерване горска страница {page} на {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "bs": {
-          "file": "ffa2709f271d",
+          "file": "705e80e7d88c",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 226,
+            "machine": 249,
             "stale": 0,
-            "missing": 37
+            "missing": 14
           },
           "entries": {
             "_widgetLabel": {
@@ -3908,20 +4138,135 @@
               "t": "Povucite rubove za preoblikovanje · Završeno, esc ili klik van oblika završava",
               "src": "machine",
               "h": "25365ba0c39f"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Uklonjeno{segment} iz{name}",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Izbrisano{label}",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Izbrisano 1 mjerenje",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Izbrisano {count} mjerenja",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Neuspješno učitavanje potrebnih modula: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Izvještaj mjerenja",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Izvještaj o svim mjerama",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalji mjerenja:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenti:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Rubovi perimetra:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generisano",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Broj segmenata",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Broj rubova",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centrirana širina",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centralna dužina",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Krugovi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Rubovi",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generisana na {date} stranici {page} od {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Poboljšani alat za mjerenje Stranica {page} od {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "ca": {
-          "file": "0310e3af42e0",
+          "file": "358cc2d59d39",
           "counts": {
             "esri": 62,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 265,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -5133,20 +5478,135 @@
               "t": "Importat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Eliminat \"{segment}\" de\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Esborrat \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "S' ha esborrat 1 mesura",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Esborrat {count} Mesura",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "No s' han pogut carregar els mòduls requerits: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Informe de mesura",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Informe de mesura",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalls de la mesura:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segments:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perímetre:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generat",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercador)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercador)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Nombre de segments",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Nombre de vores",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Latitud centrat",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Longitud del centre",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Cercles",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Cantonades",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° PROXY Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generat en {date} Pàgina KFormula {page} de {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Pàgina d' eina de mesura millorada de l' Arthur {page} de {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "cs": {
-          "file": "bf3a4ce1021c",
+          "file": "50d42f2be43d",
           "counts": {
             "esri": 61,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 265,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -6354,24 +6814,139 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Odstraněn \"{segment}\"od\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Smazán \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Vymazáno 1 měření",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Smazáno {count} měření",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nepodařilo se načíst požadované moduly: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Zpráva o měření",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Všechny zprávy o měření",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Podrobnosti měření:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenty:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Hrany perimetru:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generované",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Počet segmentů",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Počet hran",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Start",
               "src": "machine",
               "h": "952f375412e8"
+            },
+            "centerLatitude": {
+              "t": "Střední šířka",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Střední délka",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Kruhy",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Hrany",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° D124; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generované {date} B. 124; Strana {page} z {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Vylepšený měřicí nástroj CLAS124; Page {page} z {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "da": {
-          "file": "bc8e02e5bfb5",
+          "file": "672d5a611272",
           "counts": {
             "esri": 57,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 268,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -7594,24 +8169,139 @@
               "src": "machine",
               "h": "b568d47f2e24"
             },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Fjernet \"{segment}\"fra\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Slettet \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Udgået 1 måling",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Udgået {count} målinger",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Kunne ikke indlæse de krævede moduler: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Målerapport",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Alle målinger rapport",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Måledetaljer:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenter:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter kanter:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Genereret",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Antal segmenter",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Antal kanter",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Start",
               "src": "machine",
               "h": "952f375412e8"
+            },
+            "centerLatitude": {
+              "t": "Centerbredde",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Center Længdegrad",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Cirkler",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}o = 124; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Genereret på {date} Name {page} af {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Forstærket måleværktøj; side {page} af {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "de": {
-          "file": "4924f3cf2ae2",
+          "file": "5f46fb21015e",
           "counts": {
             "esri": 61,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 267,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -8829,24 +9519,139 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Entfernt „{segment}\" aus \"{name}„",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Gestrichen{label}„",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "1 Messung gelöscht",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Gelöscht {count} Messungen",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Fehler beim Laden der benötigten Module: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Messbericht",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Alle Messungen Bericht",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Angaben zur Messung:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmente:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Umfangskanten:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generiert",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Anzahl der Segmente",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Anzahl der Edges",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Beginn",
               "src": "machine",
               "h": "952f375412e8"
+            },
+            "centerLatitude": {
+              "t": "mittlere Breite",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Mittellänge",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Kreise",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Kanten",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° | Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Erzeugt am {date} | Seite {page} von {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Verbessertes Messinstrument | Seite {page} von {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "el": {
-          "file": "18c54321d649",
+          "file": "9eb3ed36cba7",
           "counts": {
             "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -10048,20 +10853,135 @@
               "t": "Εισαγωγή {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Αφαιρέθηκε \"{segment}\" από \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Διαγράφεται \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Διαγράφεται 1 μέτρηση",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Διαγράφηκε {count} μετρήσεις",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Αποτυχία φόρτωσης των απαιτούμενων αρθρωμάτων: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Έκθεση μέτρησης",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Όλες οι μετρήσεις αναφέρονται",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Στοιχεία μέτρησης:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Τμήματα:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Ακρές περιμέτρου:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Δημιουργία",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Ελεγκτής Web)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator) (στα Αγγλικά).",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Αριθμός τμημάτων",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Αριθμός άκρων",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Γεωγραφικό πλάτος κέντρου",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Γεωγραφικό μήκος κέντρου",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Κύκλοι",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Ακρές",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Λατ: {lat}- Ναι. {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Δημιουργία {date} Σελίδα {page} του {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Βελτιωμένο εργαλείο μέτρησης σελίδα {page} του {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "es": {
-          "file": "eb0aec2b7bb6",
+          "file": "934cfef3d1e2",
           "counts": {
             "esri": 63,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 241,
+            "machine": 264,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -11268,20 +12188,135 @@
               "t": "Importados {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Quitado \"{segment}\"de\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Borrado \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Medición suprimida 1",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Suprimido {count} mediciones",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Failed to load required modules: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Informe de medición",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Informe de todas las mediciones",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalles de la medición:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentos:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generado",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Merador web)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Número de segmentos",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Número de Edges",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Center Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Center Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Circulos",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generado en {date} Silencio {page} de {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Herramienta de medición mejorada {page} de {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "et": {
-          "file": "6ef284ac171d",
+          "file": "41ee178212c6",
           "counts": {
             "esri": 59,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -12483,20 +13518,135 @@
               "t": "Imporditud {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Eemaldatud{segment}\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Kustutatud.{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Välja jäetud 1 mõõtmine",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Kustutatud {count} mõõtmisi",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nõutavate moodulite laadimine nurjus: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Mõõtmisaruanne",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Kõigi mõõtmiste aruanne",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Mõõtmise üksikasjad:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmendid:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeetri servad:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Geneeriti",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "segmentide arv",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Servade arv",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Keskpunkt Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Keskuse pikkuskraad",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Ringid",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Loodud {date} | Page {page} ühest {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Täiustatud mõõtmisvahend | Page {page} ühest {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "fi": {
-          "file": "4e5a65f9e2c7",
+          "file": "c16f6be8e86e",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -13698,20 +14848,135 @@
               "t": "Tuotu {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Poistettu \"{segment}\" alkaen \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Poistettu \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Poistettu 1 mittaus",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Poistettu {count} mittaukset",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Vaadittujen moduulien lataaminen epäonnistui: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Mittausraportti",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Kaikki mittausraportit",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Mittaustiedot:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentit:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Alue",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Luotu",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Segmenttien lukumäärä",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Reunojen lukumäärä",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "KeskusLeveysaste",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Keskipitkä pituusaste",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Ympyröitä",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Reunat",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Pit: {lat}Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Luotu {date} Sivu {page} / {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Parannettu mittaustyökalu ... Sivu {page} / {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "fr": {
-          "file": "87f075a0ccb5",
+          "file": "39ea653fe5e0",
           "counts": {
             "esri": 52,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 273,
             "stale": 0,
-            "missing": 22
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -14964,24 +16229,134 @@
               "src": "machine",
               "h": "423208095dd7"
             },
+            "removedSegmentFrom": {
+              "t": "Supprimé \"{segment}\"de\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Supprimé \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "1 mesure supprimée",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Supprimé {count} Mesures",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Impossible de charger les modules requis : {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Rapport de mesure",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Rapport sur toutes les mesures",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Détails de mesure:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segments:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Bords du périmètre:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
             "date": {
               "t": "Date",
               "src": "machine",
               "h": "eb9a4bc1c0c1"
+            },
+            "generated": {
+              "t": "Produit",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Nombre de segments",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Nombre de bords",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centre Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centre Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Circles",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Bords",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Produit {date} Page {page} des {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Outil de mesure amélioré {page} des {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "he": {
-          "file": "61d2f7cf406d",
+          "file": "38a4367561b5",
           "counts": {
             "esri": 61,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -16183,20 +17558,135 @@
               "t": "יבוא {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "הסרת \"{segment}מתוך \"{name}\"\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "\"מחק\"{label}\"\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "1 מדידה",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "המונחים: {count} מדידות",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "נכשל לטעון מודולים נדרשים: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "דוח מדידה",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "דו\"ח מדדים",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "פרטים למדידה:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "המונחים:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "המונחים:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "נוצר",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "מספר Segments",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "מספר נקודות",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "מרכז Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "מרכז Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "מעגלים",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}לון: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "נוצר על {date} עמוד {page} של {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "כלי מדידה משופר | Page {page} של {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "hr": {
-          "file": "678479b0866f",
+          "file": "5ae526ed369a",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 235,
+            "machine": 258,
             "stale": 0,
-            "missing": 28
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -17373,20 +18863,135 @@
               "t": "Uvezeno {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Uklonjeno{segment} iz{name}",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Izbrisano{label}",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Izbrisano 1 mjerenje",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Izbrisano {count} mjerenja",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Neuspjelo učitavanje potrebnih modula: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Izvješće o mjerenju",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Izvješće o svim mjerama",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalji mjerenja:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenti:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Rubovi perimetra:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generirano",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Broj segmenata",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Broj rubova",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centrirana širina",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centralna dužina",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Krugovi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Rubovi",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "lat: {lat}° Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Izrađeno na {date} stranici {page} od {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Unaprijeđeni alat za mjerenje stranica {page} {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "hu": {
-          "file": "1d7afa396cc3",
+          "file": "94450e8afbbb",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -18588,20 +20193,135 @@
               "t": "Importált {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Eltávolítva \"{segment}\"from\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Törölve \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Törölt 1 mérés",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Törölt {count} mérések",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nem sikerült betölteni a szükséges modulokat: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Mérési jelentés",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Minden mérési jelentés",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Mérési adatok:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Szekciók:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perieter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generált",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "A szegmensek száma",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Szerszámok száma",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Központi szélesség",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Középső hosszúság",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Körök",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Szerszámok",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° 124; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generált {date} cikk, (1) bekezdés {page} II. {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Javított Measurement Tool {page} II. {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "id": {
-          "file": "87446ecb3b5f",
+          "file": "d61959c5cca2",
           "counts": {
             "esri": 61,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 266,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -19818,20 +21538,135 @@
               "t": "Masukan",
               "src": "machine",
               "h": "b568d47f2e24"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Dibuang \"{segment}\"dari\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Dihapus \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Dihapus 1 pengukuran",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Dihapus {count} pengukuran",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Gagal memuat modul yang diperlukan: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Laporan Pengukuran",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Semua Laporan Pengukuran",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Rincian Pengukuran:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmen:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Penyuntingan Perimeter:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Dihasilkan",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Mercator Web)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Mercator Web)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Jumlah segmen",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Jumlah Penyunting",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Tengah Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Bujur Tengah",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Lingkaran",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "undo-type",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° 126; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Dihasilkan pada {date} Halaman 124; {page} dari {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Perkakas Pengukuran Ditingkatkan 126; Halaman {page} dari {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "it": {
-          "file": "d45da12b75a6",
+          "file": "fc88f8245db6",
           "counts": {
             "esri": 59,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 265,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -21043,20 +22878,135 @@
               "t": "Input",
               "src": "machine",
               "h": "b568d47f2e24"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Rimozione \"{segment}\" da \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Cancellato \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "1 misura eliminata",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Cancellato {count} misure",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Non caricare i moduli richiesti: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Relazione di misura",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Relazione di tutte le misure",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Dettagli di misura:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenti:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generazione",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Numero di segmenti",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Numero di bordi",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Latitudine centrale",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centro Longitudine",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Cerchi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Bordi",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}| Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generato su {date} Pagina {page} di {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Strumento di misura migliorato | Pagina {page} di {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "ja": {
-          "file": "392c22d441ee",
+          "file": "02fa68b0c396",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -22258,20 +24208,135 @@
               "t": "インポート {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: : : {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "削除された \"{segment}「から」{name}ツイート",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "削除された \"{label}ツイート",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "削除された 1 測定",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "削除された {count} 測定値",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "必要なモジュールをロードできなかった: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "測定レポート",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "すべての測定レポート",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "測定の細部:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "区分:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "周囲の端:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "生成される",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y(Webマーケター)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "セグメント数",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "エッジの数",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "センター緯度",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "センター長",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "サークル",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "エッジ",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "ラット: {lat}° | ロン: {lon}ログイン",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "生成される {date} サイトマップ {page} インフォメーション {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "測定ツールの強化 | ページ {page} インフォメーション {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "ko": {
-          "file": "4a035801185f",
+          "file": "9ef7604093fe",
           "counts": {
             "esri": 65,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -23473,20 +25538,135 @@
               "t": "관련 상품 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}:: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "제거 \"{segment}\"에서 \"{name}·",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "삭제 된 \"{label}·",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "1개의 측정 삭제",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "파일 형식 {count} 제품정보",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "필요한 모듈을로드 실패: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "측정 보고",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "모든 측정 보고서",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "측정 세부사항:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "세그먼트:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "둘레 가장자리:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "주 메뉴",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (웹 머서)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (웹 머서)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "세그먼트의 수",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "가장자리의 수",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "센터 위도",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "센터 경도",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "원스톱",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "팟캐스트",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "선반: {lat}₢ 킹 {lon}·",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "관련 기사 {date} | 페이지 {page} 이름 * {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "향상된 측정 도구 | 페이지 {page} 이름 * {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "lt": {
-          "file": "63f0e6511dfa",
+          "file": "6ce5ee1f7f26",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -24688,20 +26868,135 @@
               "t": "Importuoti {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Pašalinta \"{segment}\"iš\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Išbraukta \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Išbrauktas 1 matavimas",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Panaikinta {count} matavimai",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nepavyko įkelti reikalingų modulių: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Matavimo ataskaita",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Visų matavimų ataskaita",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Matavimo duomenys:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentai:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimetro briaunos:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Pagaminta",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Segmentų skaičius",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Briaunų skaičius",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centro platuma",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centrinė ilguma",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Apskritimai",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Tiltai",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Platina: {lat}oC 124.; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Sugeneruotas {date} 124; puslapis {page} iš {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Patobulinta matavimo priemonė, 124; Puslapis {page} iš {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "lv": {
-          "file": "36b84cad361e",
+          "file": "ca3c3e4240e3",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -25903,20 +28198,135 @@
               "t": "Importēts {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Noņemts \"{segment}\"no\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Svītrots \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Svītrots 1 mērījums",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Dzēsts {count} mērījumi",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Neizdevās ielādēt nepieciešamos moduļus: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Mērījumu ziņojums",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Visu mērījumu ziņojums",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Informācija par mērījumu:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenti",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimetra malas:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Ģenerēts",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Segmentu skaits",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Malu skaits",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centra platums",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centra garums",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Apļi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Malas",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Platums: {lat}° י Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Ģenerēts {date} י Lapa {page} skaits * {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Uzlabota mērīšanas rīks {page} skaits * {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "no": {
-          "file": "72fbe0e35fd4",
+          "file": "a89f0d6ea90a",
           "counts": {
             "esri": 58,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 267,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -27134,24 +29544,139 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
+            "fieldValue": {
+              "t": "{label}:) {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Fjernet \"{segment}fra \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Slettet \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Slettet 1 måling",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Slettet {count} målinger",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Klarte ikke å laste nødvendige moduler: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Målerapport",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Alle målinger",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Måledetaljer:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenter:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generert",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Antall segmenter",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Antall kanter",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Start",
               "src": "machine",
               "h": "952f375412e8"
+            },
+            "centerLatitude": {
+              "t": "Senter Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Senter Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Sirkler",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Kanter",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° | Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generert på {date} Side {page} av {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Forbedret måleverktøy | Side {page} av {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "nl": {
-          "file": "b55beae2fe6a",
+          "file": "5f0a82479956",
           "counts": {
             "esri": 60,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 266,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -28359,6 +30884,86 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Verwijderd \"{segment}\"van \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Verwijderd \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Verwijderde 1 meting",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Verwijderd {count} metingen",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Laden van vereiste modules is mislukt: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Meetverslag",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Alle metingenrapport",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Meetgegevens:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenten:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Omtrekranden:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Genereerd",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Aantal segmenten",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Aantal randen",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Begin",
               "src": "machine",
@@ -28368,20 +30973,55 @@
               "t": "Einde",
               "src": "machine",
               "h": "a2bb9d34b8a1"
+            },
+            "centerLatitude": {
+              "t": "Breedtepunt",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Gemiddelde lengte",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "cirkels",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Randen",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Aangemaakt op {date} Pagina {page} van {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Verbeterd meethulpmiddel Pagina {page} van {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "pl": {
-          "file": "5d07fabf03db",
+          "file": "737f1612543a",
           "counts": {
             "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -29583,20 +32223,135 @@
               "t": "Przywożone {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Usunięty \"{segment}\"od\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Usunięty \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Usunięty 1 pomiar",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Usunięty {count} pomiary",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nie można wczytać wymaganych modułów: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Sprawozdanie z pomiaru",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Sprawozdanie z wszystkich pomiarów",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Szczegóły pomiaru:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenty:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Krawędzie obwodu:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generowane",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (web mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (web mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Liczba segmentów",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Liczba krawędzi",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Szerokość środka",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Długość środka",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Kręgi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Krawędzie",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° C 124; Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generowane na {date} Strona 124; {page} z {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Zwiększone narzędzie pomiarowe {page} z {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "pt-br": {
-          "file": "e21265b4416c",
+          "file": "87394316c115",
           "counts": {
             "esri": 58,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 267,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -30818,20 +33573,135 @@
               "t": "Importado {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Removido\"{segment}\"de\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Deletado\"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Apagado 1 medição.",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Deletado {count} Medições",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Falha ao carregar módulos necessários: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Relatório de Medição",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Relatório de todas as medições",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalhes da medição:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentos:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perímetro:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Gerado",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Número de Segmentos",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Número de bordas",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Latitude Centro",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centro Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Círculos",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Bordas",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Gerado em {date} Página {page} de {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Ferramenta de medição melhorada Página {page} de {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "pt-pt": {
-          "file": "c536efa4832f",
+          "file": "1629c48ea957",
           "counts": {
             "esri": 59,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 267,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -32053,20 +34923,135 @@
               "t": "Importado {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Removido \"{segment}\"de\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Suprimido \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Apagado 1 medição",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Apagado {count} medições",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Falha ao carregar os módulos necessários: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Relatório de medição",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Relatório de Todas as Medidas",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalhes da medição:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentos:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Limites do perímetro:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Gerado",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Número de segmentos",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Número de Bordas",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Latitude do Centro",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centro de Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Círculos",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Bordas",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° □ Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Gerado em {date} Página {page} de {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Ferramenta de medição aprimorada Página {page} de {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "ro": {
-          "file": "5f1ef8842fb4",
+          "file": "3ca84cd71de5",
           "counts": {
             "esri": 60,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 243,
+            "machine": 266,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -33283,20 +36268,135 @@
               "t": "Importat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Eliminat \"{segment}\" din \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Şters \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Se elimină 1 măsurătoare",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Șters {count} măsurători",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "A eșuat încărcarea modulelor necesare: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Raport de măsurare",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Raport privind toate măsurătorile",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalii privind măsurarea:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmente:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Margini de perimetru:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generate",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Numărul de segmente",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Numărul de margini",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Latitudine centru",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centru Longitudine",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Cercuri",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Margini",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generate pe {date} Pagina {page} din {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Instrument de măsurare îmbunătățită Page {page} din {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "ru": {
-          "file": "e6f75bbbdc99",
+          "file": "7ded254e3795",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -34498,20 +37598,135 @@
               "t": "импортный {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Снято\".{segment}\"из\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Исключено\".{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Исключено 1 измерение",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Удаленный {count} измерения",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Не удалось загрузить необходимые модули: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Отчет о результатах",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Отчет по всем измерениям",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Подробности измерений:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Сегменты:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "По периметру:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "сгенерированный",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "Веб-меркатор (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "(Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Количество сегментов",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Количество эджесов",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Центр широты",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Центр долготы",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Круги",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Очки",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Лат: {lat}- Лон: {lon}температура",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "сгенерированный на {date} Страница {page} из {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Усовершенствованный инструмент измерения {page} из {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "sk": {
-          "file": "aedeca4803d1",
+          "file": "d75af69195df",
           "counts": {
             "esri": 60,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 241,
+            "machine": 264,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -35718,20 +38933,135 @@
               "t": "Dovoz {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Odstránené \"{segment}\"z\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Vymazané \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Vypustené 1 meranie",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Zrušené {count} merania",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nepodarilo sa načítať požadované moduly: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Správa o meraní",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Všetky správy o meraniach",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Podrobnosti merania:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenty",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Obvodové hrany:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generované",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Počet segmentov",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Počet okrajov",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Stredová zemepisná šírka",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Zemepisná dĺžka stredu",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Kruhy",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Hrany",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generované {date} {page} z {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Vylepšený nástroj merania {page} z {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "sl": {
-          "file": "401bbc6b08be",
+          "file": "9718b2384095",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -36933,20 +40263,135 @@
               "t": "Uvoženo {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Odstrani »{segment}\"od \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Zbrisano »{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Zbrisano 1 merjenje",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Zbrisano {count} meritve",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Nalaganje zahtevanih modulov ni uspelo: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Poročilo o meritvah",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Poročilo o vseh meritvah",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Podatki o meritvah:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Odseki:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Robovi območja:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Ustvari",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Število odsekov",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Število robov",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Sredinska širina",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Sredinska dolžina",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Krogi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Robovi",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Ustvari v {date} {page} o {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Izboljšano merilno orodje {page} o {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "sr": {
-          "file": "e0f2ef6b99ca",
+          "file": "1ad05d2962c2",
           "counts": {
             "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 239,
+            "machine": 262,
             "stale": 0,
-            "missing": 24
+            "missing": 1
           },
           "entries": {
             "_widgetLabel": {
@@ -38143,20 +41588,135 @@
               "t": "Увезено {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Uklonjeno{segment} iz {name}",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Izbrisano{label}",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Izbrisano 1 merenje",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Izbrisano {count} merenja",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Neuspjelo učitavanje potrebnih modula: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Izveštaj o merenju",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Izveštaj o svim merama",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Detalji mjerenja:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmenti:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Rubovi perimetra:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Generisana.",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Број сегменатаQShortcut",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Број рубоваQShortcut",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Centralna širina",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Centralna dužina",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Krugovi",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Ivice",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Generisana na {date} stranici {page} od {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Побољшан алат за мерење Страница {page} од {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "sv": {
-          "file": "ff1f7df2a926",
+          "file": "623c683329cb",
           "counts": {
             "esri": 60,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 242,
+            "machine": 265,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -39364,24 +42924,139 @@
               "src": "machine",
               "h": "f3949a7c95c5"
             },
+            "fieldValue": {
+              "t": "{label}Från: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Ta bort \"{segment}Från \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Ta bort \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Ta bort 1 mätning",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Raderad {count} mätningar",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Underlåtenhet att ladda nödvändiga moduler: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Mätningsrapport",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Alla mätrapporter",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Mätningsdetaljer:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segment:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Genererad",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Antal segment",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Antal Edges",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
             "start": {
               "t": "Börja",
               "src": "machine",
               "h": "952f375412e8"
+            },
+            "centerLatitude": {
+              "t": "Center Latitude",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Center Longitude",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Cirklar",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° | Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Genererad på {date} | Sidan {page} av {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Förbättrad mätverktyg | Page {page} av {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "th": {
-          "file": "d5959e2c3ca3",
+          "file": "b3c457adb3a6",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -40583,20 +44258,135 @@
               "t": "นําเข้า {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}. {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "เอาออก \"{segment}\"จาก\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "ลบแล้ว{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "ลบค่าที่วัดไปแล้ว 1",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "ลบแล้ว {count} ค่า",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "ล้มเหลวในการโหลดมอดูลที่ต้องการ: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "รายงานการวัด",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "รายงานการวัดทั้งหมด",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "รายละเอียดการวัด:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "จัดเรียง:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "มุมของขอบเขต:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "สร้าง",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (WebRPER)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web MER)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "จํานวนตัวอักษรที่จะแทนที่",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "จํานวนหน้า",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "เส้นรุ้งตรงกลาง",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "เส้นแวงตรงกลาง",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "วงกลม",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "ขอบ",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "ลาต: {lat}○ ลอน: {lon}องศา",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "สร้างเมื่อ {date} ○ หน้า {page} ของ {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "เครื่องมือวัดความจุ ○ หน้า {page} ของ {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "tr": {
-          "file": "255e0cf46d78",
+          "file": "d3c3d3b7f215",
           "counts": {
             "esri": 62,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -41798,20 +45588,135 @@
               "t": "İthalat {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "\"Unut\"{segment}\"From \"{name}\" \"\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Deleted \"{label}\" \"\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Deleted 1 ölçüm",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Deleted {count} ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm ölçüm",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Gerekli modülleri yüklemek için başarısız oldu: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Ölçme Raporu",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Tüm ölçümler Raporu",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Ölçme Detayları:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Segmentler:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Perimeter Edges:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Genrated",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Bölüm Sayısı",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Edges sayısı",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Center",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Center Longality",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Çemberler",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Edges",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Lat: {lat}° | Lon: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Genrated on {date} | Sayfa {page} Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Geliştirilmiş ölçüm aracı | Sayfa {page} Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of Of {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "zh-cn": {
-          "file": "482f84a6b3b6",
+          "file": "4be62f694ede",
           "counts": {
             "esri": 65,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 262,
             "stale": 0,
-            "missing": 22
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -43013,20 +46918,130 @@
               "t": "已导入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "removedSegmentFrom": {
+              "t": "已删除 \"{segment}\" 从.{name}\" , \"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "删除 \"{label}\" , \"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "删除 1 计量",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "删除 {count} 测量",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "装入所需模块失败 : {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "计量报告",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "所有计量报告",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "测量细节 :",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "部件 :",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "周边边缘 :",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "已生成",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (网络 Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (网络麦卡托)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "段数",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "边缘数",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "中纬度",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "中心经度",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "圆",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "边缘",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "发音 : {lat}龙: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "生成于 {date} 页 次 {page} 页:1 {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "强化计量工具 QQ 页 {page} 页:1 {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "uk": {
-          "file": "d674cf070b36",
+          "file": "d452e868277f",
           "counts": {
             "esri": 63,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -44228,20 +48243,135 @@
               "t": "Імпорт {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Видалити \"{segment}\" від \"{name}« » » » » » » » » » » » » »",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Видалити \"{label}« » » » » » » » » » » » » »",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Видалено 1 вимірювання",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Видалено {count} вимірювання",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Вимкнено для завантаження необхідних модулів: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Звіт про вимірювання",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Звіт про вимірювання",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Деталі вимірювання:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Сегменти:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Периметр Краї:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Жанри",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Веб-камера)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Веб-редактор)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Кількість сегментів",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Кількість країв",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Центр широтності",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Центр Довгатюд",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Коломия",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Кошик",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Лат: {lat}й {lon}до",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Генерація {date} Новини {page} з {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Розширений вимірювальний інструмент сторінки {page} з {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "vi": {
-          "file": "fb25d5902f36",
+          "file": "41c2b8dac6a2",
           "counts": {
             "esri": 62,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 241,
+            "machine": 264,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -45448,20 +49578,135 @@
               "t": "Nhập {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "Đã gỡ bỏ \"{segment}\"từ...\"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "Xóa{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "Xoá 1 đo",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "Xóa {count} Đo",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "Lỗi tải mô- đun cần thiết: {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "Báo cáo đo lường",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "Báo cáo về mọi sự đo lường",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "Chi tiết đo:",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "Đoạn thẳng:",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "Cạnh bao quanh:",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "Tạo ra",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (Web Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "Số đoạn",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "Số dòng",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "Giữa vĩ độ",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "Trung tâm vĩ độ",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "Vòng tròn",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "Cạnh",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "Cỡ: {lat}TIẾNG: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "Tạo ra {date} Tuỳ chọn {page} Kho {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "Công cụ đo được tăng cường {page} Kho {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "zh-hk": {
-          "file": "7d80fe92adf7",
+          "file": "951c12ebeee1",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -46663,20 +50908,135 @@
               "t": "已匯入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "已移除 \"{segment}\" 自 \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "已刪除 \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "已刪除 1 度量",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "已刪除 {count} 度量",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "載入所需模組失敗 : {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "量度報告",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "所有量度報告",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "測量細節 :",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "片段 :",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "邊緣 :",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "已產生",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (網頁 Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "片段數量",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "邊緣數量",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "中端經度",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "中心經度",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "圓形",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "邊緣",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "拉特: {lat}°: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "產生於 {date} 頁面 {page} 四, {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "增強度量工具QQ頁面 {page} 四, {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         },
         "zh-tw": {
-          "file": "7d80fe92adf7",
+          "file": "951c12ebeee1",
           "counts": {
             "esri": 64,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 240,
+            "machine": 263,
             "stale": 0,
-            "missing": 23
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -47878,6 +52238,121 @@
               "t": "已匯入 {measurementType}",
               "src": "machine",
               "h": "f3949a7c95c5"
+            },
+            "fieldValue": {
+              "t": "{label}: {value}",
+              "src": "machine",
+              "h": "468ddecacd77"
+            },
+            "removedSegmentFrom": {
+              "t": "已移除 \"{segment}\" 自 \"{name}\"",
+              "src": "machine",
+              "h": "63121a302593"
+            },
+            "deletedLabel": {
+              "t": "已刪除 \"{label}\"",
+              "src": "machine",
+              "h": "eaabaa782ea7"
+            },
+            "deletedOneMeasurement": {
+              "t": "已刪除 1 度量",
+              "src": "machine",
+              "h": "38aaf656d5ea"
+            },
+            "deletedCountMeasurements": {
+              "t": "已刪除 {count} 度量",
+              "src": "machine",
+              "h": "8800da793ef5"
+            },
+            "failedToLoadModules": {
+              "t": "載入所需模組失敗 : {error}",
+              "src": "machine",
+              "h": "e6a28000ca15"
+            },
+            "measurementReport": {
+              "t": "量度報告",
+              "src": "machine",
+              "h": "f1a7e112c0d8"
+            },
+            "allMeasurementsReport": {
+              "t": "所有量度報告",
+              "src": "machine",
+              "h": "6fdd1f8d53fb"
+            },
+            "measurementDetailsHeading": {
+              "t": "測量細節 :",
+              "src": "machine",
+              "h": "3018cc3edd48"
+            },
+            "segmentsHeading": {
+              "t": "片段 :",
+              "src": "machine",
+              "h": "24db6f22967f"
+            },
+            "perimeterEdgesHeading": {
+              "t": "邊緣 :",
+              "src": "machine",
+              "h": "3ee7534be0dc"
+            },
+            "generated": {
+              "t": "已產生",
+              "src": "machine",
+              "h": "8eefdd52ad2d"
+            },
+            "xWebMercator": {
+              "t": "X (Web Mercator)",
+              "src": "machine",
+              "h": "61dac1439364"
+            },
+            "yWebMercator": {
+              "t": "Y (網頁 Mercator)",
+              "src": "machine",
+              "h": "ef7b41c1b40e"
+            },
+            "numberOfSegments": {
+              "t": "片段數量",
+              "src": "machine",
+              "h": "c6e8a4916d0c"
+            },
+            "numberOfEdges": {
+              "t": "邊緣數量",
+              "src": "machine",
+              "h": "a9f4847139e1"
+            },
+            "centerLatitude": {
+              "t": "中端經度",
+              "src": "machine",
+              "h": "0bed68865cf1"
+            },
+            "centerLongitude": {
+              "t": "中心經度",
+              "src": "machine",
+              "h": "4193c59af3ae"
+            },
+            "circles": {
+              "t": "圓形",
+              "src": "machine",
+              "h": "947d116e6748"
+            },
+            "edges": {
+              "t": "邊緣",
+              "src": "machine",
+              "h": "dffa33ca21cc"
+            },
+            "pdfLatLonLine": {
+              "t": "拉特: {lat}°: {lon}°",
+              "src": "machine",
+              "h": "26611589e11b"
+            },
+            "pdfFooterGeneratedPage": {
+              "t": "產生於 {date} 頁面 {page} 四, {pages}",
+              "src": "machine",
+              "h": "2d700d000afc"
+            },
+            "pdfFooterToolPage": {
+              "t": "增強度量工具QQ頁面 {page} 四, {pages}",
+              "src": "machine",
+              "h": "ad46a0d03b50"
             }
           }
         }
