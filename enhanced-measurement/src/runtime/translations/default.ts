@@ -339,6 +339,14 @@ export default {
   deletedCountMeasurements: 'Deleted {count} measurements',
   failedToLoadModules: 'Failed to load required modules: {error}',
 
+  /* Unit names after a value (linear units, acres and hectares come from the browser) */
+  unitSquareMeters: 'square meters',
+  unitSquareKilometers: 'square kilometers',
+  unitSquareFeet: 'square feet',
+  unitSquareMiles: 'square miles',
+  unitSquareYards: 'square yards',
+  unitNauticalMiles: 'nautical miles',
+
   /* PDF reports (languages outside Latin-1 print in English: the PDF fonts cannot show them) */
   measurementReport: 'Measurement Report',
   allMeasurementsReport: 'All Measurements Report',

@@ -2,6 +2,12 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.7 (2026-12-21)
+
+- Units follow the app language. Map labels, the live readout, the measurement list, the details panel, statistics and the PDF used to show the internal unit id ("meters", "square-meters") in English. Lengths, acres and hectares now use the browser's own unit names ("108 mètres" in French, "108 Meter" in German); square units come from the translation file; custom units keep the label the app author set. Reported by MartinFafard on Esri Community.
+- Numbers follow the app language too: "107,62" and "1 234,5" in French instead of "107.62" and "1,234.5".
+- CSV export is unchanged (English unit ids, "," thousands and "." decimals), since other programs read it.
+
 ## 1.5.6 (2026-12-15)
 
 - Dependencies: `@turf/turf` raised from 7.4.0 to 7.5.1. `package-lock.json` and `pnpm-lock.yaml` both updated. No change to how the widget works. Supersedes Dependabot PR #9.

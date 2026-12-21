@@ -1217,7 +1217,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
     /** "Label: value unit" in the app language, e.g. "Distance: 1.25 miles". */
     labelLine(key: string, value: number, unit: string): string {
-        return __t('fieldValue', { label: __t(key), value: `${this.formatValue(value)} ${unit}` });
+        return __t('fieldValue', { label: __t(key), value: this.formatMeasure(value, unit) });
     }
 
     distanceLabelText(distance: number, linearUnit: string): string {
@@ -1577,7 +1577,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         const placement = this.getSegmentLabelPlacement(geometry, startCoords, endCoords);
 
         const segmentTextSymbol = new this.TextSymbol({
-            text: `${segment.label}: ${this.formatValue(segment.distance)} ${measurement.linearUnit}`,
+            text: `${segment.label}: ${this.formatMeasure(segment.distance, measurement.linearUnit)}`,
             color: config.segmentLabelColor || config.labelColor || 'white',
             haloColor: config.segmentLabelHaloColor || config.labelHaloColor || measurement.color,
             haloSize: config.segmentLabelHaloSize ?? config.labelHaloSize ?? 1.5,
@@ -2504,7 +2504,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const distance = this.measureLength(geometry, measurement.linearUnit);
                     this.setState({
                         liveMeasurement: {
-                            value: `${this.formatValue(distance)} ${measurement.linearUnit}`,
+                            value: `${this.formatMeasure(distance, measurement.linearUnit)}`,
                             type: 'distance'
                         }
                     });
@@ -2512,7 +2512,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const areaConverted = this.measureArea(geometry, measurement.areaUnit);
                     this.setState({
                         liveMeasurement: {
-                            value: `${this.formatValue(areaConverted)} ${measurement.areaUnit}`,
+                            value: `${this.formatMeasure(areaConverted, measurement.areaUnit)}`,
                             type: measurement.type === 'circle' ? 'circle' : measurement.type === 'triangle' ? 'triangle' : 'area'
                         }
                     });
@@ -2985,7 +2985,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
 
                         label.geometry = segPlacement.point;
                         label.symbol = new this.TextSymbol({
-                            text: __t('fieldValue', { label: segmentLabel, value: `${this.formatValue(distance)} ${measurement.linearUnit}` }),
+                            text: __t('fieldValue', { label: segmentLabel, value: `${this.formatMeasure(distance, measurement.linearUnit)}` }),
                             color: (this.props.config || {}).segmentLabelColor || (this.props.config || {}).labelColor || 'white',
                             haloColor: (this.props.config || {}).segmentLabelHaloColor || (this.props.config || {}).labelHaloColor || measurement.color,
                             haloSize: (this.props.config || {}).segmentLabelHaloSize ?? (this.props.config || {}).labelHaloSize ?? 1.5,
@@ -4096,7 +4096,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const segmentHaloSize = config.segmentLabelHaloSize ?? config.labelHaloSize ?? (printMode ? 2 : 1.5);
 
                     const segmentTextSymbol = new this.TextSymbol({
-                        text: `${segment.label}: ${this.formatValue(segment.distance)} ${measurement.linearUnit}`,
+                        text: `${segment.label}: ${this.formatMeasure(segment.distance, measurement.linearUnit)}`,
                         color: config.segmentLabelColor || config.labelColor || 'white',
                         haloColor: config.segmentLabelHaloColor || config.labelHaloColor || measurement.color,
                         haloSize: segmentHaloSize,
@@ -4128,24 +4128,96 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         }
     }
 
-    formatValue(value: number): string {
+    /** Decimal places for a value, from the widget's precision settings. */
+    getDecimals(value: number): number {
         const config = this.props.config || {};
         const precision = config.decimalPrecision ?? 2;
+        const v = Math.abs(value);
+        if (config.fixedDecimalPlaces === true) return Math.max(0, Math.min(10, precision));
+        if (v < 0.01) return Math.max(precision, 4);
+        if (v < 1) return Math.max(precision, 3);
+        if (v < 10) return precision;
+        if (v < 100) return Math.max(precision - 1, 0);
+        return 0;
+    }
 
-        let formattedValue: string;
-        if (config.fixedDecimalPlaces === true) {
-            // Exactly the configured number of decimals on every value
-            formattedValue = value.toFixed(Math.max(0, Math.min(10, precision)));
-        } else if (value < 0.01) formattedValue = value.toFixed(Math.max(precision, 4));
-        else if (value < 1) formattedValue = value.toFixed(Math.max(precision, 3));
-        else if (value < 10) formattedValue = value.toFixed(precision);
-        else if (value < 100) formattedValue = value.toFixed(Math.max(precision - 1, 0));
-        else formattedValue = value.toFixed(0);
+    /** Number in the app language: 1,234.56 in English, 1 234,56 in French. */
+    formatValue(value: number, locale?: string): string {
+        const d = this.getDecimals(value);
+        try {
+            return new Intl.NumberFormat(locale || __locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(value);
+        } catch (_) {
+            return this.formatValueInvariant(value);
+        }
+    }
 
-        // Add thousands separators
-        const parts = formattedValue.split('.');
+    /** Number with "," thousands and "." decimals, whatever the app language. Used for CSV. */
+    formatValueInvariant(value: number): string {
+        const parts = value.toFixed(this.getDecimals(value)).split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         return parts.join('.');
+    }
+
+    /** Widget unit id to the browser's own unit name (Intl), for units Intl knows. */
+    static INTL_UNITS: Record<string, string> = {
+        'meters': 'meter', 'kilometers': 'kilometer', 'miles': 'mile', 'feet': 'foot',
+        'yards': 'yard', 'inches': 'inch', 'centimeters': 'centimeter',
+        'acres': 'acre', 'hectares': 'hectare'
+    };
+
+    /** Widget unit id to a translation key, for units Intl does not know. */
+    static UNIT_KEYS: Record<string, string> = {
+        'square-meters': 'unitSquareMeters', 'squareMeters': 'unitSquareMeters',
+        'square-kilometers': 'unitSquareKilometers', 'squareKilometers': 'unitSquareKilometers',
+        'square-feet': 'unitSquareFeet', 'squareFeet': 'unitSquareFeet',
+        'square-miles': 'unitSquareMiles', 'squareMiles': 'unitSquareMiles',
+        'square-yards': 'unitSquareYards', 'squareYards': 'unitSquareYards',
+        'nautical-miles': 'unitNauticalMiles', 'nauticalMiles': 'unitNauticalMiles', 'nauticalmiles': 'unitNauticalMiles'
+    };
+
+    /**
+     * Value and unit in the app language, split so the unit can be styled on its own.
+     * Linear units, acres and hectares come from the browser (Intl), so they are right
+     * in every language with no translation work; square units come from the
+     * translation file; custom units use the label the app author gave them.
+     */
+    measureParts(value: number, unit: string, locale?: string): { num: string; unit: string } {
+        const v = Number(value) || 0;
+        const num = this.formatValue(v, locale);
+        const custom = this.getCustomLinearUnits().find(u => u.name === unit) || this.getCustomAreaUnits().find(u => u.name === unit);
+        if (custom) return { num, unit: custom.label || unit };
+        const intlUnit = EnhancedMeasurement.INTL_UNITS[unit];
+        if (intlUnit) {
+            try {
+                const d = this.getDecimals(v);
+                const parts = new Intl.NumberFormat(locale || __locale(), {
+                    style: 'unit', unit: intlUnit, unitDisplay: 'long',
+                    minimumFractionDigits: d, maximumFractionDigits: d
+                } as any).formatToParts(v);
+                const unitText = parts.filter((p: any) => p.type === 'unit').map((p: any) => p.value).join('').trim();
+                if (unitText) return { num, unit: unitText };
+            } catch (_) { /* older browser: fall through */ }
+        }
+        const key = EnhancedMeasurement.UNIT_KEYS[unit];
+        if (key) return { num, unit: locale === 'en' ? ((__enMessages as any)[key] || unit) : __t(key) };
+        return { num, unit };
+    }
+
+    /** "108 mètres", "1 234,5 mètres carrés", "2.5 miles": value and unit in the app language. */
+    formatMeasure(value: number, unit: string, locale?: string): string {
+        const p = this.measureParts(value, unit, locale);
+        return `${p.num} ${p.unit}`;
+    }
+
+    /** Unit name on its own in the app language ("mètres"), for headers. */
+    getUnitName(unit: string): string {
+        return this.measureParts(2, unit).unit;
+    }
+
+    /** formatMeasure for the PDF: English when the app language is outside Latin-1. */
+    pdfMeasure(value: number, unit: string): string {
+        const t = this.formatMeasure(value, unit);
+        return /[^\u0000-\u00ff]/.test(t.replace(/[\u00a0\u202f]/g, ' ')) ? this.formatMeasure(value, unit, 'en') : t.replace(/[\u202f]/g, ' ');
     }
 
     /**
@@ -5493,7 +5565,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         } else if (measurement.type === 'distance') {
             // Header
             csvContent += 'Measurement Label,Type,Date,Total Distance,Unit\n';
-            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.totalDistance)}","${measurement.linearUnit}"\n\n`;
+            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.totalDistance)}","${measurement.linearUnit}"\n\n`;
 
             // Segments header
             csvContent += 'Segment #,Segment Label,Distance,Start X,Start Y,End X,End Y\n';
@@ -5504,16 +5576,16 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 const startY = this.getSegmentCoordValue(segment.startPoint, 'y');
                 const endX = this.getSegmentCoordValue(segment.endPoint, 'x');
                 const endY = this.getSegmentCoordValue(segment.endPoint, 'y');
-                csvContent += `${index + 1},"${segment.label}","${this.formatValue(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
+                csvContent += `${index + 1},"${segment.label}","${this.formatValueInvariant(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
             });
         } else if (measurement.type === 'circle') {
             // Header for circle
             csvContent += 'Measurement Label,Type,Date,Radius,Linear Unit,Area,Area Unit,Circumference,Center Latitude,Center Longitude\n';
-            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.radius)}","${measurement.linearUnit}","${this.formatValue(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValue(measurement.perimeter)}","${measurement.coordinates.lat.toFixed(6)}","${measurement.coordinates.lon.toFixed(6)}"\n`;
+            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.radius)}","${measurement.linearUnit}","${this.formatValueInvariant(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValueInvariant(measurement.perimeter)}","${measurement.coordinates.lat.toFixed(6)}","${measurement.coordinates.lon.toFixed(6)}"\n`;
         } else if (measurement.type === 'triangle') {
             // Header for triangle
             csvContent += 'Measurement Label,Type,Date,Side Length,Linear Unit,Total Area,Area Unit,Perimeter\n';
-            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.sideLength)}","${measurement.linearUnit}","${this.formatValue(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValue(measurement.perimeter)}"\n\n`;
+            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.sideLength)}","${measurement.linearUnit}","${this.formatValueInvariant(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValueInvariant(measurement.perimeter)}"\n\n`;
 
             // Perimeter segments header
             if (measurement.segments && measurement.segments.length > 0) {
@@ -5525,13 +5597,13 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const startY = this.getSegmentCoordValue(segment.startPoint, 'y');
                     const endX = this.getSegmentCoordValue(segment.endPoint, 'x');
                     const endY = this.getSegmentCoordValue(segment.endPoint, 'y');
-                    csvContent += `${index + 1},"${segment.label}","${this.formatValue(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
+                    csvContent += `${index + 1},"${segment.label}","${this.formatValueInvariant(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
                 });
             }
         } else {
             // Header for area
             csvContent += 'Measurement Label,Type,Date,Total Area,Area Unit,Perimeter,Linear Unit\n';
-            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValue(measurement.perimeter)}","${measurement.linearUnit}"\n\n`;
+            csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValueInvariant(measurement.perimeter)}","${measurement.linearUnit}"\n\n`;
 
             // Perimeter segments header
             if (measurement.segments && measurement.segments.length > 0) {
@@ -5543,7 +5615,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const startY = this.getSegmentCoordValue(segment.startPoint, 'y');
                     const endX = this.getSegmentCoordValue(segment.endPoint, 'x');
                     const endY = this.getSegmentCoordValue(segment.endPoint, 'y');
-                    csvContent += `${index + 1},"${segment.label}","${this.formatValue(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
+                    csvContent += `${index + 1},"${segment.label}","${this.formatValueInvariant(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
                 });
             }
         }
@@ -5570,11 +5642,11 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             if (measurement.type === 'point') {
                 csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${measurement.coordinates.lat.toFixed(6)}","Lat","${measurement.coordinates.lon.toFixed(6)}","Lon","0"\n`;
             } else if (measurement.type === 'distance') {
-                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.totalDistance)}","${measurement.linearUnit}","","","${segmentCount}"\n`;
+                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.totalDistance)}","${measurement.linearUnit}","","","${segmentCount}"\n`;
             } else if (measurement.type === 'circle') {
-                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.radius)}","${measurement.linearUnit} (radius)","${this.formatValue(measurement.perimeter)}","${measurement.linearUnit} (circumference)","0"\n`;
+                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.radius)}","${measurement.linearUnit} (radius)","${this.formatValueInvariant(measurement.perimeter)}","${measurement.linearUnit} (circumference)","0"\n`;
             } else {
-                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValue(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValue(measurement.perimeter)}","${measurement.linearUnit}","${segmentCount}"\n`;
+                csvContent += `"${measurement.label}","${measurement.type}","${measurement.timestamp.toLocaleString(__locale())}","${this.formatValueInvariant(measurement.totalArea)}","${measurement.areaUnit}","${this.formatValueInvariant(measurement.perimeter)}","${measurement.linearUnit}","${segmentCount}"\n`;
             }
         });
 
@@ -5589,7 +5661,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     const startY = this.getSegmentCoordValue(segment.startPoint, 'y');
                     const endX = this.getSegmentCoordValue(segment.endPoint, 'x');
                     const endY = this.getSegmentCoordValue(segment.endPoint, 'y');
-                    csvContent += `"${measurement.label}",${index + 1},"${segment.label}","${this.formatValue(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
+                    csvContent += `"${measurement.label}",${index + 1},"${segment.label}","${this.formatValueInvariant(segment.distance)}","${startX.toFixed(6)}","${startY.toFixed(6)}","${endX.toFixed(6)}","${endY.toFixed(6)}"\n`;
                 });
             }
         });
@@ -5709,7 +5781,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             yPos += 6;
             doc.text(this.pdfField('yWebMercator', measurement.coordinates.y.toFixed(2)), 30, yPos);
         } else if (measurement.type === 'distance') {
-            doc.text(this.pdfField('totalDistance', `${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalDistance', this.pdfMeasure(measurement.totalDistance, measurement.linearUnit)), 30, yPos);
             yPos += 6;
             doc.text(this.pdfField('numberOfSegments', measurement.segments.length), 30, yPos);
             yPos += 10;
@@ -5730,7 +5802,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
+                    doc.text(this.pdfField('distance', this.pdfMeasure(segment.distance, measurement.linearUnit)), 35, yPos);
                     yPos += 5;
                     doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
@@ -5739,9 +5811,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 });
             }
         } else if (measurement.type === 'area') {
-            doc.text(this.pdfField('totalArea', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalArea', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 30, yPos);
             yPos += 6;
-            doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('perimeter', this.pdfMeasure(measurement.perimeter, measurement.linearUnit)), 30, yPos);
             yPos += 6;
             doc.text(this.pdfField('numberOfEdges', measurement.segments.length), 30, yPos);
             yPos += 10;
@@ -5762,7 +5834,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
+                    doc.text(this.pdfField('distance', this.pdfMeasure(segment.distance, measurement.linearUnit)), 35, yPos);
                     yPos += 5;
                     doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
@@ -5771,21 +5843,21 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 });
             }
         } else if (measurement.type === 'circle') {
-            doc.text(this.pdfField('radius', `${this.formatValue(measurement.radius)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('radius', this.pdfMeasure(measurement.radius, measurement.linearUnit)), 30, yPos);
             yPos += 6;
-            doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
+            doc.text(this.pdfField('area', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 30, yPos);
             yPos += 6;
-            doc.text(this.pdfField('circumference', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('circumference', this.pdfMeasure(measurement.perimeter, measurement.linearUnit)), 30, yPos);
             yPos += 6;
             doc.text(this.pdfField('centerLatitude', `${measurement.coordinates.lat.toFixed(6)}°`), 30, yPos);
             yPos += 6;
             doc.text(this.pdfField('centerLongitude', `${measurement.coordinates.lon.toFixed(6)}°`), 30, yPos);
         } else if (measurement.type === 'triangle') {
-            doc.text(this.pdfField('sideLength', `${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('sideLength', this.pdfMeasure(measurement.sideLength, measurement.linearUnit)), 30, yPos);
             yPos += 6;
-            doc.text(this.pdfField('totalArea', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalArea', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 30, yPos);
             yPos += 6;
-            doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 30, yPos);
+            doc.text(this.pdfField('perimeter', this.pdfMeasure(measurement.perimeter, measurement.linearUnit)), 30, yPos);
             yPos += 6;
             doc.text(this.pdfField('numberOfEdges', measurement.segments.length), 30, yPos);
             yPos += 10;
@@ -5806,7 +5878,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                     doc.text(`${index + 1}. ${segment.label}`, 30, yPos);
                     yPos += 5;
                     doc.setFontSize(9);
-                    doc.text(this.pdfField('distance', `${this.formatValue(segment.distance)} ${measurement.linearUnit}`), 35, yPos);
+                    doc.text(this.pdfField('distance', this.pdfMeasure(segment.distance, measurement.linearUnit)), 35, yPos);
                     yPos += 5;
                     doc.text(this.pdfField('start', this.formatSegmentCoords(segment.startPoint)), 35, yPos);
                     yPos += 5;
@@ -5944,17 +6016,17 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         }
 
         if (stats.totalDistance > 0) {
-            doc.text(this.pdfField('totalDistance', `${this.formatValue(stats.totalDistance)} ${this.state.currentLinearUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalDistance', this.pdfMeasure(stats.totalDistance, this.state.currentLinearUnit)), 30, yPos);
             yPos += 6;
         }
 
         if (stats.totalArea > 0) {
-            doc.text(this.pdfField('totalArea', `${this.formatValue(stats.totalArea)} ${this.state.currentAreaUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalArea', this.pdfMeasure(stats.totalArea, this.state.currentAreaUnit)), 30, yPos);
             yPos += 6;
         }
 
         if (stats.totalPerimeter > 0) {
-            doc.text(this.pdfField('totalPerimeter', `${this.formatValue(stats.totalPerimeter)} ${this.state.currentLinearUnit}`), 30, yPos);
+            doc.text(this.pdfField('totalPerimeter', this.pdfMeasure(stats.totalPerimeter, this.state.currentLinearUnit)), 30, yPos);
             yPos += 6;
         }
 
@@ -6005,28 +6077,28 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 doc.text(this.pdfT('pdfLatLonLine', { lat: measurement.coordinates.lat.toFixed(6), lon: measurement.coordinates.lon.toFixed(6) }), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'distance') {
-                doc.text(this.pdfField('distance', `${this.formatValue(measurement.totalDistance)} ${measurement.linearUnit}`), 25, yPos);
+                doc.text(this.pdfField('distance', this.pdfMeasure(measurement.totalDistance, measurement.linearUnit)), 25, yPos);
                 yPos += 5;
                 doc.text(this.pdfField('segments', measurement.segments.length), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'area') {
-                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
+                doc.text(this.pdfField('area', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 25, yPos);
                 yPos += 5;
-                doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 25, yPos);
+                doc.text(this.pdfField('perimeter', this.pdfMeasure(measurement.perimeter, measurement.linearUnit)), 25, yPos);
                 yPos += 5;
                 doc.text(this.pdfField('edges', measurement.segments.length), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'circle') {
-                doc.text(this.pdfField('radius', `${this.formatValue(measurement.radius)} ${measurement.linearUnit}`), 25, yPos);
+                doc.text(this.pdfField('radius', this.pdfMeasure(measurement.radius, measurement.linearUnit)), 25, yPos);
                 yPos += 5;
-                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
+                doc.text(this.pdfField('area', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 25, yPos);
                 yPos += 5;
             } else if (measurement.type === 'triangle') {
-                doc.text(this.pdfField('sideLength', `${this.formatValue(measurement.sideLength)} ${measurement.linearUnit}`), 25, yPos);
+                doc.text(this.pdfField('sideLength', this.pdfMeasure(measurement.sideLength, measurement.linearUnit)), 25, yPos);
                 yPos += 5;
-                doc.text(this.pdfField('area', `${this.formatValue(measurement.totalArea)} ${measurement.areaUnit}`), 25, yPos);
+                doc.text(this.pdfField('area', this.pdfMeasure(measurement.totalArea, measurement.areaUnit)), 25, yPos);
                 yPos += 5;
-                doc.text(this.pdfField('perimeter', `${this.formatValue(measurement.perimeter)} ${measurement.linearUnit}`), 25, yPos);
+                doc.text(this.pdfField('perimeter', this.pdfMeasure(measurement.perimeter, measurement.linearUnit)), 25, yPos);
                 yPos += 5;
 
             }
@@ -6453,35 +6525,35 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         if (m.type === 'distance' && config.showTotalDistance !== false) {
                             cards.push(
                                 stat(this.t('idDist', { id: String(m.id) }), this.t('totalDistance'),
-                                    <>{this.formatValue(m.totalDistance)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.totalDistance)} ${m.linearUnit}`,
+                                    <>{this.measureParts(m.totalDistance, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.totalDistance, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.totalDistance, m.linearUnit)}`,
                                     'detail-stat-primary')
                             );
                         }
                         if (m.type === 'area') {
                             cards.push(
                                 stat(this.t('idArea', { id: String(m.id) }), this.t('area'),
-                                    <>{this.formatValue(m.totalArea)} <span className="detail-stat-unit">{m.areaUnit}</span></>,
-                                    `${this.formatValue(m.totalArea)} ${m.areaUnit}`,
+                                    <>{this.measureParts(m.totalArea, m.areaUnit).num} <span className="detail-stat-unit">{this.measureParts(m.totalArea, m.areaUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.totalArea, m.areaUnit)}`,
                                     'detail-stat-primary'),
                                 stat(this.t('idPerim', { id: String(m.id) }), this.t('perimeter'),
-                                    <>{this.formatValue(m.perimeter)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.perimeter)} ${m.linearUnit}`)
+                                    <>{this.measureParts(m.perimeter, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.perimeter, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.perimeter, m.linearUnit)}`)
                             );
                         }
                         if (m.type === 'circle' && m.coordinates) {
                             const c = fmtCoord(m.coordinates.lat, m.coordinates.lon, this.state.coordinateFormat);
                             cards.push(
                                 stat(this.t('idArea', { id: String(m.id) }), this.t('area'),
-                                    <>{this.formatValue(m.totalArea)} <span className="detail-stat-unit">{m.areaUnit}</span></>,
-                                    `${this.formatValue(m.totalArea)} ${m.areaUnit}`,
+                                    <>{this.measureParts(m.totalArea, m.areaUnit).num} <span className="detail-stat-unit">{this.measureParts(m.totalArea, m.areaUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.totalArea, m.areaUnit)}`,
                                     'detail-stat-primary'),
                                 stat(this.t('idRadius', { id: String(m.id) }), this.t('radius'),
-                                    <>{this.formatValue(m.radius)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.radius)} ${m.linearUnit}`),
+                                    <>{this.measureParts(m.radius, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.radius, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.radius, m.linearUnit)}`),
                                 stat(this.t('idCirc', { id: String(m.id) }), this.t('circumference'),
-                                    <>{this.formatValue(m.perimeter)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.perimeter)} ${m.linearUnit}`),
+                                    <>{this.measureParts(m.perimeter, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.perimeter, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.perimeter, m.linearUnit)}`),
                                 stat(this.t('idCenter', { id: String(m.id) }), <>{this.t('centerSrLabel', { srLabel: String(srLabel) })}</>,
                                     <>{c.lat}, {c.lon}</>,
                                     `${c.lat}, ${c.lon}`,
@@ -6491,15 +6563,15 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         if (m.type === 'triangle') {
                             cards.push(
                                 stat(this.t('idArea', { id: String(m.id) }), this.t('area'),
-                                    <>{this.formatValue(m.totalArea)} <span className="detail-stat-unit">{m.areaUnit}</span></>,
-                                    `${this.formatValue(m.totalArea)} ${m.areaUnit}`,
+                                    <>{this.measureParts(m.totalArea, m.areaUnit).num} <span className="detail-stat-unit">{this.measureParts(m.totalArea, m.areaUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.totalArea, m.areaUnit)}`,
                                     'detail-stat-primary'),
                                 stat(this.t('idSide', { id: String(m.id) }), this.t('sideLength'),
-                                    <>{this.formatValue(m.sideLength)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.sideLength)} ${m.linearUnit}`),
+                                    <>{this.measureParts(m.sideLength, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.sideLength, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.sideLength, m.linearUnit)}`),
                                 stat(this.t('idPerim', { id: String(m.id) }), this.t('perimeter'),
-                                    <>{this.formatValue(m.perimeter)} <span className="detail-stat-unit">{m.linearUnit}</span></>,
-                                    `${this.formatValue(m.perimeter)} ${m.linearUnit}`)
+                                    <>{this.measureParts(m.perimeter, m.linearUnit).num} <span className="detail-stat-unit">{this.measureParts(m.perimeter, m.linearUnit).unit}</span></>,
+                                    `${this.formatMeasure(m.perimeter, m.linearUnit)}`)
                             );
                         }
                         return <div className="detail-stats">{cards}</div>;
@@ -6533,7 +6605,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                             <span className="segment-number">{index + 1}</span>
                                             <span className="segment-row-label">{segment.label}</span>
                                             <span className="segment-row-value">
-                                                {this.formatValue(segment.distance)} <span className="segment-row-unit">{m.linearUnit}</span>
+                                                {this.measureParts(segment.distance, m.linearUnit).num} <span className="segment-row-unit">{this.measureParts(segment.distance, m.linearUnit).unit}</span>
                                             </span>
                                             {this.canDeleteSegment(m) && (
                                                 <button
@@ -7254,7 +7326,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.03em'
                                     }}>
-                                        {this.state.currentLinearUnit} / {this.state.currentAreaUnit}
+                                        {this.getUnitName(this.state.currentLinearUnit)} / {this.getUnitName(this.state.currentAreaUnit)}
                                     </span>
                                 </span>
                                 <svg className="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
@@ -7434,7 +7506,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                             <div className="stat-item">
                                                 <div className="stat-label">{this.t('totalDistance')}</div>
                                                 <div className="stat-value">
-                                                    {this.formatValue(stats.totalDistance)} {this.state.currentLinearUnit}
+                                                    {this.formatMeasure(stats.totalDistance, this.state.currentLinearUnit)}
                                                 </div>
                                             </div>
                                         )}
@@ -7442,7 +7514,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                             <div className="stat-item">
                                                 <div className="stat-label">{this.t('avgDistance')}</div>
                                                 <div className="stat-value">
-                                                    {this.formatValue(stats.avgDistance)} {this.state.currentLinearUnit}
+                                                    {this.formatMeasure(stats.avgDistance, this.state.currentLinearUnit)}
                                                 </div>
                                             </div>
                                         )}
@@ -7450,7 +7522,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                             <div className="stat-item">
                                                 <div className="stat-label">{this.t('totalArea')}</div>
                                                 <div className="stat-value">
-                                                    {this.formatValue(stats.totalArea)} {this.state.currentAreaUnit}
+                                                    {this.formatMeasure(stats.totalArea, this.state.currentAreaUnit)}
                                                 </div>
                                             </div>
                                         )}
@@ -7458,7 +7530,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                             <div className="stat-item">
                                                 <div className="stat-label">{this.t('avgArea')}</div>
                                                 <div className="stat-value">
-                                                    {this.formatValue(stats.avgArea)} {this.state.currentAreaUnit}
+                                                    {this.formatMeasure(stats.avgArea, this.state.currentAreaUnit)}
                                                 </div>
                                             </div>
                                         )}
@@ -7467,14 +7539,14 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                                                 <div className="stat-item">
                                                     <div className="stat-label">{this.t('totalPerimeter')}</div>
                                                     <div className="stat-value">
-                                                        {this.formatValue(stats.totalPerimeter)} {this.state.currentLinearUnit}
+                                                        {this.formatMeasure(stats.totalPerimeter, this.state.currentLinearUnit)}
                                                     </div>
                                                 </div>
                                                 {stats.totalSegments > 0 && (
                                                     <div className="stat-item">
                                                         <div className="stat-label">{this.t('avgSegmentLength')}</div>
                                                         <div className="stat-value">
-                                                            {this.formatValue((stats.totalDistance + stats.totalPerimeter) / stats.totalSegments)} {this.state.currentLinearUnit}
+                                                            {this.formatMeasure((stats.totalDistance + stats.totalPerimeter) / stats.totalSegments, this.state.currentLinearUnit)}
                                                         </div>
                                                     </div>
                                                 )}
