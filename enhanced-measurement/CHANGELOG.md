@@ -2,6 +2,18 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.7.0 (2026-12-23)
+
+- Elevation profile. With **Terrain figures** on, Get terrain now draws a graph of height against distance for a line or an area's outline, the way a trail app does. The line is colored by how steep each stretch is (under 3%, 3 to 8%, 8 to 15%, 15 to 25%, over 25%), with a legend under it.
+- Follow it on the map. Move along the graph and a dot marks the same spot on the map, with the distance from the start, the elevation and the slope there. From the keyboard: Tab to the graph, then the left and right arrow keys, Home, End and Escape.
+- Slope now reads in plain words. Average slope says uphill or downhill ("22.4% downhill") in place of a minus sign, and steepest slope shows its angle ("437.3% (77°)"), because 100% is 45 degrees and a cliff reads well over 100%.
+- New figures: Start to end (the net change, up or down) and Walking time (estimate), which is 12 minutes for each kilometer plus 10 minutes for each 100 meters of climb.
+- Elevations are shown in feet or meters to match the measurement, so a line measured in miles no longer shows its elevations in miles.
+- Download profile (CSV) saves every reading: distance, elevation, slope and position.
+- Nothing new to turn on. All of this is part of the existing Terrain figures setting, which is still off by default.
+- Tests: 28 (was 14), covering the profile math, the graph layout, the slope bands, the map position and the download.
+- Translations: the new text is English until the next `exb-i18n sync`.
+
 ## 1.6.0 (2026-12-23)
 
 - New (off by default): terrain figures. Turn on **Terrain figures (ground length and slope)** under Terrain in the settings, and each measurement's detail view gets a Get terrain button. It reads elevations along the line and shows ground length (following the rise and fall of the land), start and end elevation, lowest and highest point, total climb and drop, average slope and steepest slope. A point shows its elevation. An area follows its outline.

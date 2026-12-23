@@ -12,6 +12,7 @@ import { Button } from 'jimu-ui';
 import { CalciteIcon } from 'calcite-components';
 import HelpPopup from './components/HelpPopup';
 import FirstRunHint from './components/FirstRunHint';
+import ElevationProfile from './components/ElevationProfile';
 import { buildHelpSections } from './helpSections';
 import type { HelpFeatures } from './helpSections';
 import defaultMessages from './translations/default';
@@ -21,8 +22,8 @@ import './style.css';
 import { __locale, __setIntl, __t, __tc } from './i18n-t'
 import __enMessages from './translations/default'
 import { projectedToLonLat, canProjectToLonLat } from './pureProjection'
-import { terrainEnabled, elevationUrl, gradeLimit, pathOf, samplePositions, terrainStats, groundRatio, pathSignature } from './terrain'
-import type { TerrainStats } from './terrain'
+import { terrainEnabled, elevationUrl, gradeLimit, pathOf, samplePositions, terrainStats, groundRatio, pathSignature, buildProfile, profileGrades, slopeDegrees, elevationUnit, walkingMinutes, positionAlong, profileCsv } from './terrain'
+import type { TerrainStats, ProfilePoint } from './terrain'
 
 // Dropdown Menu Components (shadcn/ui style) - WCAG 2.1 AA Accessible
 const DropdownMenuSeparator = () => (
@@ -339,7 +340,7 @@ interface WidgetState {
     /** Segment row kept highlighted on the map by a click, as `<measurementId>|<index>`, or null. */
     pinnedSegmentKey: string | null;
     /** Terrain figures per measurement id (Terrain setting). `sig` ties them to the shape they were worked out for. */
-    terrain: { [id: string]: { status: 'loading' | 'error' | 'done'; sig: string; stats?: TerrainStats } };
+    terrain: { [id: string]: { status: 'loading' | 'error' | 'done'; sig: string; stats?: TerrainStats; profile?: ProfilePoint[]; grades?: number[] } };
 }
 
 interface MeasurementRecord {
@@ -935,6 +936,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         this._isMounted = false;
         if (this.navAbort) { this.navAbort.abort(); this.navAbort = null; }
         if (this.terrainAbort) { this.terrainAbort.abort(); this.terrainAbort = null; }
+        this.clearProfileMarker();
         this.resumeMapPopups();
         if (this.deleteToastTimer) { clearTimeout(this.deleteToastTimer); this.deleteToastTimer = null; }
         if (this.noticeToastTimer) { clearTimeout(this.noticeToastTimer); this.noticeToastTimer = null; }
@@ -5077,7 +5079,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     }
 
     /** The figures for a measurement, or null when there are none or its shape changed since. */
-    terrainFor(m: MeasurementRecord): { status: 'loading' | 'error' | 'done'; stats?: TerrainStats } | null {
+    terrainFor(m: MeasurementRecord): { status: 'loading' | 'error' | 'done'; stats?: TerrainStats; profile?: ProfilePoint[]; grades?: number[] } | null {
         const entry = this.state.terrain[m.id];
         if (!entry) return null;
         return entry.sig === pathSignature(pathOf(m)) ? entry : null;
@@ -5120,8 +5122,10 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                 positions.map((p, i) => ({ distance: p.distance, elevation: heights[i] ? heights[i][2] : NaN })),
                 gradeLimit(this.terrainConfig())
             );
+            const profile = buildProfile(positions, positions.map((_p, i) => (heights[i] ? heights[i][2] : NaN)));
+            const grades = profileGrades(profile);
             this.setState(prev => ({
-                terrain: { ...prev.terrain, [m.id]: stats ? { status: 'done', sig, stats } : { status: 'error', sig } }
+                terrain: { ...prev.terrain, [m.id]: stats ? { status: 'done', sig, stats, profile, grades } : { status: 'error', sig } }
             }));
         } catch (err: any) {
             if (controller.signal.aborted || err?.name === 'AbortError') return;
@@ -5152,12 +5156,124 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         } catch (_) { return value.toFixed(1) + '%'; }
     }
 
-    /** The Terrain block in the detail view: a button, then the figures. */
+    /** Elevation in feet or meters, whatever unit the measurement's length is in. */
+    terrainElevationText(meters: number, m: MeasurementRecord): string {
+        const unit = elevationUnit(m.linearUnit);
+        return this.formatMeasure(this.convertLinearValue(meters, 'meters', unit), unit);
+    }
+
+    /** A slope in words: "22.4% downhill", "3.0% uphill" or "Level". */
+    terrainSlopeText(percent: number): string {
+        if (Math.abs(percent) < 0.05) return this.t('terrainSlopeLevel');
+        const value = this.terrainPercent(Math.abs(percent));
+        return percent < 0 ? this.t('terrainSlopeDown', { value }) : this.t('terrainSlopeUp', { value });
+    }
+
+    /** The steepest slope with its angle, so a figure over 100% reads as what it is. */
+    terrainSteepText(percent: number): string {
+        let degrees: string;
+        try {
+            degrees = new Intl.NumberFormat(__locale(), { maximumFractionDigits: 0 }).format(slopeDegrees(percent));
+        } catch (_) { degrees = String(Math.round(slopeDegrees(percent))); }
+        return this.t('terrainSlopeAngle', { percent: this.terrainPercent(percent), degrees });
+    }
+
+    /** End elevation minus start elevation in words: "1,084 feet down". */
+    terrainNetText(stats: TerrainStats, m: MeasurementRecord): string {
+        const net = stats.endElevation - stats.startElevation;
+        if (Math.abs(net) < 0.05) return this.t('terrainSlopeLevel');
+        const value = this.terrainElevationText(Math.abs(net), m);
+        return net < 0 ? this.t('terrainNetDown', { value }) : this.t('terrainNetUp', { value });
+    }
+
+    terrainWalkText(stats: TerrainStats): string {
+        const total = walkingMinutes(stats.mapLength, stats.climb);
+        const hours = Math.floor(total / 60);
+        const minutes = total % 60;
+        return hours > 0
+            ? this.t('terrainHoursMinutes', { hours: String(hours), minutes: String(minutes) })
+            : this.t('terrainMinutes', { minutes: String(Math.max(1, minutes)) });
+    }
+
+    /** What the profile cursor says: distance from the start, elevation and slope there. */
+    describeProfilePoint(m: MeasurementRecord, profile: ProfilePoint[], grades: number[], index: number): string {
+        const p = profile[index];
+        if (!p) return '';
+        return this.t('terrainProfileReadout', {
+            distance: this.terrainLength(p.d, m),
+            elevation: this.terrainElevationText(p.z, m),
+            slope: this.terrainSlopeText(grades[index] || 0)
+        });
+    }
+
+    /** The measured line's vertices in the map's own coordinates, to place the profile marker. */
+    measurementXY(m: MeasurementRecord): number[][] | null {
+        const g = m.geometry;
+        if (!g) return null;
+        if (Array.isArray(g.paths) && g.paths[0]) return g.paths[0];
+        if (Array.isArray(g.rings) && g.rings[0]) return g.rings[0];
+        return null;
+    }
+
+    profileMarker: any = null;
+    profileMarkerFor: string | null = null;
+
+    clearProfileMarker(): void {
+        const view = this.state.jimuMapView && this.state.jimuMapView.view;
+        try { if (this.profileMarker && view && view.graphics) view.graphics.remove(this.profileMarker); } catch (_) { /* the view is gone */ }
+        this.profileMarker = null;
+        this.profileMarkerFor = null;
+    }
+
+    /** Show (or move, or with -1 remove) the dot on the map for the profile cursor. */
+    setProfileCursor = (index: number): void => {
+        const id = this.state.detailViewMeasurementId;
+        const m = id ? this.state.measurements.find(x => x.id === id) : null;
+        const entry = m ? this.terrainFor(m) : null;
+        const p = entry && entry.profile ? entry.profile[index] : null;
+        const view = this.state.jimuMapView && this.state.jimuMapView.view;
+        if (!m || !p || index < 0 || !view || !this.Graphic || !this.Point) { this.clearProfileMarker(); return; }
+        const xy = this.measurementXY(m);
+        const at = xy ? positionAlong(pathOf(m), xy, p.d) : null;
+        const point = at
+            ? new this.Point({ x: at[0], y: at[1], spatialReference: m.geometry.spatialReference })
+            : new this.Point({ longitude: p.lon, latitude: p.lat });
+        if (this.profileMarker && this.profileMarkerFor === m.id) {
+            this.profileMarker.geometry = point;
+            return;
+        }
+        this.clearProfileMarker();
+        this.profileMarker = new this.Graphic({
+            geometry: point,
+            symbol: { type: 'simple-marker', style: 'circle', size: 12, color: m.color || [0, 122, 194], outline: { color: [255, 255, 255], width: 2 } }
+        });
+        this.profileMarkerFor = m.id;
+        view.graphics.add(this.profileMarker);
+    };
+
+    /** Download the profile readings as a CSV: distance, elevation, slope and position. */
+    exportProfileCsv(m: MeasurementRecord): void {
+        const entry = this.terrainFor(m);
+        if (!entry || !entry.profile || entry.profile.length === 0) return;
+        this.beacon?.action('terrain-csv');
+        const blob = new Blob([profileCsv(entry.profile, entry.grades || [])], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', `${m.label.replace(/\s+/g, '_')}_profile.csv`);
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
+    /** The Terrain block in the detail view: a button, the profile graph, then the figures. */
     renderTerrain(m: MeasurementRecord): React.ReactNode {
         if (!this.terrainOn()) return null;
         const entry = this.terrainFor(m);
         const stats = entry?.status === 'done' ? entry.stats : null;
+        const profile = entry?.status === 'done' && entry.profile ? entry.profile : [];
+        const grades = entry?.status === 'done' && entry.grades ? entry.grades : [];
         const isPoint = m.type === 'point';
+        const zUnit = elevationUnit(m.linearUnit);
         const row = (key: string, label: string, value: string) => (
             <div className="detail-stat" key={key}>
                 <div className="detail-stat-label">{label}</div>
@@ -5188,21 +5304,53 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         </p>
                     )}
                 </div>
+                {stats && !isPoint && profile.length > 1 && (
+                    <ElevationProfile
+                        profile={profile}
+                        grades={grades}
+                        zFactor={this.convertLinearValue(1, 'meters', zUnit)}
+                        dFactor={this.convertLinearValue(1, 'meters', m.linearUnit)}
+                        zUnit={this.getUnitName(zUnit)}
+                        dUnit={this.getUnitName(m.linearUnit)}
+                        describe={(index: number) => this.describeProfilePoint(m, profile, grades, index)}
+                        labels={{
+                            title: this.t('terrainProfileTitle'),
+                            hint: this.t('terrainProfileHint'),
+                            keys: this.t('terrainProfileKeys'),
+                            legend: this.t('terrainLegend'),
+                            bands: {
+                                flat: this.t('terrainBandFlat'),
+                                gentle: this.t('terrainBandGentle'),
+                                moderate: this.t('terrainBandModerate'),
+                                steep: this.t('terrainBandSteep'),
+                                severe: this.t('terrainBandSevere')
+                            }
+                        }}
+                        onCursor={this.setProfileCursor}
+                    />
+                )}
                 {stats && isPoint && (
-                    <div className="detail-stats">{row('z', this.t('terrainElevation'), this.terrainLength(stats.startElevation, m))}</div>
+                    <div className="detail-stats">{row('z', this.t('terrainElevation'), this.terrainElevationText(stats.startElevation, m))}</div>
                 )}
                 {stats && !isPoint && (
                     <div className="detail-stats">
                         {row('ground', this.t('terrainGroundLength'), this.terrainGround(stats, m))}
-                        {row('start', this.t('terrainStartElevation'), this.terrainLength(stats.startElevation, m))}
-                        {row('end', this.t('terrainEndElevation'), this.terrainLength(stats.endElevation, m))}
-                        {row('low', this.t('terrainLowest'), this.terrainLength(stats.minElevation, m))}
-                        {row('high', this.t('terrainHighest'), this.terrainLength(stats.maxElevation, m))}
-                        {row('climb', this.t('terrainClimb'), this.terrainLength(stats.climb, m))}
-                        {row('drop', this.t('terrainDrop'), this.terrainLength(stats.drop, m))}
-                        {row('avg', this.t('terrainAverageSlope'), this.terrainPercent(stats.averageSlopePercent))}
-                        {row('steep', this.t('terrainSteepestSlope'), this.terrainPercent(stats.steepestSlopePercent))}
+                        {row('net', this.t('terrainNet'), this.terrainNetText(stats, m))}
+                        {row('climb', this.t('terrainClimb'), this.terrainElevationText(stats.climb, m))}
+                        {row('drop', this.t('terrainDrop'), this.terrainElevationText(stats.drop, m))}
+                        {row('start', this.t('terrainStartElevation'), this.terrainElevationText(stats.startElevation, m))}
+                        {row('end', this.t('terrainEndElevation'), this.terrainElevationText(stats.endElevation, m))}
+                        {row('high', this.t('terrainHighest'), this.terrainElevationText(stats.maxElevation, m))}
+                        {row('low', this.t('terrainLowest'), this.terrainElevationText(stats.minElevation, m))}
+                        {row('avg', this.t('terrainAverageSlope'), this.terrainSlopeText(stats.averageSlopePercent))}
+                        {row('steep', this.t('terrainSteepestSlope'), this.terrainSteepText(stats.steepestSlopePercent))}
+                        {row('walk', this.t('terrainWalkTime'), this.terrainWalkText(stats))}
                     </div>
+                )}
+                {stats && !isPoint && profile.length > 1 && (
+                    <button type="button" className="detail-action-button" onClick={() => { this.exportProfileCsv(m); }}>
+                        {this.t('terrainProfileCsv')}
+                    </button>
                 )}
                 {stats && <p className="empty-hint">{this.t('terrainNote', { count: String(stats.samples) })}</p>}
             </div>

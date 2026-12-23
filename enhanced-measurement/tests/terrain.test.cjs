@@ -157,3 +157,164 @@ test('groundRatio is never below 1, so ground length cannot read shorter than th
   assert.equal(tr.groundRatio({ mapLength: 0, groundLength: 5 }), 1)
   assert.equal(tr.groundRatio({ mapLength: 10, groundLength: NaN }), 1)
 })
+
+// ---------------------------------------------------------------- profile (1.7.0)
+
+const hill = () => tr.buildProfile(
+  [0, 10, 20, 30, 40].map((d, i) => ({ distance: d, lon: -108.5 + i * 0.0001, lat: 39.07 })),
+  [100, 101, 103, 102, 100]
+)
+
+test('buildProfile keeps order and leaves out readings with no height', () => {
+  const p = tr.buildProfile(
+    [{ distance: 20, lon: 1, lat: 1 }, { distance: 0, lon: 0, lat: 0 }, { distance: 10, lon: 0.5, lat: 0.5 }],
+    [5, 3, NaN]
+  )
+  assert.deepEqual(p.map(x => x.d), [0, 20])
+  assert.deepEqual(p.map(x => x.z), [3, 5])
+  assert.deepEqual(tr.buildProfile([], []), [])
+})
+
+test('slopeDegrees: 100 percent is 45 degrees and a cliff reads over 100 percent', () => {
+  near(tr.slopeDegrees(100), 45)
+  near(tr.slopeDegrees(0), 0)
+  assert.ok(tr.slopeDegrees(437.3) > 77 && tr.slopeDegrees(437.3) < 78)
+  near(tr.slopeDegrees(-100), -45)
+  assert.equal(tr.slopeDegrees(NaN), 0)
+})
+
+test('gradeBand: limits at 3, 8, 15 and 25 percent, downhill judged like uphill', () => {
+  assert.equal(tr.gradeBand(0), 'flat')
+  assert.equal(tr.gradeBand(2.9), 'flat')
+  assert.equal(tr.gradeBand(3), 'gentle')
+  assert.equal(tr.gradeBand(-7.9), 'gentle')
+  assert.equal(tr.gradeBand(8), 'moderate')
+  assert.equal(tr.gradeBand(-15), 'steep')
+  assert.equal(tr.gradeBand(25), 'severe')
+  assert.equal(tr.gradeBand(437), 'severe')
+  assert.equal(tr.gradeBand(NaN), 'flat')
+})
+
+test('profileGrades: signed slope at each point, uphill positive, one point is zero', () => {
+  const g = tr.profileGrades(hill())
+  assert.equal(g.length, 5)
+  near(g[0], 10) // 100 to 101 over 10 m
+  near(g[1], 15) // 100 to 103 over 20 m
+  near(g[2], 5) // 101 to 102 over 20 m
+  near(g[3], -15)
+  near(g[4], -20)
+  assert.deepEqual(tr.profileGrades([{ d: 0, z: 5, lon: 0, lat: 0 }]), [0])
+  assert.deepEqual(tr.profileGrades([]), [])
+})
+
+test('profileGrades: readings closer than the minimum run are judged over a longer run', () => {
+  const p = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].map(d => ({ d, z: d === 1.5 ? 5 : 0, lon: 0, lat: 0 }))
+  const g = tr.profileGrades(p)
+  // Without the minimum run the spike would read 1000 percent over half a meter.
+  assert.ok(Math.max(...g.map(Math.abs)) <= 5 / 3 * 100 + 1e-6)
+})
+
+test('nearestIndex: the closest reading, clamped at both ends', () => {
+  const p = hill()
+  assert.equal(tr.nearestIndex(p, -5), 0)
+  assert.equal(tr.nearestIndex(p, 0), 0)
+  assert.equal(tr.nearestIndex(p, 14), 1)
+  assert.equal(tr.nearestIndex(p, 16), 2)
+  assert.equal(tr.nearestIndex(p, 999), 4)
+  assert.equal(tr.nearestIndex(p, NaN), 0)
+  assert.equal(tr.nearestIndex([], 3), -1)
+})
+
+test('niceTicks: round values inside the range', () => {
+  assert.deepEqual(tr.niceTicks(0, 100, 4), [0, 25, 50, 75, 100])
+  assert.deepEqual(tr.niceTicks(4544, 4663, 3), [4550, 4600, 4650])
+  assert.deepEqual(tr.niceTicks(7, 7), [7])
+  assert.deepEqual(tr.niceTicks(NaN, 3), [])
+  const t = tr.niceTicks(100, 0, 4)
+  assert.equal(t[0], 0)
+})
+
+test('profileLayout: every point is inside the plot, runs share a band, ticks are in shown units', () => {
+  const p = hill()
+  const g = tr.profileGrades(p)
+  const pad = { left: 40, right: 10, top: 10, bottom: 20 }
+  const L = tr.profileLayout(p, g, 300, 150, pad, 3.28084, 3.28084)
+  assert.equal(L.points.length, 5)
+  near(L.points[0].x, 40)
+  near(L.points[4].x, 290)
+  L.points.forEach(pt => assert.ok(pt.y >= 10 && pt.y <= 130))
+  // The highest reading is drawn highest (smallest y).
+  assert.equal(L.points.indexOf(L.points.reduce((a, b) => (b.y < a.y ? b : a))), 2)
+  assert.ok(L.area.startsWith('M40,130') && L.area.endsWith('Z'))
+  assert.ok(L.runs.length >= 2)
+  L.runs.forEach(r => assert.ok(tr.GRADE_BANDS.includes(r.band) && r.path.startsWith('M')))
+  // Elevation ticks are feet (about 328 to 338 here), not meters.
+  L.yTicks.forEach(t => assert.ok(t.value > 320 && t.value < 345 && t.y >= 10 && t.y <= 130))
+  assert.equal(L.xTicks[0].value, 0)
+  near(L.xTicks[0].x, 40)
+})
+
+test('profileLayout: nothing to draw for one point, no length or no room', () => {
+  const pad = { left: 40, right: 10, top: 10, bottom: 20 }
+  assert.equal(tr.profileLayout([{ d: 0, z: 1, lon: 0, lat: 0 }], [0], 300, 150, pad), null)
+  assert.equal(tr.profileLayout([{ d: 5, z: 1, lon: 0, lat: 0 }, { d: 5, z: 2, lon: 0, lat: 0 }], [0, 0], 300, 150, pad), null)
+  assert.equal(tr.profileLayout(hill(), [], 40, 150, pad), null)
+  // Dead flat ground still draws, in the middle of the plot.
+  const flat = tr.profileLayout([{ d: 0, z: 50, lon: 0, lat: 0 }, { d: 100, z: 50, lon: 0, lat: 0 }], [0, 0], 300, 150, pad)
+  assert.ok(flat && flat.points[0].y > 10 && flat.points[0].y < 130)
+  assert.equal(flat.runs.length, 1)
+  assert.equal(flat.runs[0].band, 'flat')
+})
+
+test('elevationUnit: feet for imperial lengths, meters for metric, anything else unchanged', () => {
+  assert.equal(tr.elevationUnit('miles'), 'feet')
+  assert.equal(tr.elevationUnit('feet'), 'feet')
+  assert.equal(tr.elevationUnit('yards'), 'feet')
+  assert.equal(tr.elevationUnit('kilometers'), 'meters')
+  assert.equal(tr.elevationUnit('meters'), 'meters')
+  assert.equal(tr.elevationUnit('chains'), 'chains')
+})
+
+test('walkingMinutes: 12 minutes a kilometer plus 10 minutes for each 100 m of climb', () => {
+  assert.equal(tr.walkingMinutes(5000, 0), 60)
+  assert.equal(tr.walkingMinutes(5000, 600), 120)
+  assert.equal(tr.walkingMinutes(0, 100), 0)
+  assert.equal(tr.walkingMinutes(1000, NaN), 12)
+})
+
+test('positionAlong: the same spot in map coordinates, null when the lines do not match', () => {
+  const lonLat = [[-108.5, 39.07], [-108.49, 39.07], [-108.49, 39.08]]
+  const xy = [[0, 0], [1000, 0], [1000, 500]]
+  const leg1 = tr.haversine(lonLat[0], lonLat[1])
+  const leg2 = tr.haversine(lonLat[1], lonLat[2])
+  assert.deepEqual(tr.positionAlong(lonLat, xy, 0), [0, 0])
+  const half = tr.positionAlong(lonLat, xy, leg1 / 2)
+  near(half[0], 500, 1e-6); near(half[1], 0)
+  const up = tr.positionAlong(lonLat, xy, leg1 + leg2 / 2)
+  near(up[0], 1000); near(up[1], 250, 1e-6)
+  assert.deepEqual(tr.positionAlong(lonLat, xy, leg1 + leg2 + 50), [1000, 500])
+  assert.equal(tr.positionAlong(lonLat, [[0, 0]], 5), null)
+  assert.equal(tr.positionAlong(lonLat, [[0, 0], [NaN, 0], [1, 1]], 5), null)
+})
+
+test('profileCsv: a header and one row for each reading', () => {
+  const p = hill()
+  const csv = tr.profileCsv(p, tr.profileGrades(p))
+  const lines = csv.trim().split('\n')
+  assert.equal(lines.length, 6)
+  assert.equal(lines[0], 'distance_m,elevation_m,slope_percent,longitude,latitude')
+  assert.equal(lines[1], '0.00,100.00,10.00,-108.5000000,39.0700000')
+})
+
+test('wiring: the profile, plain-words slope and map marker are all behind the terrain setting', () => {
+  const w = readText('src/runtime/widget.tsx')
+  const at = w.indexOf('renderTerrain(m: MeasurementRecord)')
+  const body = w.slice(at, w.indexOf('openDetailView(id: string)'))
+  assert.ok(body.indexOf('if (!this.terrainOn()) return null') < body.indexOf('<ElevationProfile'))
+  assert.ok(body.includes('terrainSlopeText(stats.averageSlopePercent)'))
+  assert.ok(body.includes('terrainSteepText(stats.steepestSlopePercent)'))
+  assert.ok(w.includes('this.clearProfileMarker();'))
+  const c = readText('src/runtime/components/ElevationProfile.tsx')
+  assert.ok(c.includes('role="slider"') && c.includes('aria-valuetext'))
+  assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(c), 'no hard-coded colors in the graph')
+})

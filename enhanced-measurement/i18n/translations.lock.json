@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "1765ac2ad96b",
-      "keys": 358,
+      "en": "f4197f08edb1",
+      "keys": 381,
       "hashes": {
         "_widgetLabel": "302ebaf90be8",
         "helpTitle": "c47ae15370cf",
@@ -98,9 +98,32 @@
         "terrainGradePass": "3559669722f4",
         "terrainGradeFail": "4961c069fc7c",
         "terrainNote": "76cf273fbff0",
+        "terrainNet": "1b77afaffdf2",
+        "terrainNetUp": "849922ddf2eb",
+        "terrainNetDown": "23a2c567f7c1",
+        "terrainSlopeUp": "e1a5206d608e",
+        "terrainSlopeDown": "97e32e8c3df7",
+        "terrainSlopeLevel": "7c7f5d049fad",
+        "terrainSlopeAngle": "5825cd27ab10",
+        "terrainWalkTime": "d8623135bcae",
+        "terrainHoursMinutes": "c3c39bf3ae1d",
+        "terrainMinutes": "09a22c220816",
+        "terrainProfileTitle": "55368fcca58a",
+        "terrainProfileHint": "74ba9ef01ab5",
+        "terrainProfileKeys": "13110dddc00a",
+        "terrainProfileReadout": "93227813e1cc",
+        "terrainProfileCsv": "7f0f8290e68d",
+        "terrainLegend": "9001dacb0630",
+        "terrainBandFlat": "6cb4b84c8308",
+        "terrainBandGentle": "99e642326db3",
+        "terrainBandModerate": "7a9fb49e2bc7",
+        "terrainBandSteep": "60b0feb6645f",
+        "terrainBandSevere": "55971731d9e0",
         "helpTerrainTitle": "a3f2da1db11a",
         "helpTerrain1": "35f1a366200a",
-        "helpTerrain2": "59a56931bec6",
+        "helpTerrain2": "749d81c797fb",
+        "helpTerrainProfile": "3f87472448a2",
+        "helpTerrainWalk": "4be5f2fe4ddc",
         "helpTerrainGrade": "db12ac7ab58c",
         "helpTerrain3": "e2231c1cc852",
         "helpTroubleTerrain": "8275b3c50fc6",
@@ -367,16 +390,16 @@
       },
       "locales": {
         "ar": {
-          "file": "416cc49e1767",
+          "file": "4abed996a2b1",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -1697,16 +1720,16 @@
           }
         },
         "bg": {
-          "file": "70ec0ad5a6d9",
+          "file": "592bb68493d7",
           "counts": {
-            "esri": 65,
+            "esri": 67,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -3027,16 +3050,16 @@
           }
         },
         "bs": {
-          "file": "a92de5b58065",
+          "file": "e197a20fbd61",
           "counts": {
-            "esri": 65,
+            "esri": 67,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 250,
             "stale": 0,
-            "missing": 36
+            "missing": 57
           },
           "entries": {
             "_widgetLabel": {
@@ -4292,16 +4315,16 @@
           }
         },
         "ca": {
-          "file": "c37eb5b13c92",
+          "file": "72c64414ebaf",
           "counts": {
-            "esri": 70,
+            "esri": 72,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 265,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -5632,16 +5655,16 @@
           }
         },
         "cs": {
-          "file": "29c0ba2dc02c",
+          "file": "37170096e966",
           "counts": {
-            "esri": 69,
+            "esri": 71,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 265,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -6972,16 +6995,16 @@
           }
         },
         "da": {
-          "file": "19827c57d349",
+          "file": "3a54acc30553",
           "counts": {
-            "esri": 62,
+            "esri": 64,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 269,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -8332,16 +8355,16 @@
           }
         },
         "de": {
-          "file": "2448ce06fc6d",
+          "file": "4cd644e6baf8",
           "counts": {
-            "esri": 69,
+            "esri": 71,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 267,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -9682,16 +9705,16 @@
           }
         },
         "el": {
-          "file": "c42cfad9b7ea",
+          "file": "e6e65fac0646",
           "counts": {
-            "esri": 69,
+            "esri": 71,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -11012,16 +11035,16 @@
           }
         },
         "es": {
-          "file": "e915cbe3b9a0",
+          "file": "487df6d8cb61",
           "counts": {
-            "esri": 70,
+            "esri": 72,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 265,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -12352,16 +12375,16 @@
           }
         },
         "et": {
-          "file": "f91165a6a049",
+          "file": "c87c2f3929a3",
           "counts": {
-            "esri": 61,
+            "esri": 63,
             "esri-check": 12,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -13682,16 +13705,16 @@
           }
         },
         "fi": {
-          "file": "6417416993c5",
+          "file": "e8760c92d1a6",
           "counts": {
-            "esri": 67,
+            "esri": 69,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -15012,16 +15035,16 @@
           }
         },
         "fr": {
-          "file": "3a7bd6330475",
+          "file": "c1767f4edae9",
           "counts": {
-            "esri": 58,
+            "esri": 60,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 274,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -16397,16 +16420,16 @@
           }
         },
         "he": {
-          "file": "e1fe10d219cc",
+          "file": "5372ec77b68f",
           "counts": {
-            "esri": 68,
+            "esri": 70,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 264,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -17732,16 +17755,16 @@
           }
         },
         "hr": {
-          "file": "e9037da6064e",
+          "file": "ff9945d7d90b",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 258,
             "stale": 0,
-            "missing": 27
+            "missing": 48
           },
           "entries": {
             "_widgetLabel": {
@@ -19037,16 +19060,16 @@
           }
         },
         "hu": {
-          "file": "28748a03b38f",
+          "file": "2611f498a975",
           "counts": {
-            "esri": 71,
+            "esri": 73,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -20367,16 +20390,16 @@
           }
         },
         "id": {
-          "file": "ca78058837cd",
+          "file": "d0b068186191",
           "counts": {
-            "esri": 68,
+            "esri": 69,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 267,
             "stale": 0,
-            "missing": 22
+            "missing": 44
           },
           "entries": {
             "_widgetLabel": {
@@ -21717,16 +21740,16 @@
           }
         },
         "it": {
-          "file": "f437d7a056ee",
+          "file": "ef664a05f3cf",
           "counts": {
-            "esri": 67,
+            "esri": 69,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 265,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -23057,16 +23080,16 @@
           }
         },
         "ja": {
-          "file": "c3a2c6e3ab46",
+          "file": "8c22f1b5b0df",
           "counts": {
-            "esri": 72,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -24387,16 +24410,16 @@
           }
         },
         "ko": {
-          "file": "e8fd7b54a1df",
+          "file": "bd39e1209330",
           "counts": {
-            "esri": 73,
+            "esri": 75,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -25717,16 +25740,16 @@
           }
         },
         "lt": {
-          "file": "019c18b2bb93",
+          "file": "6a758df4bb21",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -27047,16 +27070,16 @@
           }
         },
         "lv": {
-          "file": "1cf7ed1ba9fd",
+          "file": "579ad8e869c0",
           "counts": {
-            "esri": 72,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -28377,16 +28400,16 @@
           }
         },
         "no": {
-          "file": "1786fe42c143",
+          "file": "34978508915e",
           "counts": {
-            "esri": 64,
+            "esri": 66,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 268,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -29732,16 +29755,16 @@
           }
         },
         "nl": {
-          "file": "bbfec3f9051a",
+          "file": "3e7abfe31957",
           "counts": {
-            "esri": 68,
-            "esri-check": 2,
+            "esri": 69,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 266,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -31077,16 +31100,16 @@
           }
         },
         "pl": {
-          "file": "65e38d69e7fc",
+          "file": "07a2a8ec77a2",
           "counts": {
-            "esri": 67,
+            "esri": 69,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -32407,16 +32430,16 @@
           }
         },
         "pt-br": {
-          "file": "d5eae69b261e",
+          "file": "431140a53a23",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 267,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -33757,16 +33780,16 @@
           }
         },
         "pt-pt": {
-          "file": "1e74b8b37a56",
+          "file": "c0a58cb05a3b",
           "counts": {
-            "esri": 67,
+            "esri": 69,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 267,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -35107,16 +35130,16 @@
           }
         },
         "ro": {
-          "file": "2c62f76b93e3",
+          "file": "e954ddb7857c",
           "counts": {
-            "esri": 63,
+            "esri": 65,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 266,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -36452,16 +36475,16 @@
           }
         },
         "ru": {
-          "file": "d049ffcce732",
+          "file": "d500ef3b5c71",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -37782,16 +37805,16 @@
           }
         },
         "sk": {
-          "file": "9fba88ed1d6a",
+          "file": "e2fe8cb7497f",
           "counts": {
-            "esri": 63,
+            "esri": 65,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 264,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -39117,16 +39140,16 @@
           }
         },
         "sl": {
-          "file": "8e7acf90ae16",
+          "file": "18778352386d",
           "counts": {
-            "esri": 67,
+            "esri": 69,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -40447,16 +40470,16 @@
           }
         },
         "sr": {
-          "file": "fc26d89e2221",
+          "file": "32e46633bd8a",
           "counts": {
-            "esri": 65,
+            "esri": 67,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 262,
             "stale": 0,
-            "missing": 23
+            "missing": 44
           },
           "entries": {
             "_widgetLabel": {
@@ -41772,16 +41795,16 @@
           }
         },
         "sv": {
-          "file": "bbe9c29537ad",
+          "file": "488aea0d386e",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 265,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -43112,16 +43135,16 @@
           }
         },
         "th": {
-          "file": "66608b5250ca",
+          "file": "eafb48772cbb",
           "counts": {
-            "esri": 72,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -44442,16 +44465,16 @@
           }
         },
         "tr": {
-          "file": "e6e4b627d122",
+          "file": "b0fd261a955c",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 264,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -45777,16 +45800,16 @@
           }
         },
         "zh-cn": {
-          "file": "a9ffe0056c83",
+          "file": "b1bdeef0d926",
           "counts": {
-            "esri": 73,
+            "esri": 75,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 262,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -47102,16 +47125,16 @@
           }
         },
         "uk": {
-          "file": "f7cb360bb19b",
+          "file": "5dc297394b8a",
           "counts": {
-            "esri": 66,
+            "esri": 68,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -48432,16 +48455,16 @@
           }
         },
         "vi": {
-          "file": "ffe69aa5681a",
+          "file": "3a5512bacb13",
           "counts": {
-            "esri": 69,
+            "esri": 71,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 264,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -49767,16 +49790,16 @@
           }
         },
         "zh-hk": {
-          "file": "5368fb95dfe8",
+          "file": "d2eedc256959",
           "counts": {
-            "esri": 72,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
@@ -51097,16 +51120,16 @@
           }
         },
         "zh-tw": {
-          "file": "5368fb95dfe8",
+          "file": "d2eedc256959",
           "counts": {
-            "esri": 72,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
             "machine": 263,
             "stale": 0,
-            "missing": 22
+            "missing": 43
           },
           "entries": {
             "_widgetLabel": {
