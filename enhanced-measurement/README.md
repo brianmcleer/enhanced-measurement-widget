@@ -9,6 +9,7 @@ https://community.esri.com/t5/experience-builder-custom-widgets/enhanced-measure
 
 - Eight measurement tools: point, distance, area, circle, rectangle, triangle, freehand polyline, freehand polygon
 - In-widget help guide: a Help button in the header opens a short, searchable, plain-language guide that only describes the features the builder has turned on, plus a dismissable first-run hint
+- Terrain figures (optional, off by default): a Get terrain button on each measurement reads elevations along the line and shows ground length, start and end elevation, lowest and highest point, climb, drop, average and steepest slope, with an optional grade check against a limit you set. Uses Esri's world elevation service or your own tiled elevation service
 - Session persistence: measurements can be saved in the browser and restored after a page reload (opt-in via settings)
 - Live measurement readout in the drawing banner while a tool is active
 - Multi-select mode with bulk delete (one-click undo) and bulk GeoJSON export

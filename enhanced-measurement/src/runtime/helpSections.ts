@@ -40,6 +40,10 @@ export interface HelpFeatures {
   offsetSegmentLabels: boolean
   offsetLabelsToggle: boolean
   persistence: boolean
+  /** The builder turned on terrain figures. */
+  terrain: boolean
+  /** Terrain is on and a grade limit is set. */
+  terrainGrade: boolean
   /* button and header names as the builder configured them */
   labels: HelpLabels
 }
@@ -207,6 +211,15 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     ]
   })
 
+  if (f.terrain) {
+    sections.push({
+      key: 'terrain',
+      icon: 'altitude',
+      title: t('helpTerrainTitle'),
+      body: [t('helpTerrain1'), t('helpTerrain2'), ...when(f.terrainGrade, 'helpTerrainGrade'), t('helpTerrain3')]
+    })
+  }
+
   sections.push({
     key: 'keep',
     icon: 'folder',
@@ -229,6 +242,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       ...when(f.nearMeLocation, 'helpTroubleNearMe'),
       ...when(f.exportButton, 'helpTroubleExport'),
       ...when(f.importButton, 'helpTroubleImport'),
+      ...when(f.terrain, 'helpTroubleTerrain'),
       ...when(f.persistence, 'helpTroubleGone'),
       t('helpTroubleContact')
     ]

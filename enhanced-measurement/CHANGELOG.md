@@ -2,6 +2,21 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.6.0 (2026-12-23)
+
+- New (off by default): terrain figures. Turn on **Terrain figures (ground length and slope)** under Terrain in the settings, and each measurement's detail view gets a Get terrain button. It reads elevations along the line and shows ground length (following the rise and fall of the land), start and end elevation, lowest and highest point, total climb and drop, average slope and steepest slope. A point shows its elevation. An area follows its outline.
+- Optional grade check: set **Grade limit (percent)**, such as 5 for an accessible route, and a line says whether any stretch is steeper and how much of the line is.
+- Elevation service: Esri's public world elevation service unless another tiled elevation image service address (https, ending in /ImageServer) is set. Each Get terrain sends the measured line's positions to that service, up to 300 readings.
+- Slope is judged over runs of at least 3 meters, so one odd reading cannot report a cliff. Results are only as exact as the elevation data.
+- The request can be cancelled: a second Get terrain replaces the first, and closing the widget stops it. Reshaping a measurement clears its figures until Get terrain is pressed again.
+- Terrain figures are shown in the detail view only. They are not yet in the CSV, JSON, GeoJSON or PDF exports.
+- Help guide: a Terrain section and a troubleshooting line, shown only when the setting is on.
+- Ground length is the measurement's own length multiplied by the terrain ratio, so it uses the same length method as the measurement and never reads shorter than it.
+- Tests: the widget has its first test suite, 14 tests for the terrain math, the off-by-default setting and the help text. Run from the widget folder with `node --test "tests/*.test.cjs"`.
+- Apps already built are unchanged until the setting is turned on.
+- Translations: the new text is English until the next `exb-i18n sync`.
+- Seen in a running app (EB 1.22, Chrome): Get terrain on a line returned every figure and the grade check with no errors.
+
 ## 1.5.7 (2026-12-21)
 
 - Units follow the app language. Map labels, the live readout, the measurement list, the details panel, statistics and the PDF used to show the internal unit id ("meters", "square-meters") in English. Lengths, acres and hectares now use the browser's own unit names ("108 mètres" in French, "108 Meter" in German); square units come from the translation file; custom units keep the label the app author set. Reported by MartinFafard on Esri Community.

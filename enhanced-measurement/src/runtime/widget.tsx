@@ -21,6 +21,8 @@ import './style.css';
 import { __locale, __setIntl, __t, __tc } from './i18n-t'
 import __enMessages from './translations/default'
 import { projectedToLonLat, canProjectToLonLat } from './pureProjection'
+import { terrainEnabled, elevationUrl, gradeLimit, pathOf, samplePositions, terrainStats, groundRatio, pathSignature } from './terrain'
+import type { TerrainStats } from './terrain'
 
 // Dropdown Menu Components (shadcn/ui style) - WCAG 2.1 AA Accessible
 const DropdownMenuSeparator = () => (
@@ -336,6 +338,8 @@ interface WidgetState {
     showFirstRunHint: boolean;
     /** Segment row kept highlighted on the map by a click, as `<measurementId>|<index>`, or null. */
     pinnedSegmentKey: string | null;
+    /** Terrain figures per measurement id (Terrain setting). `sig` ties them to the shape they were worked out for. */
+    terrain: { [id: string]: { status: 'loading' | 'error' | 'done'; sig: string; stats?: TerrainStats } };
 }
 
 interface MeasurementRecord {
@@ -396,6 +400,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     declare forceUpdate: (callback?: () => void) => void;
 
     private beacon: BeaconHandle | null = null;
+    /** Terrain setting: the elevation request in flight, and the elevation layer kept between requests. */
+    private terrainAbort: AbortController | null = null;
+    private terrainLayer: { url: string; layer: any } | null = null;
     private Sketch: any = null;
     private GraphicsLayer: any = null;
     private Graphic: any = null;
@@ -524,6 +531,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             selectedIds: new Set(),
             sortOrder: 'newest',
             copiedStatKey: null,
+            terrain: {},
             helpOpen: false,
             showFirstRunHint: false,
             pinnedSegmentKey: null
@@ -899,6 +907,8 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             offsetLabelsToggle: config.showOffsetLabelsToggle !== false,
             offsetSegmentLabels: config.offsetSegmentLabels !== false,
             persistence: config.enablePersistence === true,
+            terrain: this.terrainOn(),
+            terrainGrade: this.terrainOn() && gradeLimit(this.terrainConfig()) > 0,
             labels: {
                 point: config.pointButtonText || 'Point',
                 distance: __tc(config.lineButtonText, "line"),
@@ -924,6 +934,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     componentWillUnmount() {
         this._isMounted = false;
         if (this.navAbort) { this.navAbort.abort(); this.navAbort = null; }
+        if (this.terrainAbort) { this.terrainAbort.abort(); this.terrainAbort = null; }
         this.resumeMapPopups();
         if (this.deleteToastTimer) { clearTimeout(this.deleteToastTimer); this.deleteToastTimer = null; }
         if (this.noticeToastTimer) { clearTimeout(this.noticeToastTimer); this.noticeToastTimer = null; }
@@ -5052,6 +5063,152 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     }
 
     /** Open the full-pane detail view for one measurement; captures list scroll position so we can restore it on exit. */
+    // ==================== Terrain (off unless turned on in settings) ====================
+
+    /** Terrain figures are offered only when the builder turned the setting on. */
+    terrainOn(): boolean {
+        return terrainEnabled(this.terrainConfig());
+    }
+
+    /** The three flat config keys (enableTerrain, terrainElevationUrl, terrainGradeLimitPercent) as one object. */
+    terrainConfig(): { enabled?: boolean; elevationUrl?: string; gradeLimitPercent?: number } {
+        const config = this.props.config || {};
+        return { enabled: config.enableTerrain, elevationUrl: config.terrainElevationUrl, gradeLimitPercent: config.terrainGradeLimitPercent };
+    }
+
+    /** The figures for a measurement, or null when there are none or its shape changed since. */
+    terrainFor(m: MeasurementRecord): { status: 'loading' | 'error' | 'done'; stats?: TerrainStats } | null {
+        const entry = this.state.terrain[m.id];
+        if (!entry) return null;
+        return entry.sig === pathSignature(pathOf(m)) ? entry : null;
+    }
+
+    /**
+     * Ask the elevation service for heights along the measurement and work out the
+     * terrain figures. A new request cancels the one before it, closing the widget
+     * cancels whatever is running, and a cancelled request is not shown as an error.
+     */
+    async loadTerrain(m: MeasurementRecord): Promise<void> {
+        if (!this.terrainOn()) return;
+        const path = pathOf(m);
+        if (path.length === 0) return;
+        const sig = pathSignature(path);
+        if (this.terrainAbort) this.terrainAbort.abort();
+        const controller = new AbortController();
+        this.terrainAbort = controller;
+        this.beacon?.action('terrain');
+        this.setState(prev => ({ terrain: { ...prev.terrain, [m.id]: { status: 'loading', sig } } }));
+        try {
+            const [ElevationLayer, Multipoint] = await loadArcGISJSAPIModules(['esri/layers/ElevationLayer', 'esri/geometry/Multipoint']);
+            const url = elevationUrl(this.terrainConfig());
+            if (!this.terrainLayer || this.terrainLayer.url !== url) {
+                this.terrainLayer = { url, layer: new ElevationLayer({ url }) };
+            }
+            const positions = samplePositions(path);
+            const multipoint = new Multipoint({
+                points: positions.map(p => [p.lon, p.lat]),
+                spatialReference: { wkid: 4326 }
+            });
+            const result = await this.terrainLayer.layer.queryElevation(multipoint, {
+                demResolution: 'finest-contiguous',
+                noDataValue: NaN,
+                signal: controller.signal
+            });
+            if (controller.signal.aborted || !this._isMounted) return;
+            const heights: any[] = result?.geometry?.points || [];
+            const stats = terrainStats(
+                positions.map((p, i) => ({ distance: p.distance, elevation: heights[i] ? heights[i][2] : NaN })),
+                gradeLimit(this.terrainConfig())
+            );
+            this.setState(prev => ({
+                terrain: { ...prev.terrain, [m.id]: stats ? { status: 'done', sig, stats } : { status: 'error', sig } }
+            }));
+        } catch (err: any) {
+            if (controller.signal.aborted || err?.name === 'AbortError') return;
+            this.beacon?.error(err, 'terrain');
+            if (this._isMounted) this.setState(prev => ({ terrain: { ...prev.terrain, [m.id]: { status: 'error', sig } } }));
+        } finally {
+            if (this.terrainAbort === controller) this.terrainAbort = null;
+        }
+    }
+
+    /** Meters shown in the measurement's own length unit. */
+    terrainLength(meters: number, m: MeasurementRecord): string {
+        return this.formatMeasure(this.convertLinearValue(meters, 'meters', m.linearUnit), m.linearUnit);
+    }
+
+    /** Ground length: the measurement's own length scaled by the terrain ratio, so it never reads shorter. */
+    terrainGround(stats: any, m: MeasurementRecord): string {
+        const measured = m.type === 'distance' ? m.totalDistance : m.perimeter;
+        if (typeof measured === 'number' && isFinite(measured) && measured > 0) {
+            return this.formatMeasure(measured * groundRatio(stats), m.linearUnit);
+        }
+        return this.terrainLength(stats.groundLength, m);
+    }
+
+    terrainPercent(value: number): string {
+        try {
+            return new Intl.NumberFormat(__locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value) + '%';
+        } catch (_) { return value.toFixed(1) + '%'; }
+    }
+
+    /** The Terrain block in the detail view: a button, then the figures. */
+    renderTerrain(m: MeasurementRecord): React.ReactNode {
+        if (!this.terrainOn()) return null;
+        const entry = this.terrainFor(m);
+        const stats = entry?.status === 'done' ? entry.stats : null;
+        const isPoint = m.type === 'point';
+        const row = (key: string, label: string, value: string) => (
+            <div className="detail-stat" key={key}>
+                <div className="detail-stat-label">{label}</div>
+                <div className="detail-stat-value">{value}</div>
+            </div>
+        );
+        return (
+            <div className="detail-segments" role="group" aria-label={this.t('terrainTitle')}>
+                <div className="detail-segments-header">
+                    <span>{this.t('terrainTitle')}</span>
+                    <button
+                        type="button"
+                        className="detail-action-button"
+                        disabled={entry?.status === 'loading'}
+                        onClick={() => { void this.loadTerrain(m); }}
+                    >
+                        {stats ? this.t('terrainRefresh') : this.t('terrainGet')}
+                    </button>
+                </div>
+                <div role="status" aria-live="polite">
+                    {entry?.status === 'loading' && <p className="empty-hint">{this.t('terrainLoading')}</p>}
+                    {entry?.status === 'error' && <p className="empty-hint">{this.t('terrainFailed')}</p>}
+                    {stats && stats.grade && !isPoint && (
+                        <p className="empty-hint" style={{ fontWeight: 600 }}>
+                            {stats.grade.passes
+                                ? this.t('terrainGradePass', { limit: this.terrainPercent(stats.grade.limitPercent) })
+                                : this.t('terrainGradeFail', { limit: this.terrainPercent(stats.grade.limitPercent), length: this.terrainLength(stats.grade.lengthOver, m) })}
+                        </p>
+                    )}
+                </div>
+                {stats && isPoint && (
+                    <div className="detail-stats">{row('z', this.t('terrainElevation'), this.terrainLength(stats.startElevation, m))}</div>
+                )}
+                {stats && !isPoint && (
+                    <div className="detail-stats">
+                        {row('ground', this.t('terrainGroundLength'), this.terrainGround(stats, m))}
+                        {row('start', this.t('terrainStartElevation'), this.terrainLength(stats.startElevation, m))}
+                        {row('end', this.t('terrainEndElevation'), this.terrainLength(stats.endElevation, m))}
+                        {row('low', this.t('terrainLowest'), this.terrainLength(stats.minElevation, m))}
+                        {row('high', this.t('terrainHighest'), this.terrainLength(stats.maxElevation, m))}
+                        {row('climb', this.t('terrainClimb'), this.terrainLength(stats.climb, m))}
+                        {row('drop', this.t('terrainDrop'), this.terrainLength(stats.drop, m))}
+                        {row('avg', this.t('terrainAverageSlope'), this.terrainPercent(stats.averageSlopePercent))}
+                        {row('steep', this.t('terrainSteepestSlope'), this.terrainPercent(stats.steepestSlopePercent))}
+                    </div>
+                )}
+                {stats && <p className="empty-hint">{this.t('terrainNote', { count: String(stats.samples) })}</p>}
+            </div>
+        );
+    }
+
     openDetailView(id: string) {
         // In select mode a card click toggles selection instead of drilling in
         if (this.state.selectMode) {
@@ -6576,6 +6733,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         }
                         return <div className="detail-stats">{cards}</div>;
                     })()}
+
+                    {/* Terrain figures (Terrain setting, off by default) */}
+                    {this.renderTerrain(m)}
 
                     {/* Segments list */}
                     {m.segments && m.segments.length > 0 && (

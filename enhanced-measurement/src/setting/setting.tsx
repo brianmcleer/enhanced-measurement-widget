@@ -3293,6 +3293,47 @@ export default class Setting extends React.PureComponent<SettingProps, SettingSt
                         </ul>
                     </div>
                 </SettingSection>
+                <SettingSection title={__t("uiTerrainTitle")}>
+                  <SettingRow>
+                    <div style={{ fontSize: '12px' }}>{__t("uiTerrainDescription")}</div>
+                  </SettingRow>
+                  <SettingRow tag='label' label={__t("uiTerrainEnable")}>
+                    <Switch
+                      checked={this.props.config?.enableTerrain === true}
+                      onChange={(evt) => { this.props.onSettingChange({ id: this.props.id, config: (this.props.config as any).set('enableTerrain', evt.target.checked) }) }}
+                      aria-label={__t("uiTerrainEnable")}
+                    />
+                  </SettingRow>
+                  {this.props.config?.enableTerrain === true && (
+                    <SettingRow flow="wrap" label={__t("uiTerrainUrl")}>
+                      <TextInput
+                        size="sm"
+                        className="w-100"
+                        type="url"
+                        aria-label={__t("uiTerrainUrl")}
+                        title={__t("uiTerrainUrlHint")}
+                        placeholder="https://.../ImageServer"
+                        defaultValue={this.props.config?.terrainElevationUrl || ''}
+                        onAcceptValue={(value: string) => { this.props.onSettingChange({ id: this.props.id, config: (this.props.config as any).set('terrainElevationUrl', String(value || '').trim()) }) }}
+                      />
+                      <div style={{ fontSize: '11px', fontStyle: 'italic', marginTop: '4px' }}>{__t("uiTerrainUrlHint")}</div>
+                    </SettingRow>
+                  )}
+                  {this.props.config?.enableTerrain === true && (
+                    <SettingRow flow="wrap" label={__t("uiTerrainGrade")}>
+                      <NumericInput
+                        size="sm"
+                        min={0}
+                        max={1000}
+                        aria-label={__t("uiTerrainGrade")}
+                        title={__t("uiTerrainGradeHint")}
+                        value={Number(this.props.config?.terrainGradeLimitPercent) > 0 ? Number(this.props.config?.terrainGradeLimitPercent) : 0}
+                        onChange={(value: number) => { this.props.onSettingChange({ id: this.props.id, config: (this.props.config as any).set('terrainGradeLimitPercent', Math.max(0, Number(value) || 0)) }) }}
+                      />
+                      <div style={{ fontSize: '11px', fontStyle: 'italic', marginTop: '4px' }}>{__t("uiTerrainGradeHint")}</div>
+                    </SettingRow>
+                  )}
+                </SettingSection>
                 <SettingSection title={__t("uiHelp")}>
                   <SettingRow tag='label' label={__t("uiShowHelpGuide")}>
                     <Switch
