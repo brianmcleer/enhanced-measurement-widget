@@ -39,7 +39,7 @@ export interface ElevationProfileProps {
 
 const W = 340
 const H = 150
-const PAD = { left: 44, right: 8, top: 8, bottom: 22 }
+const PAD = { left: 44, right: 8, top: 18, bottom: 22 }
 
 const number = (value: number): string => {
   try { return new Intl.NumberFormat(__locale(), { maximumFractionDigits: 2 }).format(value) } catch (e) { return String(value) }
@@ -149,7 +149,7 @@ const ElevationProfile: React.FC<ElevationProfileProps> = (props) => {
           {layout.xTicks.map(t => (
             <text key={`x${t.value}`} x={t.x} y={H - 8} textAnchor={t.value === 0 ? 'start' : 'middle'} fontSize={9} fill={tokens.textSecondary}>{number(t.value)}</text>
           ))}
-          <text x={2} y={9} fontSize={9} fill={tokens.textSecondary}>{zUnit}</text>
+          <text x={2} y={8} fontSize={9} fill={tokens.textSecondary}>{zUnit}</text>
           <text x={layout.plot.right} y={H - 0.5} textAnchor="end" fontSize={9} fill={tokens.textSecondary}>{dUnit}</text>
           <path d={layout.area} fill="currentColor" opacity={0.08} />
           <line x1={layout.plot.left} x2={layout.plot.right} y1={layout.plot.bottom} y2={layout.plot.bottom} stroke={tokens.divider} strokeWidth={1} />

@@ -275,13 +275,6 @@ test('elevationUnit: feet for imperial lengths, meters for metric, anything else
   assert.equal(tr.elevationUnit('chains'), 'chains')
 })
 
-test('walkingMinutes: 12 minutes a kilometer plus 10 minutes for each 100 m of climb', () => {
-  assert.equal(tr.walkingMinutes(5000, 0), 60)
-  assert.equal(tr.walkingMinutes(5000, 600), 120)
-  assert.equal(tr.walkingMinutes(0, 100), 0)
-  assert.equal(tr.walkingMinutes(1000, NaN), 12)
-})
-
 test('positionAlong: the same spot in map coordinates, null when the lines do not match', () => {
   const lonLat = [[-108.5, 39.07], [-108.49, 39.07], [-108.49, 39.08]]
   const xy = [[0, 0], [1000, 0], [1000, 500]]
@@ -317,4 +310,18 @@ test('wiring: the profile, plain-words slope and map marker are all behind the t
   const c = readText('src/runtime/components/ElevationProfile.tsx')
   assert.ok(c.includes('role="slider"') && c.includes('aria-valuetext'))
   assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(c), 'no hard-coded colors in the graph')
+})
+
+test('detail view takes the whole pane: tools, units and statistics are hidden unless a tool is active', () => {
+  const w = readText('src/runtime/widget.tsx')
+  const gate = '{!(this.state.detailViewMeasurementId && !currentTool && measurements.some(m => m.id === this.state.detailViewMeasurementId)) && (<>'
+  const at = w.indexOf(gate)
+  assert.ok(at > 0)
+  const end = w.indexOf('{this.state.restoreBannerCount !== null', at)
+  const inside = w.slice(at, end)
+  assert.ok(inside.includes('className="control-section"'))
+  assert.ok(inside.includes('showStatisticsToggle'))
+  assert.ok(inside.includes('showUnitToggle'))
+  // The detail view itself and the Help button stay outside the gate.
+  assert.ok(w.indexOf('this.renderDetailView(detailMeasurement, config)') > end)
 })

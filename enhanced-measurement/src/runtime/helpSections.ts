@@ -216,7 +216,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       key: 'terrain',
       icon: 'altitude',
       title: t('helpTerrainTitle'),
-      body: [t('helpTerrain1'), t('helpTerrainProfile'), t('helpTerrain2'), t('helpTerrainWalk'), ...when(f.terrainGrade, 'helpTerrainGrade'), t('helpTerrain3')]
+      body: [t('helpTerrain1'), t('helpTerrainProfile'), t('helpTerrain2'), ...when(f.terrainGrade, 'helpTerrainGrade'), t('helpTerrain3')]
     })
   }
 

@@ -365,16 +365,6 @@ export function elevationUnit (linearUnit: string): string {
 }
 
 /**
- * Rough walking time in minutes: 12 minutes for each kilometer on the map plus
- * 10 minutes for each 100 meters of climb (Naismith's rule). An estimate only.
- */
-export function walkingMinutes (mapLengthMeters: number, climbMeters: number): number {
-  const len = Number(mapLengthMeters); const up = Number(climbMeters)
-  if (!isFinite(len) || len <= 0) return 0
-  return Math.round(len / 1000 * 12 + (isFinite(up) && up > 0 ? up / 100 * 10 : 0))
-}
-
-/**
  * Where `d` meters along the line falls in the map's own coordinates. `lonLat` is the
  * line the samples were taken on and `xy` the same vertices in map coordinates.
  * Returns null when the two do not line up.

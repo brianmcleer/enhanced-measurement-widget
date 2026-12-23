@@ -2,6 +2,14 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.7.1 (2026-12-23)
+
+- Opening a measurement for more detail now gives it the whole pane. The tool buttons, Display Options, Units & Coordinates and Summary Statistics step aside until you press Back (they stay put while you are drawing or editing).
+- Walking time is gone. This is a measuring widget, not a hiking one.
+- The grade check line no longer says "failed", which read like an error. It now says how much of the line is steeper than the limit, or that no stretch is.
+- Elevation profile: the unit name above the graph no longer sits on top of the highest axis value.
+- Tests: 28.
+
 ## 1.7.0 (2026-12-23)
 
 - Elevation profile. With **Terrain figures** on, Get terrain now draws a graph of height against distance for a line or an area's outline, the way a trail app does. The line is colored by how steep each stretch is (under 3%, 3 to 8%, 8 to 15%, 15 to 25%, over 25%), with a legend under it.

@@ -22,7 +22,7 @@ import './style.css';
 import { __locale, __setIntl, __t, __tc } from './i18n-t'
 import __enMessages from './translations/default'
 import { projectedToLonLat, canProjectToLonLat } from './pureProjection'
-import { terrainEnabled, elevationUrl, gradeLimit, pathOf, samplePositions, terrainStats, groundRatio, pathSignature, buildProfile, profileGrades, slopeDegrees, elevationUnit, walkingMinutes, positionAlong, profileCsv } from './terrain'
+import { terrainEnabled, elevationUrl, gradeLimit, pathOf, samplePositions, terrainStats, groundRatio, pathSignature, buildProfile, profileGrades, slopeDegrees, elevationUnit, positionAlong, profileCsv } from './terrain'
 import type { TerrainStats, ProfilePoint } from './terrain'
 
 // Dropdown Menu Components (shadcn/ui style) - WCAG 2.1 AA Accessible
@@ -5186,15 +5186,6 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         return net < 0 ? this.t('terrainNetDown', { value }) : this.t('terrainNetUp', { value });
     }
 
-    terrainWalkText(stats: TerrainStats): string {
-        const total = walkingMinutes(stats.mapLength, stats.climb);
-        const hours = Math.floor(total / 60);
-        const minutes = total % 60;
-        return hours > 0
-            ? this.t('terrainHoursMinutes', { hours: String(hours), minutes: String(minutes) })
-            : this.t('terrainMinutes', { minutes: String(Math.max(1, minutes)) });
-    }
-
     /** What the profile cursor says: distance from the start, elevation and slope there. */
     describeProfilePoint(m: MeasurementRecord, profile: ProfilePoint[], grades: number[], index: number): string {
         const p = profile[index];
@@ -5344,7 +5335,6 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         {row('low', this.t('terrainLowest'), this.terrainElevationText(stats.minElevation, m))}
                         {row('avg', this.t('terrainAverageSlope'), this.terrainSlopeText(stats.averageSlopePercent))}
                         {row('steep', this.t('terrainSteepestSlope'), this.terrainSteepText(stats.steepestSlopePercent))}
-                        {row('walk', this.t('terrainWalkTime'), this.terrainWalkText(stats))}
                     </div>
                 )}
                 {stats && !isPoint && profile.length > 1 && (
@@ -7180,6 +7170,8 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                         )}
                     </div>
 
+                    {/* A measurement's detail view gets the whole pane: the tools, units and statistics step aside until Back. */}
+                    {!(this.state.detailViewMeasurementId && !currentTool && measurements.some(m => m.id === this.state.detailViewMeasurementId)) && (<>
                     {this.props.config?.showHelp !== false && this.state.showFirstRunHint && (
                         <FirstRunHint
                             title={this.t('firstRunTitle')}
@@ -7865,6 +7857,7 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
                             )}
                         </div>
                     )}
+                    </>)}
 
                     {this.state.restoreBannerCount !== null && (
                         <div className="restore-banner" role="status">
