@@ -5353,6 +5353,9 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             this.toggleSelected(id);
             return;
         }
+        // The detail view takes the whole pane, so a drawing tool left on (it stays on after
+        // each measurement by default) is put away first. Otherwise the tools stay on screen.
+        this.stopActiveToolForDetail();
         const scrollTop = this.listScrollRef ? this.listScrollRef.scrollTop : 0;
         this.setState({
             detailViewMeasurementId: id,
@@ -5363,6 +5366,17 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
             exportDropdownOpen: {},
             overflowDropdownOpen: {}
         });
+    }
+
+    /** Turn off whichever tool is on, without starting another. A shape half drawn is dropped; an edit in progress is kept. */
+    stopActiveToolForDetail() {
+        const tool = this.state.currentTool;
+        if (!tool) return;
+        if (tool === 'edit') { this.stopEditingVertices(); return; }
+        this.setState({ currentTool: null, liveMeasurement: null, editingMeasurementId: null });
+        try { this.state.sketchWidget?.cancel(); } catch (_) { /* nothing to cancel */ }
+        this.clearLiveLabel();
+        if (typeof this.cleanupTriangleHandlers === 'function') this.cleanupTriangleHandlers();
     }
 
     /** Return to the list view and restore the scroll position. */

@@ -325,3 +325,16 @@ test('detail view takes the whole pane: tools, units and statistics are hidden u
   // The detail view itself and the Help button stay outside the gate.
   assert.ok(w.indexOf('this.renderDetailView(detailMeasurement, config)') > end)
 })
+
+test('opening a detail view turns the active tool off first, so the detail always gets the whole pane', () => {
+  const w = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src/runtime/widget.tsx'), 'utf8')
+  const open = w.slice(w.indexOf('    openDetailView(id: string) {'), w.indexOf('    stopActiveToolForDetail() {'))
+  assert.ok(open.indexOf('this.stopActiveToolForDetail();') > 0)
+  assert.ok(open.indexOf('this.stopActiveToolForDetail();') < open.indexOf('detailViewMeasurementId: id'))
+  // Select mode still toggles selection without touching the tool.
+  assert.ok(open.indexOf('this.toggleSelected(id);') < open.indexOf('this.stopActiveToolForDetail();'))
+  const stop = w.slice(w.indexOf('    stopActiveToolForDetail() {'), w.indexOf('    /** Return to the list view'))
+  assert.match(stop, /if \(tool === 'edit'\) \{ this\.stopEditingVertices\(\); return; \}/)
+  assert.match(stop, /currentTool: null/)
+  assert.match(stop, /sketchWidget\?\.cancel\(\)/)
+})

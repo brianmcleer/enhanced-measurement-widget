@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.7.2 (2026-12-23)
+
+- Fixed: opening a measurement for more detail did not take the whole pane when a drawing tool was still on, which is the normal case because the tool stays on after each measurement. Opening the detail now turns the tool off first, so the detail fills the pane every time. A shape that is half drawn is dropped; a vertex edit in progress is kept.
+- Tests: 29.
+
 ## 1.7.1 (2026-12-23)
 
 - Opening a measurement for more detail now gives it the whole pane. The tool buttons, Display Options, Units & Coordinates and Summary Statistics step aside until you press Back (they stay put while you are drawing or editing).
