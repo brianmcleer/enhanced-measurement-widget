@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.7.4 (2026-12-24)
+
+- Steepest slope past 45 degrees now reads in plain words for regular users: "52° (very steep)" up to 60 degrees, then "78° (cliff)", instead of "78° (over 100%)". Up to 45 degrees it still reads "12.3% (7°)". The profile download (CSV) keeps the exact percent. Help guide wording updated to match.
+- Tests: 29.
+
 ## 1.7.3 (2026-12-24)
 
 - Steepest slope steeper than 45 degrees now shows the angle first, for example "78° (over 100%)", instead of a percent such as "487.9% (78°)". The math is unchanged: 100% is 45 degrees, so a cliff is over 100%. Up to 100% it still reads "12.3% (7°)". Help guide wording updated to match.

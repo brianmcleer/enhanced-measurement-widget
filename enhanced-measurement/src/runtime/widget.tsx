@@ -5170,16 +5170,19 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
     }
 
     /**
-     * The steepest slope with its angle. Up to 100% (45 degrees) it reads "12.3% (7°)".
-     * Steeper than that, a percent such as 488% means nothing to most people, so the
-     * angle leads: "78° (over 100%)".
+     * The steepest slope, worded for a regular user. Up to 100% (45 degrees) it reads
+     * "12.3% (7°)", the way grades are posted on roads and trails. Steeper than that, a
+     * percent such as 488% looks wrong to most people (they read 100% as vertical), so it
+     * shows the angle with a plain word: "52° (very steep)" up to 60 degrees, then
+     * "78° (cliff)". The CSV download keeps the real percent.
      */
     terrainSteepText(percent: number): string {
+        const angle = Math.abs(slopeDegrees(percent));
         let degrees: string;
         try {
-            degrees = new Intl.NumberFormat(__locale(), { maximumFractionDigits: 0 }).format(slopeDegrees(percent));
-        } catch (_) { degrees = String(Math.round(slopeDegrees(percent))); }
-        if (Math.abs(percent) >= 100) return this.t('terrainSlopeSteep', { degrees });
+            degrees = new Intl.NumberFormat(__locale(), { maximumFractionDigits: 0 }).format(angle);
+        } catch (_) { degrees = String(Math.round(angle)); }
+        if (Math.abs(percent) >= 100) return this.t(angle > 60 ? 'terrainSlopeCliff' : 'terrainSlopeVerySteep', { degrees });
         return this.t('terrainSlopeAngle', { percent: this.terrainPercent(percent), degrees });
     }
 
