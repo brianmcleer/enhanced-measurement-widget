@@ -5169,12 +5169,17 @@ export default class EnhancedMeasurement extends React.PureComponent<WidgetProps
         return percent < 0 ? this.t('terrainSlopeDown', { value }) : this.t('terrainSlopeUp', { value });
     }
 
-    /** The steepest slope with its angle, so a figure over 100% reads as what it is. */
+    /**
+     * The steepest slope with its angle. Up to 100% (45 degrees) it reads "12.3% (7°)".
+     * Steeper than that, a percent such as 488% means nothing to most people, so the
+     * angle leads: "78° (over 100%)".
+     */
     terrainSteepText(percent: number): string {
         let degrees: string;
         try {
             degrees = new Intl.NumberFormat(__locale(), { maximumFractionDigits: 0 }).format(slopeDegrees(percent));
         } catch (_) { degrees = String(Math.round(slopeDegrees(percent))); }
+        if (Math.abs(percent) >= 100) return this.t('terrainSlopeSteep', { degrees });
         return this.t('terrainSlopeAngle', { percent: this.terrainPercent(percent), degrees });
     }
 

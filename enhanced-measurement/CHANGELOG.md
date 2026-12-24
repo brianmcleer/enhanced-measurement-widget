@@ -2,6 +2,11 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.7.3 (2026-12-24)
+
+- Steepest slope steeper than 45 degrees now shows the angle first, for example "78° (over 100%)", instead of a percent such as "487.9% (78°)". The math is unchanged: 100% is 45 degrees, so a cliff is over 100%. Up to 100% it still reads "12.3% (7°)". Help guide wording updated to match.
+- Tests: 29.
+
 ## 1.7.2 (2026-12-23)
 
 - Fixed: opening a measurement for more detail did not take the whole pane when a drawing tool was still on, which is the normal case because the tool stays on after each measurement. Opening the detail now turns the tool off first, so the detail fills the pane every time. A shape that is half drawn is dropped; a vertex edit in progress is kept.
